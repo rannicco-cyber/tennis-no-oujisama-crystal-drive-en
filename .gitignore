@@ -14,6 +14,7 @@ no$gba/
 work/
 build/
 tools/pydeps/
+tools/xdelta3/
 __pycache__/
 *.pyc
 *.pyo

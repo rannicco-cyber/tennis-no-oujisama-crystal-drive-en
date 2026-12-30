@@ -292,9 +292,10 @@ def translate_wlink_narc():
         bg = px[24, 212]
         draw = ImageDraw.Draw(im)
         if hdr is not None:
-            # Header bar sits at y=187..199, x=48..208 (wl_00 has icon+title, keep teal border intact)
-            hdr_bg = px[52, 193]
-            draw.rectangle([50, 189, 206, 199], fill=hdr_bg)
+            # Sample bright cyan interior of header pill (wl_00: x=41..212, wl_13..17: x=60..195 at y=193)
+            px_lo, px_hi = (48, 206) if idx == 0 else (64, 191)
+            hdr_bg = px[70, 193]
+            draw.rectangle([px_lo, 189, px_hi, 199], fill=hdr_bg)
             draw_bitmap_text(im, 0, 190, hdr, (0, 0, 0, 255), center_x=128, font_size=9)
             # Body area sits at x=22..234, y=204..248
             draw.rectangle([22, 204, 234, 248], fill=bg)

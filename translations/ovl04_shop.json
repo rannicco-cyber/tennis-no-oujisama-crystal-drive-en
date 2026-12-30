@@ -195,7 +195,7 @@
     "orig_bytes": 6,
     "max_bytes": 7,
     "jp": "はい、",
-    "en": "Here, "
+    "en": "Alright, "
   },
   {
     "id": "ovl04_184E4",
@@ -206,7 +206,7 @@
     "orig_bytes": 8,
     "max_bytes": 11,
     "jp": "ほらよ、",
-    "en": "Here you go, "
+    "en": "So, "
   },
   {
     "id": "ovl04_184F0",
@@ -327,7 +327,7 @@
     "orig_bytes": 22,
     "max_bytes": 23,
     "jp": "次の試合を当てれば倍の",
-    "en": "Win the next pick for 2x"
+    "en": "Win the next pick for 2x "
   },
   {
     "id": "ovl04_185F4",
@@ -382,7 +382,7 @@
     "orig_bytes": 24,
     "max_bytes": 27,
     "jp": "がないと挑戦できません。",
-    "en": " required to enter."
+    "en": " is required to play."
   },
   {
     "id": "ovl04_18698",
@@ -624,7 +624,7 @@
     "orig_bytes": 38,
     "max_bytes": 39,
     "jp": "ポイントが足りません。次の賭けポイント",
-    "en": "Not enough points. Next bet:"
+    "en": "Not enough points. Next bet: "
   },
   {
     "id": "ovl04_18A6C",
@@ -2507,7 +2507,7 @@
     "orig_bytes": 8,
     "max_bytes": 11,
     "jp": "滝萩之介",
-    "en": "Haginoshuke Taki"
+    "en": "Haginosuke Taki"
   },
   {
     "id": "ovl04_1C628",

@@ -1,0 +1,3290 @@
+[
+  {
+    "id": "ovl05_u000",
+    "count": 679,
+    "jp": "①",
+    "en": "①"
+  },
+  {
+    "id": "ovl05_u001",
+    "count": 348,
+    "jp": "試合形式：両方①",
+    "en": "Format: Both①"
+  },
+  {
+    "id": "ovl05_u002",
+    "count": 111,
+    "jp": "必要Ｃゲージ個数：４①",
+    "en": "C-Gauge Needed: 4①"
+  },
+  {
+    "id": "ovl05_u003",
+    "count": 106,
+    "jp": "ボタン：Ｌ＋Ｒ＋Ａ①",
+    "en": "Button: L+R+A①"
+  },
+  {
+    "id": "ovl05_u004",
+    "count": 74,
+    "jp": "必要Ｃゲージ個数：２①",
+    "en": "C-Gauge Needed: 2①"
+  },
+  {
+    "id": "ovl05_u005",
+    "count": 72,
+    "jp": "ボタン：Ｌ＋Ｒ＋ＡまたはＢ①",
+    "en": "Button: L+R+A or B①"
+  },
+  {
+    "id": "ovl05_u006",
+    "count": 70,
+    "jp": "Ⅰ⑩①",
+    "en": "Ⅰ⑩①"
+  },
+  {
+    "id": "ovl05_u007",
+    "count": 70,
+    "jp": "Ⅱ⑩①",
+    "en": "Ⅱ⑩①"
+  },
+  {
+    "id": "ovl05_u008",
+    "count": 70,
+    "jp": "Ⅲ⑩①",
+    "en": "Ⅲ⑩①"
+  },
+  {
+    "id": "ovl05_u009",
+    "count": 70,
+    "jp": "Ⅳ⑩①",
+    "en": "Ⅳ⑩①"
+  },
+  {
+    "id": "ovl05_u010",
+    "count": 70,
+    "jp": "Ⅴ⑩①",
+    "en": "Ⅴ⑩①"
+  },
+  {
+    "id": "ovl05_u011",
+    "count": 70,
+    "jp": "Ⅵ⑩①",
+    "en": "Ⅵ⑩①"
+  },
+  {
+    "id": "ovl05_u012",
+    "count": 70,
+    "jp": "Ⅶ⑩①",
+    "en": "Ⅶ⑩①"
+  },
+  {
+    "id": "ovl05_u013",
+    "count": 70,
+    "jp": "Ⅷ⑩①",
+    "en": "Ⅷ⑩①"
+  },
+  {
+    "id": "ovl05_u014",
+    "count": 70,
+    "jp": "Ⅸ⑩①",
+    "en": "Ⅸ⑩①"
+  },
+  {
+    "id": "ovl05_u015",
+    "count": 70,
+    "jp": "Ⅹ⑩①",
+    "en": "Ⅹ⑩①"
+  },
+  {
+    "id": "ovl05_u016",
+    "count": 70,
+    "jp": "⑧⑩①",
+    "en": "⑧⑩①"
+  },
+  {
+    "id": "ovl05_u017",
+    "count": 70,
+    "jp": "⑨⑩①",
+    "en": "⑨⑩①"
+  },
+  {
+    "id": "ovl05_u018",
+    "count": 70,
+    "jp": "⑪①",
+    "en": "⑪①"
+  },
+  {
+    "id": "ovl05_u019",
+    "count": 70,
+    "jp": "⑫①",
+    "en": "⑫①"
+  },
+  {
+    "id": "ovl05_u020",
+    "count": 70,
+    "jp": "ボタン：Ｌ＋Ｒ＋Ｘ①",
+    "en": "Button: L+R+X①"
+  },
+  {
+    "id": "ovl05_u021",
+    "count": 70,
+    "jp": "必要条件：覚醒中①",
+    "en": "Condition: Awakening①"
+  },
+  {
+    "id": "ovl05_u022",
+    "count": 70,
+    "jp": "＜無我の境地＞①",
+    "en": "<Muga no Kyochi>①"
+  },
+  {
+    "id": "ovl05_u023",
+    "count": 65,
+    "jp": "⑬①",
+    "en": "⑬①"
+  },
+  {
+    "id": "ovl05_u024",
+    "count": 64,
+    "jp": "⑥右①",
+    "en": "⑥Right①"
+  },
+  {
+    "id": "ovl05_u025",
+    "count": 61,
+    "jp": "ボタン：Ｌ＋Ｒ＋Ｙ①",
+    "en": "Button: L+R+Y①"
+  },
+  {
+    "id": "ovl05_u026",
+    "count": 56,
+    "jp": "ボタン：Ｌ＋Ｒ＋Ｂ①",
+    "en": "Button: L+R+B①"
+  },
+  {
+    "id": "ovl05_u027",
+    "count": 55,
+    "jp": "必要Ｃゲージ個数：３①",
+    "en": "C-Gauge Needed: 3①"
+  },
+  {
+    "id": "ovl05_u028",
+    "count": 50,
+    "jp": "⑭①",
+    "en": "⑭①"
+  },
+  {
+    "id": "ovl05_u029",
+    "count": 41,
+    "jp": "必要Ｃゲージ個数：１①",
+    "en": "C-Gauge Needed: 1①"
+  },
+  {
+    "id": "ovl05_u030",
+    "count": 36,
+    "jp": "③Ｏ型①",
+    "en": "③O①"
+  },
+  {
+    "id": "ovl05_u031",
+    "count": 25,
+    "jp": "試合形式：ダブルスのみ①",
+    "en": "Format: Doubles Only①"
+  },
+  {
+    "id": "ovl05_u032",
+    "count": 22,
+    "jp": "⑮①",
+    "en": "⑮①"
+  },
+  {
+    "id": "ovl05_u033",
+    "count": 18,
+    "jp": "③Ａ型①",
+    "en": "③A①"
+  },
+  {
+    "id": "ovl05_u034",
+    "count": 18,
+    "jp": "ボタン：ＡＤＶＩＣＥエリア①",
+    "en": "Button: ADVICE Area①"
+  },
+  {
+    "id": "ovl05_u035",
+    "count": 18,
+    "jp": "＜コーチアドバイス＞①",
+    "en": "<Coach Advice>①"
+  },
+  {
+    "id": "ovl05_u036",
+    "count": 18,
+    "jp": "＜コーチ能力＞①",
+    "en": "<Coach Ability>①"
+  },
+  {
+    "id": "ovl05_u037",
+    "count": 14,
+    "jp": "必要Ｃゲージ個数：０①",
+    "en": "C-Gauge Needed: 0①"
+  },
+  {
+    "id": "ovl05_u038",
+    "count": 12,
+    "jp": "１ゲーム連続発動：なし①",
+    "en": "Same-Game Repeat: No①"
+  },
+  {
+    "id": "ovl05_u039",
+    "count": 11,
+    "jp": "③ＡＢ型①",
+    "en": "③AB①"
+  },
+  {
+    "id": "ovl05_u040",
+    "count": 11,
+    "jp": "⑥左①",
+    "en": "⑥Left①"
+  },
+  {
+    "id": "ovl05_u041",
+    "count": 10,
+    "jp": "③Ｂ型①",
+    "en": "③B①"
+  },
+  {
+    "id": "ovl05_u042",
+    "count": 10,
+    "jp": "最大使用回数：３①",
+    "en": "Max Uses: 3①"
+  },
+  {
+    "id": "ovl05_u043",
+    "count": 10,
+    "jp": "試合形式：シングルスのみ①",
+    "en": "Format: Singles Only①"
+  },
+  {
+    "id": "ovl05_u044",
+    "count": 10,
+    "jp": "＃①",
+    "en": "＃①"
+  },
+  {
+    "id": "ovl05_u045",
+    "count": 8,
+    "jp": "⑦氷帝学園３年①",
+    "en": "⑦Hyotei 3rd Year①"
+  },
+  {
+    "id": "ovl05_u046",
+    "count": 8,
+    "jp": "⑦立海大附属中３年①",
+    "en": "⑦Rikkai 3rd Year①"
+  },
+  {
+    "id": "ovl05_u047",
+    "count": 8,
+    "jp": "⑦青春学園中等部３年①",
+    "en": "⑦Seigaku 3rd Year①"
+  },
+  {
+    "id": "ovl05_u048",
+    "count": 7,
+    "jp": "なし①",
+    "en": "None①"
+  },
+  {
+    "id": "ovl05_u049",
+    "count": 6,
+    "jp": "⑤１６５ｃｍ①",
+    "en": "⑤165cm①"
+  },
+  {
+    "id": "ovl05_u050",
+    "count": 6,
+    "jp": "⑤１７８ｃｍ①",
+    "en": "⑤178cm①"
+  },
+  {
+    "id": "ovl05_u051",
+    "count": 6,
+    "jp": "⑦不動峰中２年①",
+    "en": "⑦Fudomine 2nd Year①"
+  },
+  {
+    "id": "ovl05_u052",
+    "count": 6,
+    "jp": "⑯①",
+    "en": "⑯①"
+  },
+  {
+    "id": "ovl05_u053",
+    "count": 6,
+    "jp": "１ゲーム連続発動：あり①",
+    "en": "Same-Game Repeat: Yes①"
+  },
+  {
+    "id": "ovl05_u054",
+    "count": 5,
+    "jp": "⑤１７５ｃｍ①",
+    "en": "⑤175cm①"
+  },
+  {
+    "id": "ovl05_u055",
+    "count": 5,
+    "jp": "⑦聖ルドルフ学院３年①",
+    "en": "⑦St. Rudolph 3rd Year①"
+  },
+  {
+    "id": "ovl05_u056",
+    "count": 5,
+    "jp": "必要ポイント：６００Ｐ①",
+    "en": "Points Needed: 600P①"
+  },
+  {
+    "id": "ovl05_u057",
+    "count": 4,
+    "jp": "⑤１６８ｃｍ①",
+    "en": "⑤168cm①"
+  },
+  {
+    "id": "ovl05_u058",
+    "count": 4,
+    "jp": "⑤１７０ｃｍ①",
+    "en": "⑤170cm①"
+  },
+  {
+    "id": "ovl05_u059",
+    "count": 4,
+    "jp": "⑤１７９ｃｍ①",
+    "en": "⑤179cm①"
+  },
+  {
+    "id": "ovl05_u060",
+    "count": 4,
+    "jp": "⑤１８０ｃｍ①",
+    "en": "⑤180cm①"
+  },
+  {
+    "id": "ovl05_u061",
+    "count": 4,
+    "jp": "⑦六角中３年①",
+    "en": "⑦Rokkaku 3rd Year①"
+  },
+  {
+    "id": "ovl05_u062",
+    "count": 4,
+    "jp": "⑦山吹中３年①",
+    "en": "⑦Yamabuki 3rd Year①"
+  },
+  {
+    "id": "ovl05_u063",
+    "count": 4,
+    "jp": "ダッシュボレー①",
+    "en": "Dash Volley①"
+  },
+  {
+    "id": "ovl05_u064",
+    "count": 4,
+    "jp": "必要ポイント：１０００Ｐ①",
+    "en": "Points Needed: 1000P①"
+  },
+  {
+    "id": "ovl05_u065",
+    "count": 4,
+    "jp": "最大使用回数：２①",
+    "en": "Max Uses: 2①"
+  },
+  {
+    "id": "ovl05_u066",
+    "count": 4,
+    "jp": "零式ドロップ①",
+    "en": "Zero-Shiki Drop①"
+  },
+  {
+    "id": "ovl05_u067",
+    "count": 3,
+    "jp": "④１１／２０①",
+    "en": "④11/20①"
+  },
+  {
+    "id": "ovl05_u068",
+    "count": 3,
+    "jp": "④９／２９①",
+    "en": "④9/29①"
+  },
+  {
+    "id": "ovl05_u069",
+    "count": 3,
+    "jp": "⑤１５１ｃｍ①",
+    "en": "⑤151cm①"
+  },
+  {
+    "id": "ovl05_u070",
+    "count": 3,
+    "jp": "⑤１７２ｃｍ①",
+    "en": "⑤172cm①"
+  },
+  {
+    "id": "ovl05_u071",
+    "count": 3,
+    "jp": "⑤１８３ｃｍ①",
+    "en": "⑤183cm①"
+  },
+  {
+    "id": "ovl05_u072",
+    "count": 3,
+    "jp": "⑤１８４ｃｍ①",
+    "en": "⑤184cm①"
+  },
+  {
+    "id": "ovl05_u073",
+    "count": 3,
+    "jp": "⑤１９０ｃｍ①",
+    "en": "⑤190cm①"
+  },
+  {
+    "id": "ovl05_u074",
+    "count": 3,
+    "jp": "⑦スパルタテニススクール①",
+    "en": "⑦Spartan Tennis School①"
+  },
+  {
+    "id": "ovl05_u075",
+    "count": 3,
+    "jp": "⑦氷帝学園２年①",
+    "en": "⑦Hyotei 2nd Year①"
+  },
+  {
+    "id": "ovl05_u076",
+    "count": 3,
+    "jp": "⑦青春学園中等部１年①",
+    "en": "⑦Seigaku 1st Year①"
+  },
+  {
+    "id": "ovl05_u077",
+    "count": 3,
+    "jp": "ジャックナイフ①",
+    "en": "Jack Knife①"
+  },
+  {
+    "id": "ovl05_u078",
+    "count": 3,
+    "jp": "ツイストサーブ①",
+    "en": "Twist Serve①"
+  },
+  {
+    "id": "ovl05_u079",
+    "count": 3,
+    "jp": "収入ポイントが１．５倍になる①",
+    "en": "Earned points become 1.5x①"
+  },
+  {
+    "id": "ovl05_u080",
+    "count": 3,
+    "jp": "必要ポイント：５００Ｐ①",
+    "en": "Points Needed: 500P①"
+  },
+  {
+    "id": "ovl05_u081",
+    "count": 3,
+    "jp": "超ライジングショット①",
+    "en": "Super Rising Shot①"
+  },
+  {
+    "id": "ovl05_u082",
+    "count": 2,
+    "jp": "②スミス①",
+    "en": "②Smith①"
+  },
+  {
+    "id": "ovl05_u083",
+    "count": 2,
+    "jp": "②乾貞治①",
+    "en": "②Sadaharu Inui①"
+  },
+  {
+    "id": "ovl05_u084",
+    "count": 2,
+    "jp": "②壇太一①",
+    "en": "②Taichi Dan①"
+  },
+  {
+    "id": "ovl05_u085",
+    "count": 2,
+    "jp": "②宍戸亮①",
+    "en": "②Ryo Shishido①"
+  },
+  {
+    "id": "ovl05_u086",
+    "count": 2,
+    "jp": "②手塚国光①",
+    "en": "②Kunimitsu Tezuka①"
+  },
+  {
+    "id": "ovl05_u087",
+    "count": 2,
+    "jp": "②木更津淳①",
+    "en": "②Atsushi Kisarazu①"
+  },
+  {
+    "id": "ovl05_u088",
+    "count": 2,
+    "jp": "②榊太郎①",
+    "en": "②Taro Sakaki①"
+  },
+  {
+    "id": "ovl05_u089",
+    "count": 2,
+    "jp": "②橘杏①",
+    "en": "②Ann Tachibana①"
+  },
+  {
+    "id": "ovl05_u090",
+    "count": 2,
+    "jp": "②橘桔平①",
+    "en": "②Kippei Tachibana①"
+  },
+  {
+    "id": "ovl05_u091",
+    "count": 2,
+    "jp": "②真田弦一郎①",
+    "en": "②Genichiro Sanada①"
+  },
+  {
+    "id": "ovl05_u092",
+    "count": 2,
+    "jp": "②葵剣太郎①",
+    "en": "②Kentaro Aoi①"
+  },
+  {
+    "id": "ovl05_u093",
+    "count": 2,
+    "jp": "②観月はじめ①",
+    "en": "②Hajime Mizuki①"
+  },
+  {
+    "id": "ovl05_u094",
+    "count": 2,
+    "jp": "②越前リョーマ①",
+    "en": "②Ryoma Echizen①"
+  },
+  {
+    "id": "ovl05_u095",
+    "count": 2,
+    "jp": "②越前南次郎①",
+    "en": "②Nanjiro Echizen①"
+  },
+  {
+    "id": "ovl05_u096",
+    "count": 2,
+    "jp": "②跡部景吾①",
+    "en": "②Keigo Atobe①"
+  },
+  {
+    "id": "ovl05_u097",
+    "count": 2,
+    "jp": "④１／２①",
+    "en": "④1/2①"
+  },
+  {
+    "id": "ovl05_u098",
+    "count": 2,
+    "jp": "④１０／４①",
+    "en": "④10/4①"
+  },
+  {
+    "id": "ovl05_u099",
+    "count": 2,
+    "jp": "④１０／７①",
+    "en": "④10/7①"
+  },
+  {
+    "id": "ovl05_u100",
+    "count": 2,
+    "jp": "④１１／１１①",
+    "en": "④11/11①"
+  },
+  {
+    "id": "ovl05_u101",
+    "count": 2,
+    "jp": "④１１／３①",
+    "en": "④11/3①"
+  },
+  {
+    "id": "ovl05_u102",
+    "count": 2,
+    "jp": "④１２／２０①",
+    "en": "④12/20①"
+  },
+  {
+    "id": "ovl05_u103",
+    "count": 2,
+    "jp": "④１２／２４①",
+    "en": "④12/24①"
+  },
+  {
+    "id": "ovl05_u104",
+    "count": 2,
+    "jp": "④３／１４①",
+    "en": "④3/14①"
+  },
+  {
+    "id": "ovl05_u105",
+    "count": 2,
+    "jp": "④５／２１①",
+    "en": "④5/21①"
+  },
+  {
+    "id": "ovl05_u106",
+    "count": 2,
+    "jp": "④５／２７①",
+    "en": "④5/27①"
+  },
+  {
+    "id": "ovl05_u107",
+    "count": 2,
+    "jp": "④６／２８①",
+    "en": "④6/28①"
+  },
+  {
+    "id": "ovl05_u108",
+    "count": 2,
+    "jp": "④６／３①",
+    "en": "④6/3①"
+  },
+  {
+    "id": "ovl05_u109",
+    "count": 2,
+    "jp": "④７／３①",
+    "en": "④7/3①"
+  },
+  {
+    "id": "ovl05_u110",
+    "count": 2,
+    "jp": "④８／１３①",
+    "en": "④8/13①"
+  },
+  {
+    "id": "ovl05_u111",
+    "count": 2,
+    "jp": "④８／１５①",
+    "en": "④8/15①"
+  },
+  {
+    "id": "ovl05_u112",
+    "count": 2,
+    "jp": "⑤１４７ｃｍ①",
+    "en": "⑤147cm①"
+  },
+  {
+    "id": "ovl05_u113",
+    "count": 2,
+    "jp": "⑤１５５ｃｍ①",
+    "en": "⑤155cm①"
+  },
+  {
+    "id": "ovl05_u114",
+    "count": 2,
+    "jp": "⑤１６０ｃｍ①",
+    "en": "⑤160cm①"
+  },
+  {
+    "id": "ovl05_u115",
+    "count": 2,
+    "jp": "⑤１６３ｃｍ①",
+    "en": "⑤163cm①"
+  },
+  {
+    "id": "ovl05_u116",
+    "count": 2,
+    "jp": "⑤１６４ｃｍ①",
+    "en": "⑤164cm①"
+  },
+  {
+    "id": "ovl05_u117",
+    "count": 2,
+    "jp": "⑤１６６ｃｍ①",
+    "en": "⑤166cm①"
+  },
+  {
+    "id": "ovl05_u118",
+    "count": 2,
+    "jp": "⑤１６７ｃｍ①",
+    "en": "⑤167cm①"
+  },
+  {
+    "id": "ovl05_u119",
+    "count": 2,
+    "jp": "⑤１７４ｃｍ①",
+    "en": "⑤174cm①"
+  },
+  {
+    "id": "ovl05_u120",
+    "count": 2,
+    "jp": "⑦不動峰中３年①",
+    "en": "⑦Fudomine 3rd Year①"
+  },
+  {
+    "id": "ovl05_u121",
+    "count": 2,
+    "jp": "⑦六角中１年①",
+    "en": "⑦Rokkaku 1st Year①"
+  },
+  {
+    "id": "ovl05_u122",
+    "count": 2,
+    "jp": "⑦六角中２年①",
+    "en": "⑦Rokkaku 2nd Year①"
+  },
+  {
+    "id": "ovl05_u123",
+    "count": 2,
+    "jp": "⑦山吹中１年①",
+    "en": "⑦Yamabuki 1st Year①"
+  },
+  {
+    "id": "ovl05_u124",
+    "count": 2,
+    "jp": "⑦氷帝学園テニス部顧問①",
+    "en": "⑦Hyotei Club Advisor①"
+  },
+  {
+    "id": "ovl05_u125",
+    "count": 2,
+    "jp": "⑦聖ルドルフ学院２年①",
+    "en": "⑦St. Rudolph 2nd Year①"
+  },
+  {
+    "id": "ovl05_u126",
+    "count": 2,
+    "jp": "⑦青春学園中等部２年①",
+    "en": "⑦Seigaku 2nd Year①"
+  },
+  {
+    "id": "ovl05_u127",
+    "count": 2,
+    "jp": "⑦青春学園ＯＢ①",
+    "en": "⑦Seigaku Alumnus①"
+  },
+  {
+    "id": "ovl05_u128",
+    "count": 2,
+    "jp": "⑱①",
+    "en": "⑱①"
+  },
+  {
+    "id": "ovl05_u129",
+    "count": 2,
+    "jp": "お兄ちゃんに習った①",
+    "en": "Learned from Big Bro①"
+  },
+  {
+    "id": "ovl05_u130",
+    "count": 2,
+    "jp": "きょく）①",
+    "en": "(Dokusokyoku)①"
+  },
+  {
+    "id": "ovl05_u131",
+    "count": 2,
+    "jp": "わっ前が見えないです①",
+    "en": "Whoa! I Can't See Ahead!①"
+  },
+  {
+    "id": "ovl05_u132",
+    "count": 2,
+    "jp": "わわっ真っ暗だっ①",
+    "en": "Wah! It's Pitch Black!①"
+  },
+  {
+    "id": "ovl05_u133",
+    "count": 2,
+    "jp": "をロックする①",
+    "en": "status area①"
+  },
+  {
+    "id": "ovl05_u134",
+    "count": 2,
+    "jp": "アドヴァイス①",
+    "en": "Advice①"
+  },
+  {
+    "id": "ovl05_u135",
+    "count": 2,
+    "jp": "アプリコットゲイザー①",
+    "en": "Apricot Gazer①"
+  },
+  {
+    "id": "ovl05_u136",
+    "count": 2,
+    "jp": "アプリコットリターン①",
+    "en": "Apricot Return①"
+  },
+  {
+    "id": "ovl05_u137",
+    "count": 2,
+    "jp": "インサイト①",
+    "en": "Insight①"
+  },
+  {
+    "id": "ovl05_u138",
+    "count": 2,
+    "jp": "インテリジェントアイ①",
+    "en": "Intelligent Eye①"
+  },
+  {
+    "id": "ovl05_u139",
+    "count": 2,
+    "jp": "インテリジェントショット①",
+    "en": "Intelligent Shot①"
+  },
+  {
+    "id": "ovl05_u140",
+    "count": 2,
+    "jp": "インテリジェントロック①",
+    "en": "Intelligent Lock①"
+  },
+  {
+    "id": "ovl05_u141",
+    "count": 2,
+    "jp": "イ中のみ変更可能①",
+    "en": "strategy when out of play①"
+  },
+  {
+    "id": "ovl05_u142",
+    "count": 2,
+    "jp": "ウェスタンマグナム①",
+    "en": "Western Magnum①"
+  },
+  {
+    "id": "ovl05_u143",
+    "count": 2,
+    "jp": "エアウォークドロップ①",
+    "en": "Air Walk Drop①"
+  },
+  {
+    "id": "ovl05_u144",
+    "count": 2,
+    "jp": "コノヤロウ！①",
+    "en": "You Bastard!①"
+  },
+  {
+    "id": "ovl05_u145",
+    "count": 2,
+    "jp": "コートがつるつるです①",
+    "en": "The Court Is Slippery!①"
+  },
+  {
+    "id": "ovl05_u146",
+    "count": 2,
+    "jp": "コーナーショット①",
+    "en": "Corner Shot①"
+  },
+  {
+    "id": "ovl05_u147",
+    "count": 2,
+    "jp": "サイレントアンガー①",
+    "en": "Silent Anger①"
+  },
+  {
+    "id": "ovl05_u148",
+    "count": 2,
+    "jp": "サイレントドロップ①",
+    "en": "Silent Drop①"
+  },
+  {
+    "id": "ovl05_u149",
+    "count": 2,
+    "jp": "サムライの血①",
+    "en": "Blood of a Samurai①"
+  },
+  {
+    "id": "ovl05_u150",
+    "count": 2,
+    "jp": "サーブ①",
+    "en": "Serve①"
+  },
+  {
+    "id": "ovl05_u151",
+    "count": 2,
+    "jp": "スイッチブレード①",
+    "en": "Switchblade①"
+  },
+  {
+    "id": "ovl05_u152",
+    "count": 2,
+    "jp": "スタングレネード①",
+    "en": "Stun Grenade①"
+  },
+  {
+    "id": "ovl05_u153",
+    "count": 2,
+    "jp": "スパルタ式レッスン①",
+    "en": "Spartan Lesson①"
+  },
+  {
+    "id": "ovl05_u154",
+    "count": 2,
+    "jp": "ダダダダァーン①",
+    "en": "Da-Da-Da-Daaaan!①"
+  },
+  {
+    "id": "ovl05_u155",
+    "count": 2,
+    "jp": "ダンクスマッシュ①",
+    "en": "Dunk Smash①"
+  },
+  {
+    "id": "ovl05_u156",
+    "count": 2,
+    "jp": "チューも出来ない！①",
+    "en": "Can't Even Kiss Me!①"
+  },
+  {
+    "id": "ovl05_u157",
+    "count": 2,
+    "jp": "ツイストスマッシュ①",
+    "en": "Twist Smash①"
+  },
+  {
+    "id": "ovl05_u158",
+    "count": 2,
+    "jp": "ディープライジング①",
+    "en": "Deep Rising①"
+  },
+  {
+    "id": "ovl05_u159",
+    "count": 2,
+    "jp": "ドライブＡ①",
+    "en": "Drive A①"
+  },
+  {
+    "id": "ovl05_u160",
+    "count": 2,
+    "jp": "ドライブＢ①",
+    "en": "Drive B①"
+  },
+  {
+    "id": "ovl05_u161",
+    "count": 2,
+    "jp": "バギーホイップショット①",
+    "en": "Buggy Whip Shot①"
+  },
+  {
+    "id": "ovl05_u162",
+    "count": 2,
+    "jp": "フェザードロップ①",
+    "en": "Feather Drop①"
+  },
+  {
+    "id": "ovl05_u163",
+    "count": 2,
+    "jp": "ブラウビート①",
+    "en": "Browbeat①"
+  },
+  {
+    "id": "ovl05_u164",
+    "count": 2,
+    "jp": "プレッシャーサーブ①",
+    "en": "Pressure Serve①"
+  },
+  {
+    "id": "ovl05_u165",
+    "count": 2,
+    "jp": "プレッシャードロップ①",
+    "en": "Pressure Drop①"
+  },
+  {
+    "id": "ovl05_u166",
+    "count": 2,
+    "jp": "ベンドサーブ①",
+    "en": "Bend Serve①"
+  },
+  {
+    "id": "ovl05_u167",
+    "count": 2,
+    "jp": "ムーンボレー①",
+    "en": "Moon Volley①"
+  },
+  {
+    "id": "ovl05_u168",
+    "count": 2,
+    "jp": "ライアットショットガン①",
+    "en": "Riot Shotgun①"
+  },
+  {
+    "id": "ovl05_u169",
+    "count": 2,
+    "jp": "リターン①",
+    "en": "Return①"
+  },
+  {
+    "id": "ovl05_u170",
+    "count": 2,
+    "jp": "リーピングトップスピン①",
+    "en": "Leaping Topspin①"
+  },
+  {
+    "id": "ovl05_u171",
+    "count": 2,
+    "jp": "レギュラー外し①",
+    "en": "Drop from Regulars①"
+  },
+  {
+    "id": "ovl05_u172",
+    "count": 2,
+    "jp": "レーザービーム①",
+    "en": "Laser Beam①"
+  },
+  {
+    "id": "ovl05_u173",
+    "count": 2,
+    "jp": "不可視球が見えるようになる①",
+    "en": "Lets you see invisible shots①"
+  },
+  {
+    "id": "ovl05_u174",
+    "count": 2,
+    "jp": "何てボクって凄い！①",
+    "en": "How Amazing Am I!①"
+  },
+  {
+    "id": "ovl05_u175",
+    "count": 2,
+    "jp": "信頼への独奏曲（どくそう①",
+    "en": "Solo of Trust①"
+  },
+  {
+    "id": "ovl05_u176",
+    "count": 2,
+    "jp": "先の先（せんのせん）①",
+    "en": "Sen no Sen①"
+  },
+  {
+    "id": "ovl05_u177",
+    "count": 2,
+    "jp": "全力で来い①",
+    "en": "Come at Me Full Power!①"
+  },
+  {
+    "id": "ovl05_u178",
+    "count": 2,
+    "jp": "円波（えんは）①",
+    "en": "Enha (Circle Wave)①"
+  },
+  {
+    "id": "ovl05_u179",
+    "count": 2,
+    "jp": "切先返（きっさきがえし）①",
+    "en": "Kissaki Gaeshi①"
+  },
+  {
+    "id": "ovl05_u180",
+    "count": 2,
+    "jp": "対戦相手のステータスエリア①",
+    "en": "Locks the opponent's①"
+  },
+  {
+    "id": "ovl05_u181",
+    "count": 2,
+    "jp": "対戦相手の作戦変更がアウトプレ①",
+    "en": "Opponent can only change①"
+  },
+  {
+    "id": "ovl05_u182",
+    "count": 2,
+    "jp": "後の先（ごのせん）①",
+    "en": "Go no Sen①"
+  },
+  {
+    "id": "ovl05_u183",
+    "count": 2,
+    "jp": "必要ポイント：０Ｐ①",
+    "en": "Points Needed: 0P①"
+  },
+  {
+    "id": "ovl05_u184",
+    "count": 2,
+    "jp": "悲劇への鎮魂曲（レクイエム）①",
+    "en": "Requiem to Tragedy①"
+  },
+  {
+    "id": "ovl05_u185",
+    "count": 2,
+    "jp": "手塚ゾーン①",
+    "en": "Tezuka Zone①"
+  },
+  {
+    "id": "ovl05_u186",
+    "count": 2,
+    "jp": "最大使用回数：４①",
+    "en": "Max Uses: 4①"
+  },
+  {
+    "id": "ovl05_u187",
+    "count": 2,
+    "jp": "最大使用回数：５①",
+    "en": "Max Uses: 5①"
+  },
+  {
+    "id": "ovl05_u188",
+    "count": 2,
+    "jp": "桃ちゃんに習った①",
+    "en": "Learned from Momo-chan①"
+  },
+  {
+    "id": "ovl05_u189",
+    "count": 2,
+    "jp": "破滅への輪舞曲（ロンド）①",
+    "en": "Rondo Towards Destruction①"
+  },
+  {
+    "id": "ovl05_u190",
+    "count": 2,
+    "jp": "絶望への前奏曲（プレリュード）①",
+    "en": "Prelude to Despair①"
+  },
+  {
+    "id": "ovl05_u191",
+    "count": 2,
+    "jp": "美技：パターンＡ①",
+    "en": "Fine Play: Pattern A①"
+  },
+  {
+    "id": "ovl05_u192",
+    "count": 2,
+    "jp": "美技：パターンＢ①",
+    "en": "Fine Play: Pattern B①"
+  },
+  {
+    "id": "ovl05_u193",
+    "count": 2,
+    "jp": "逆です小僧さん①",
+    "en": "Other Way, Kiddo①"
+  },
+  {
+    "id": "ovl05_u194",
+    "count": 2,
+    "jp": "風林火山：火（か）①",
+    "en": "Furin Kazan: Fire①"
+  },
+  {
+    "id": "ovl05_u195",
+    "count": 2,
+    "jp": "風林火山：風（ふう）①",
+    "en": "Furin Kazan: Wind①"
+  },
+  {
+    "id": "ovl05_u196",
+    "count": 2,
+    "jp": "黒薔薇のラプソディー①",
+    "en": "Black Rose Rhapsody①"
+  },
+  {
+    "id": "ovl05_u197",
+    "count": 2,
+    "jp": "ＣＯＯＬドライブ①",
+    "en": "COOL Drive①"
+  },
+  {
+    "id": "ovl05_u198",
+    "count": 2,
+    "jp": "Ｄ．Ａ．Ｅ．①",
+    "en": "D.A.E.①"
+  },
+  {
+    "id": "ovl05_u199",
+    "count": 2,
+    "jp": "Ｄ．Ｇ．Ｃ．①",
+    "en": "D.G.C.①"
+  },
+  {
+    "id": "ovl05_u200",
+    "count": 2,
+    "jp": "Ｄ．Ｒ．Ｓ．①",
+    "en": "D.R.S.①"
+  },
+  {
+    "id": "ovl05_u201",
+    "count": 2,
+    "jp": "ＰＡ装着命令①",
+    "en": "PA Equip Order①"
+  },
+  {
+    "id": "ovl05_u202",
+    "count": 2,
+    "jp": "ＰＷ装着命令①",
+    "en": "PW Equip Order①"
+  },
+  {
+    "id": "ovl05_u203",
+    "count": 2,
+    "jp": "Ｓ．Ｓ．Ｓ．①",
+    "en": "S.S.S.①"
+  },
+  {
+    "id": "ovl05_u204",
+    "count": 1,
+    "jp": "②おじい①",
+    "en": "②Ojii①"
+  },
+  {
+    "id": "ovl05_u205",
+    "count": 1,
+    "jp": "②ジャッカル桑原①",
+    "en": "②Jackal Kuwahara①"
+  },
+  {
+    "id": "ovl05_u206",
+    "count": 1,
+    "jp": "②不二周助①",
+    "en": "②Shusuke Fuji①"
+  },
+  {
+    "id": "ovl05_u207",
+    "count": 1,
+    "jp": "②不二裕太①",
+    "en": "②Yuta Fuji①"
+  },
+  {
+    "id": "ovl05_u208",
+    "count": 1,
+    "jp": "②丸井ブン太①",
+    "en": "②Bunta Marui①"
+  },
+  {
+    "id": "ovl05_u209",
+    "count": 1,
+    "jp": "②亜久津仁①",
+    "en": "②Jin Akutsu①"
+  },
+  {
+    "id": "ovl05_u210",
+    "count": 1,
+    "jp": "②仁王雅治①",
+    "en": "②Masaharu Nio①"
+  },
+  {
+    "id": "ovl05_u211",
+    "count": 1,
+    "jp": "②伊武深司①",
+    "en": "②Shinji Ibu①"
+  },
+  {
+    "id": "ovl05_u212",
+    "count": 1,
+    "jp": "②伴田幹也①",
+    "en": "②Mikiya Banda①"
+  },
+  {
+    "id": "ovl05_u213",
+    "count": 1,
+    "jp": "②佐伯虎次郎①",
+    "en": "②Kojiro Saeki①"
+  },
+  {
+    "id": "ovl05_u214",
+    "count": 1,
+    "jp": "②切原赤也①",
+    "en": "②Akaya Kirihara①"
+  },
+  {
+    "id": "ovl05_u215",
+    "count": 1,
+    "jp": "②千石清純①",
+    "en": "②Kiyosumi Sengoku①"
+  },
+  {
+    "id": "ovl05_u216",
+    "count": 1,
+    "jp": "②南健太郎①",
+    "en": "②Kentaro Minami①"
+  },
+  {
+    "id": "ovl05_u217",
+    "count": 1,
+    "jp": "②向日岳人①",
+    "en": "②Gakuto Mukahi①"
+  },
+  {
+    "id": "ovl05_u218",
+    "count": 1,
+    "jp": "②大和祐大①",
+    "en": "②Yudai Yamato①"
+  },
+  {
+    "id": "ovl05_u219",
+    "count": 1,
+    "jp": "②大石秀一郎①",
+    "en": "②Shuichiro Oishi①"
+  },
+  {
+    "id": "ovl05_u220",
+    "count": 1,
+    "jp": "②天根ヒカル①",
+    "en": "②Hikaru Amane①"
+  },
+  {
+    "id": "ovl05_u221",
+    "count": 1,
+    "jp": "②季楽靖幸①",
+    "en": "②Yasuyuki Kiraku①"
+  },
+  {
+    "id": "ovl05_u222",
+    "count": 1,
+    "jp": "②室町十次①",
+    "en": "②Toji Muromachi①"
+  },
+  {
+    "id": "ovl05_u223",
+    "count": 1,
+    "jp": "②幸村精市①",
+    "en": "②Seiichi Yukimura①"
+  },
+  {
+    "id": "ovl05_u224",
+    "count": 1,
+    "jp": "②忍足侑士①",
+    "en": "②Yushi Oshitari①"
+  },
+  {
+    "id": "ovl05_u225",
+    "count": 1,
+    "jp": "②日吉若①",
+    "en": "②Wakashi Hiyoshi①"
+  },
+  {
+    "id": "ovl05_u226",
+    "count": 1,
+    "jp": "②木更津亮①",
+    "en": "②Ryo Kisarazu①"
+  },
+  {
+    "id": "ovl05_u227",
+    "count": 1,
+    "jp": "②東方雅美①",
+    "en": "②Masami Higashikata①"
+  },
+  {
+    "id": "ovl05_u228",
+    "count": 1,
+    "jp": "②柳沢慎也①",
+    "en": "②Shinya Yanagisawa①"
+  },
+  {
+    "id": "ovl05_u229",
+    "count": 1,
+    "jp": "②柳生比呂士①",
+    "en": "②Hiroshi Yagyu①"
+  },
+  {
+    "id": "ovl05_u230",
+    "count": 1,
+    "jp": "②柳蓮二①",
+    "en": "②Renji Yanagi①"
+  },
+  {
+    "id": "ovl05_u231",
+    "count": 1,
+    "jp": "②桃城武①",
+    "en": "②Takeshi Momoshiro①"
+  },
+  {
+    "id": "ovl05_u232",
+    "count": 1,
+    "jp": "②桜井雅也①",
+    "en": "②Masaya Sakurai①"
+  },
+  {
+    "id": "ovl05_u233",
+    "count": 1,
+    "jp": "②樹希彦①",
+    "en": "②Marehiko Itsuki①"
+  },
+  {
+    "id": "ovl05_u234",
+    "count": 1,
+    "jp": "②樺地崇弘①",
+    "en": "②Munehiro Kabaji①"
+  },
+  {
+    "id": "ovl05_u235",
+    "count": 1,
+    "jp": "②河村隆①",
+    "en": "②Takashi Kawamura①"
+  },
+  {
+    "id": "ovl05_u236",
+    "count": 1,
+    "jp": "②海堂薫①",
+    "en": "②Kaoru Kaido①"
+  },
+  {
+    "id": "ovl05_u237",
+    "count": 1,
+    "jp": "②滝萩之介①",
+    "en": "②Haginoshuke Taki①"
+  },
+  {
+    "id": "ovl05_u238",
+    "count": 1,
+    "jp": "②石田鉄①",
+    "en": "②Tetsu Ishida①"
+  },
+  {
+    "id": "ovl05_u239",
+    "count": 1,
+    "jp": "②神尾アキラ①",
+    "en": "②Akira Kamio①"
+  },
+  {
+    "id": "ovl05_u240",
+    "count": 1,
+    "jp": "②福士ミチル①",
+    "en": "②Michiru Fukushi①"
+  },
+  {
+    "id": "ovl05_u241",
+    "count": 1,
+    "jp": "②竜崎スミレ①",
+    "en": "②Sumire Ryuzaki①"
+  },
+  {
+    "id": "ovl05_u242",
+    "count": 1,
+    "jp": "②竜崎桜乃①",
+    "en": "②Sakuno Ryuzaki①"
+  },
+  {
+    "id": "ovl05_u243",
+    "count": 1,
+    "jp": "②竹内倫子①",
+    "en": "②Rinko Takeuchi①"
+  },
+  {
+    "id": "ovl05_u244",
+    "count": 1,
+    "jp": "②芥川慈郎①",
+    "en": "②Jiro Akutagawa①"
+  },
+  {
+    "id": "ovl05_u245",
+    "count": 1,
+    "jp": "②菊丸英二①",
+    "en": "②Eiji Kikumaru①"
+  },
+  {
+    "id": "ovl05_u246",
+    "count": 1,
+    "jp": "②赤澤吉朗①",
+    "en": "②Yoshiro Akazawa①"
+  },
+  {
+    "id": "ovl05_u247",
+    "count": 1,
+    "jp": "②金田一郎①",
+    "en": "②Ichiro Kaneda①"
+  },
+  {
+    "id": "ovl05_u248",
+    "count": 1,
+    "jp": "②鳳長太郎①",
+    "en": "②Chotaro Otori①"
+  },
+  {
+    "id": "ovl05_u249",
+    "count": 1,
+    "jp": "②黒羽春風①",
+    "en": "②Harukaze Kurobane①"
+  },
+  {
+    "id": "ovl05_u250",
+    "count": 1,
+    "jp": "③謎①",
+    "en": "③???①"
+  },
+  {
+    "id": "ovl05_u251",
+    "count": 1,
+    "jp": "④謎①",
+    "en": "④???①"
+  },
+  {
+    "id": "ovl05_u252",
+    "count": 1,
+    "jp": "④１／１４①",
+    "en": "④1/14①"
+  },
+  {
+    "id": "ovl05_u253",
+    "count": 1,
+    "jp": "④１／３①",
+    "en": "④1/3①"
+  },
+  {
+    "id": "ovl05_u254",
+    "count": 1,
+    "jp": "④１０／１①",
+    "en": "④10/1①"
+  },
+  {
+    "id": "ovl05_u255",
+    "count": 1,
+    "jp": "④１０／１５①",
+    "en": "④10/15①"
+  },
+  {
+    "id": "ovl05_u256",
+    "count": 1,
+    "jp": "④１０／１９①",
+    "en": "④10/19①"
+  },
+  {
+    "id": "ovl05_u257",
+    "count": 1,
+    "jp": "④１０／２９①",
+    "en": "④10/29①"
+  },
+  {
+    "id": "ovl05_u258",
+    "count": 1,
+    "jp": "④１０／３１①",
+    "en": "④10/31①"
+  },
+  {
+    "id": "ovl05_u259",
+    "count": 1,
+    "jp": "④１１／１４①",
+    "en": "④11/14①"
+  },
+  {
+    "id": "ovl05_u260",
+    "count": 1,
+    "jp": "④１１／１８①",
+    "en": "④11/18①"
+  },
+  {
+    "id": "ovl05_u261",
+    "count": 1,
+    "jp": "④１１／２１①",
+    "en": "④11/21①"
+  },
+  {
+    "id": "ovl05_u262",
+    "count": 1,
+    "jp": "④１１／２２①",
+    "en": "④11/22①"
+  },
+  {
+    "id": "ovl05_u263",
+    "count": 1,
+    "jp": "④１１／２５①",
+    "en": "④11/25①"
+  },
+  {
+    "id": "ovl05_u264",
+    "count": 1,
+    "jp": "④１１／２８①",
+    "en": "④11/28①"
+  },
+  {
+    "id": "ovl05_u265",
+    "count": 1,
+    "jp": "④１１／３０①",
+    "en": "④11/30①"
+  },
+  {
+    "id": "ovl05_u266",
+    "count": 1,
+    "jp": "④１２／３１①",
+    "en": "④12/31①"
+  },
+  {
+    "id": "ovl05_u267",
+    "count": 1,
+    "jp": "④１２／４①",
+    "en": "④12/4①"
+  },
+  {
+    "id": "ovl05_u268",
+    "count": 1,
+    "jp": "④１２／５①",
+    "en": "④12/5①"
+  },
+  {
+    "id": "ovl05_u269",
+    "count": 1,
+    "jp": "④１２／９①",
+    "en": "④12/9①"
+  },
+  {
+    "id": "ovl05_u270",
+    "count": 1,
+    "jp": "④２／１４①",
+    "en": "④2/14①"
+  },
+  {
+    "id": "ovl05_u271",
+    "count": 1,
+    "jp": "④２／１８①",
+    "en": "④2/18①"
+  },
+  {
+    "id": "ovl05_u272",
+    "count": 1,
+    "jp": "④２／２９①",
+    "en": "④2/29①"
+  },
+  {
+    "id": "ovl05_u273",
+    "count": 1,
+    "jp": "④３／５①",
+    "en": "④3/5①"
+  },
+  {
+    "id": "ovl05_u274",
+    "count": 1,
+    "jp": "④４／２①",
+    "en": "④4/2①"
+  },
+  {
+    "id": "ovl05_u275",
+    "count": 1,
+    "jp": "④４／２０①",
+    "en": "④4/20①"
+  },
+  {
+    "id": "ovl05_u276",
+    "count": 1,
+    "jp": "④４／３０①",
+    "en": "④4/30①"
+  },
+  {
+    "id": "ovl05_u277",
+    "count": 1,
+    "jp": "④５／１１①",
+    "en": "④5/11①"
+  },
+  {
+    "id": "ovl05_u278",
+    "count": 1,
+    "jp": "④５／３①",
+    "en": "④5/3①"
+  },
+  {
+    "id": "ovl05_u279",
+    "count": 1,
+    "jp": "④５／５①",
+    "en": "④5/5①"
+  },
+  {
+    "id": "ovl05_u280",
+    "count": 1,
+    "jp": "④６／４①",
+    "en": "④6/4①"
+  },
+  {
+    "id": "ovl05_u281",
+    "count": 1,
+    "jp": "④７／１①",
+    "en": "④7/1①"
+  },
+  {
+    "id": "ovl05_u282",
+    "count": 1,
+    "jp": "④７／２３①",
+    "en": "④7/23①"
+  },
+  {
+    "id": "ovl05_u283",
+    "count": 1,
+    "jp": "④８／２５①",
+    "en": "④8/25①"
+  },
+  {
+    "id": "ovl05_u284",
+    "count": 1,
+    "jp": "④８／２６①",
+    "en": "④8/26①"
+  },
+  {
+    "id": "ovl05_u285",
+    "count": 1,
+    "jp": "④８／３①",
+    "en": "④8/3①"
+  },
+  {
+    "id": "ovl05_u286",
+    "count": 1,
+    "jp": "④８／３１①",
+    "en": "④8/31①"
+  },
+  {
+    "id": "ovl05_u287",
+    "count": 1,
+    "jp": "④８／８①",
+    "en": "④8/8①"
+  },
+  {
+    "id": "ovl05_u288",
+    "count": 1,
+    "jp": "④９／１０①",
+    "en": "④9/10①"
+  },
+  {
+    "id": "ovl05_u289",
+    "count": 1,
+    "jp": "④９／１２①",
+    "en": "④9/12①"
+  },
+  {
+    "id": "ovl05_u290",
+    "count": 1,
+    "jp": "④９／２５①",
+    "en": "④9/25①"
+  },
+  {
+    "id": "ovl05_u291",
+    "count": 1,
+    "jp": "⑤１５０ｃｍ①",
+    "en": "⑤150cm①"
+  },
+  {
+    "id": "ovl05_u292",
+    "count": 1,
+    "jp": "⑤１５７ｃｍ①",
+    "en": "⑤157cm①"
+  },
+  {
+    "id": "ovl05_u293",
+    "count": 1,
+    "jp": "⑤１５８ｃｍ①",
+    "en": "⑤158cm①"
+  },
+  {
+    "id": "ovl05_u294",
+    "count": 1,
+    "jp": "⑤１６９ｃｍ①",
+    "en": "⑤169cm①"
+  },
+  {
+    "id": "ovl05_u295",
+    "count": 1,
+    "jp": "⑤１７１ｃｍ①",
+    "en": "⑤171cm①"
+  },
+  {
+    "id": "ovl05_u296",
+    "count": 1,
+    "jp": "⑤１７３ｃｍ①",
+    "en": "⑤173cm①"
+  },
+  {
+    "id": "ovl05_u297",
+    "count": 1,
+    "jp": "⑤１７６ｃｍ①",
+    "en": "⑤176cm①"
+  },
+  {
+    "id": "ovl05_u298",
+    "count": 1,
+    "jp": "⑤１７７ｃｍ①",
+    "en": "⑤177cm①"
+  },
+  {
+    "id": "ovl05_u299",
+    "count": 1,
+    "jp": "⑤１８１ｃｍ①",
+    "en": "⑤181cm①"
+  },
+  {
+    "id": "ovl05_u300",
+    "count": 1,
+    "jp": "⑤１８５ｃｍ①",
+    "en": "⑤185cm①"
+  },
+  {
+    "id": "ovl05_u301",
+    "count": 1,
+    "jp": "⑤１８７ｃｍ①",
+    "en": "⑤187cm①"
+  },
+  {
+    "id": "ovl05_u302",
+    "count": 1,
+    "jp": "⑤１８８ｃｍ①",
+    "en": "⑤188cm①"
+  },
+  {
+    "id": "ovl05_u303",
+    "count": 1,
+    "jp": "⑥謎①",
+    "en": "⑥???①"
+  },
+  {
+    "id": "ovl05_u304",
+    "count": 1,
+    "jp": "⑦六角中テニス部顧問①",
+    "en": "⑦Rokkaku Club Advisor①"
+  },
+  {
+    "id": "ovl05_u305",
+    "count": 1,
+    "jp": "⑦山吹中テニス部顧問①",
+    "en": "⑦Yamabuki Club Advisor①"
+  },
+  {
+    "id": "ovl05_u306",
+    "count": 1,
+    "jp": "⑦山吹中２年①",
+    "en": "⑦Yamabuki 2nd Year①"
+  },
+  {
+    "id": "ovl05_u307",
+    "count": 1,
+    "jp": "⑦立海大附属中２年①",
+    "en": "⑦Rikkai 2nd Year①"
+  },
+  {
+    "id": "ovl05_u308",
+    "count": 1,
+    "jp": "⑦緑山中２年①",
+    "en": "⑦Midoriyama 2nd Year①"
+  },
+  {
+    "id": "ovl05_u309",
+    "count": 1,
+    "jp": "⑦銀華中３年①",
+    "en": "⑦Ginka 3rd Year①"
+  },
+  {
+    "id": "ovl05_u310",
+    "count": 1,
+    "jp": "⑦青春学園テニス部顧問①",
+    "en": "⑦Seigaku Club Advisor①"
+  },
+  {
+    "id": "ovl05_u311",
+    "count": 1,
+    "jp": "⑦青春学園高等部２年①",
+    "en": "⑦Seigaku High 2nd Yr①"
+  },
+  {
+    "id": "ovl05_u312",
+    "count": 1,
+    "jp": "あえて守備①",
+    "en": "Intentional Defense①"
+  },
+  {
+    "id": "ovl05_u313",
+    "count": 1,
+    "jp": "おばあちゃんに習った①",
+    "en": "Learned from Grandma①"
+  },
+  {
+    "id": "ovl05_u314",
+    "count": 1,
+    "jp": "お気楽スマッシュ①",
+    "en": "Easygoing Smash①"
+  },
+  {
+    "id": "ovl05_u315",
+    "count": 1,
+    "jp": "かまいたち①",
+    "en": "Kamaitachi①"
+  },
+  {
+    "id": "ovl05_u316",
+    "count": 1,
+    "jp": "が負けていると必要ポイントが①",
+    "en": "in games, required points①"
+  },
+  {
+    "id": "ovl05_u317",
+    "count": 1,
+    "jp": "このボケェ！①",
+    "en": "You Idiot!①"
+  },
+  {
+    "id": "ovl05_u318",
+    "count": 1,
+    "jp": "じん）①",
+    "en": "(Boran Hadojin)①"
+  },
+  {
+    "id": "ovl05_u319",
+    "count": 1,
+    "jp": "その程度か小僧①",
+    "en": "Is That All, Kid?①"
+  },
+  {
+    "id": "ovl05_u320",
+    "count": 1,
+    "jp": "つまらないジョーク①",
+    "en": "Lame Joke①"
+  },
+  {
+    "id": "ovl05_u321",
+    "count": 1,
+    "jp": "ぼやき①",
+    "en": "Grumbling①"
+  },
+  {
+    "id": "ovl05_u322",
+    "count": 1,
+    "jp": "アイスマジック①",
+    "en": "Ice Magic①"
+  },
+  {
+    "id": "ovl05_u323",
+    "count": 1,
+    "jp": "アクロバティックボレー①",
+    "en": "Acrobatic Volley①"
+  },
+  {
+    "id": "ovl05_u324",
+    "count": 1,
+    "jp": "アブソリュートスポット①",
+    "en": "Absolute Spot①"
+  },
+  {
+    "id": "ovl05_u325",
+    "count": 1,
+    "jp": "アレ①",
+    "en": "That Thing①"
+  },
+  {
+    "id": "ovl05_u326",
+    "count": 1,
+    "jp": "イリュージョンドロップ①",
+    "en": "Illusion Drop①"
+  },
+  {
+    "id": "ovl05_u327",
+    "count": 1,
+    "jp": "ウィットとユーモア①",
+    "en": "Wit and Humor①"
+  },
+  {
+    "id": "ovl05_u328",
+    "count": 1,
+    "jp": "ウォールヒット①",
+    "en": "Wall Hit①"
+  },
+  {
+    "id": "ovl05_u329",
+    "count": 1,
+    "jp": "エアウォークスマッシュ①",
+    "en": "Air Walk Smash①"
+  },
+  {
+    "id": "ovl05_u330",
+    "count": 1,
+    "jp": "エアウォークラッシュ①",
+    "en": "Air Walk Rush①"
+  },
+  {
+    "id": "ovl05_u331",
+    "count": 1,
+    "jp": "エアウォークロブ①",
+    "en": "Air Walk Lob①"
+  },
+  {
+    "id": "ovl05_u332",
+    "count": 1,
+    "jp": "エアシャトル①",
+    "en": "Air Shuttle①"
+  },
+  {
+    "id": "ovl05_u333",
+    "count": 1,
+    "jp": "エアドライブロブ①",
+    "en": "Air Drive Lob①"
+  },
+  {
+    "id": "ovl05_u334",
+    "count": 1,
+    "jp": "エクリプス①",
+    "en": "Eclipse①"
+  },
+  {
+    "id": "ovl05_u335",
+    "count": 1,
+    "jp": "オフェンスＸ（えっくす）①",
+    "en": "Offense X①"
+  },
+  {
+    "id": "ovl05_u336",
+    "count": 1,
+    "jp": "オレってラッキー！！①",
+    "en": "I'm So Lucky!!①"
+  },
+  {
+    "id": "ovl05_u337",
+    "count": 1,
+    "jp": "オーバーツイストスピン①",
+    "en": "Over Twist Spin①"
+  },
+  {
+    "id": "ovl05_u338",
+    "count": 1,
+    "jp": "オーバーブラッド①",
+    "en": "Overblood①"
+  },
+  {
+    "id": "ovl05_u339",
+    "count": 1,
+    "jp": "カウンターボレー①",
+    "en": "Counter Volley①"
+  },
+  {
+    "id": "ovl05_u340",
+    "count": 1,
+    "jp": "キックサーブ①",
+    "en": "Kick Serve①"
+  },
+  {
+    "id": "ovl05_u341",
+    "count": 1,
+    "jp": "キャプテンシー①",
+    "en": "Captaincy①"
+  },
+  {
+    "id": "ovl05_u342",
+    "count": 1,
+    "jp": "ギンガーボレー①",
+    "en": "Ginga Volley①"
+  },
+  {
+    "id": "ovl05_u343",
+    "count": 1,
+    "jp": "クイックサーブ①",
+    "en": "Quick Serve①"
+  },
+  {
+    "id": "ovl05_u344",
+    "count": 1,
+    "jp": "クロスボレー①",
+    "en": "Cross Volley①"
+  },
+  {
+    "id": "ovl05_u345",
+    "count": 1,
+    "jp": "グレイト波動球①",
+    "en": "Great Hadokyu①"
+  },
+  {
+    "id": "ovl05_u346",
+    "count": 1,
+    "jp": "コバチ落とし①",
+    "en": "Kobachi Otoshi①"
+  },
+  {
+    "id": "ovl05_u347",
+    "count": 1,
+    "jp": "コブラロビング①",
+    "en": "Cobra Lobbing①"
+  },
+  {
+    "id": "ovl05_u348",
+    "count": 1,
+    "jp": "コンビプレイ①",
+    "en": "Combo Play①"
+  },
+  {
+    "id": "ovl05_u349",
+    "count": 1,
+    "jp": "コーナーサーブ①",
+    "en": "Corner Serve①"
+  },
+  {
+    "id": "ovl05_u350",
+    "count": 1,
+    "jp": "ゴンペルツスマッシュ①",
+    "en": "Gompertz Smash①"
+  },
+  {
+    "id": "ovl05_u351",
+    "count": 1,
+    "jp": "サイドワインダー①",
+    "en": "Sidewinder①"
+  },
+  {
+    "id": "ovl05_u352",
+    "count": 1,
+    "jp": "サインプレイ①",
+    "en": "Sign Play①"
+  },
+  {
+    "id": "ovl05_u353",
+    "count": 1,
+    "jp": "サーブアンドポーチ①",
+    "en": "Serve and Poach①"
+  },
+  {
+    "id": "ovl05_u354",
+    "count": 1,
+    "jp": "サーブ＆ダッシュ①",
+    "en": "Serve & Dash①"
+  },
+  {
+    "id": "ovl05_u355",
+    "count": 1,
+    "jp": "シャドウムーン①",
+    "en": "Shadow Moon①"
+  },
+  {
+    "id": "ovl05_u356",
+    "count": 1,
+    "jp": "シュタルダー①",
+    "en": "Stalder①"
+  },
+  {
+    "id": "ovl05_u357",
+    "count": 1,
+    "jp": "ショートクロス①",
+    "en": "Short Cross①"
+  },
+  {
+    "id": "ovl05_u358",
+    "count": 1,
+    "jp": "ショートスネイク①",
+    "en": "Short Snake①"
+  },
+  {
+    "id": "ovl05_u359",
+    "count": 1,
+    "jp": "シンカー①",
+    "en": "Sinker①"
+  },
+  {
+    "id": "ovl05_u360",
+    "count": 1,
+    "jp": "ジジイが食ってもババロア①",
+    "en": "Bavarois Even for Old Men①"
+  },
+  {
+    "id": "ovl05_u361",
+    "count": 1,
+    "jp": "ジャッカルエッジ①",
+    "en": "Jackal Edge①"
+  },
+  {
+    "id": "ovl05_u362",
+    "count": 1,
+    "jp": "ジャッカルスナイプ①",
+    "en": "Jackal Snipe①"
+  },
+  {
+    "id": "ovl05_u363",
+    "count": 1,
+    "jp": "ジャッカルファング①",
+    "en": "Jackal Fang①"
+  },
+  {
+    "id": "ovl05_u364",
+    "count": 1,
+    "jp": "スカッドサーブ①",
+    "en": "Scud Serve①"
+  },
+  {
+    "id": "ovl05_u365",
+    "count": 1,
+    "jp": "ストレート①",
+    "en": "Straight①"
+  },
+  {
+    "id": "ovl05_u366",
+    "count": 1,
+    "jp": "スネイク①",
+    "en": "Snake①"
+  },
+  {
+    "id": "ovl05_u367",
+    "count": 1,
+    "jp": "スピードエース①",
+    "en": "Speed Ace①"
+  },
+  {
+    "id": "ovl05_u368",
+    "count": 1,
+    "jp": "スピード封じ①",
+    "en": "Speed Seal①"
+  },
+  {
+    "id": "ovl05_u369",
+    "count": 1,
+    "jp": "スポット①",
+    "en": "Spot①"
+  },
+  {
+    "id": "ovl05_u370",
+    "count": 1,
+    "jp": "スマッシュしまっす①",
+    "en": "I'll Smash It!①"
+  },
+  {
+    "id": "ovl05_u371",
+    "count": 1,
+    "jp": "スマッシュゲイザー①",
+    "en": "Smash Gazer①"
+  },
+  {
+    "id": "ovl05_u372",
+    "count": 1,
+    "jp": "センス・オブ・スペリオリティ①",
+    "en": "Sense of Superiority①"
+  },
+  {
+    "id": "ovl05_u373",
+    "count": 1,
+    "jp": "タンブルショット①",
+    "en": "Tumble Shot①"
+  },
+  {
+    "id": "ovl05_u374",
+    "count": 1,
+    "jp": "ダイアモンドバック①",
+    "en": "Diamondback①"
+  },
+  {
+    "id": "ovl05_u375",
+    "count": 1,
+    "jp": "ダックステップクロス①",
+    "en": "Duckstep Cross①"
+  },
+  {
+    "id": "ovl05_u376",
+    "count": 1,
+    "jp": "ダックステップダンス①",
+    "en": "Duckstep Dance①"
+  },
+  {
+    "id": "ovl05_u377",
+    "count": 1,
+    "jp": "ダッシュ波動球①",
+    "en": "Dash Hadokyu①"
+  },
+  {
+    "id": "ovl05_u378",
+    "count": 1,
+    "jp": "ダブルキャノン①",
+    "en": "Double Cannon①"
+  },
+  {
+    "id": "ovl05_u379",
+    "count": 1,
+    "jp": "ダブル烈風扇①",
+    "en": "Double Gale Fan①"
+  },
+  {
+    "id": "ovl05_u380",
+    "count": 1,
+    "jp": "ダンクドロップ①",
+    "en": "Dunk Drop①"
+  },
+  {
+    "id": "ovl05_u381",
+    "count": 1,
+    "jp": "ダークマター①",
+    "en": "Dark Matter①"
+  },
+  {
+    "id": "ovl05_u382",
+    "count": 1,
+    "jp": "ツイストスピンショット①",
+    "en": "Twist Spin Shot①"
+  },
+  {
+    "id": "ovl05_u383",
+    "count": 1,
+    "jp": "ツバメ孵し（がえし）①",
+    "en": "Tsubame Gaeshi (Hatch)①"
+  },
+  {
+    "id": "ovl05_u384",
+    "count": 1,
+    "jp": "ツバメ返し①",
+    "en": "Tsubame Gaeshi①"
+  },
+  {
+    "id": "ovl05_u385",
+    "count": 1,
+    "jp": "テレポートダッシュ①",
+    "en": "Teleport Dash①"
+  },
+  {
+    "id": "ovl05_u386",
+    "count": 1,
+    "jp": "テレポートドロップ①",
+    "en": "Teleport Drop①"
+  },
+  {
+    "id": "ovl05_u387",
+    "count": 1,
+    "jp": "テレポートラッシュ①",
+    "en": "Teleport Rush①"
+  },
+  {
+    "id": "ovl05_u388",
+    "count": 1,
+    "jp": "テンペスト①",
+    "en": "Tempest①"
+  },
+  {
+    "id": "ovl05_u389",
+    "count": 1,
+    "jp": "ディフェンスＸ（えっくす）①",
+    "en": "Defense X①"
+  },
+  {
+    "id": "ovl05_u390",
+    "count": 1,
+    "jp": "トマホークショット①",
+    "en": "Tomahawk Shot①"
+  },
+  {
+    "id": "ovl05_u391",
+    "count": 1,
+    "jp": "トラップドロップ①",
+    "en": "Trap Drop①"
+  },
+  {
+    "id": "ovl05_u392",
+    "count": 1,
+    "jp": "トラップボレー①",
+    "en": "Trap Volley①"
+  },
+  {
+    "id": "ovl05_u393",
+    "count": 1,
+    "jp": "トリックスマッシュ①",
+    "en": "Trick Smash①"
+  },
+  {
+    "id": "ovl05_u394",
+    "count": 1,
+    "jp": "トルネードボレー①",
+    "en": "Tornado Volley①"
+  },
+  {
+    "id": "ovl05_u395",
+    "count": 1,
+    "jp": "ドロップボレー①",
+    "en": "Drop Volley①"
+  },
+  {
+    "id": "ovl05_u396",
+    "count": 1,
+    "jp": "ナックルサーブ①",
+    "en": "Knuckle Serve①"
+  },
+  {
+    "id": "ovl05_u397",
+    "count": 1,
+    "jp": "ニトロアクセル①",
+    "en": "Nitro Accel①"
+  },
+  {
+    "id": "ovl05_u398",
+    "count": 1,
+    "jp": "ニークラッシャー①",
+    "en": "Knee Crusher①"
+  },
+  {
+    "id": "ovl05_u399",
+    "count": 1,
+    "jp": "ハマグリ返し①",
+    "en": "Hamaguri Gaeshi①"
+  },
+  {
+    "id": "ovl05_u400",
+    "count": 1,
+    "jp": "バイパーダイブ①",
+    "en": "Viper Dive①"
+  },
+  {
+    "id": "ovl05_u401",
+    "count": 1,
+    "jp": "バニシングカット①",
+    "en": "Vanishing Cut①"
+  },
+  {
+    "id": "ovl05_u402",
+    "count": 1,
+    "jp": "バーニングサーブ①",
+    "en": "Burning Serve①"
+  },
+  {
+    "id": "ovl05_u403",
+    "count": 1,
+    "jp": "バーニング波動球①",
+    "en": "Burning Hadokyu①"
+  },
+  {
+    "id": "ovl05_u404",
+    "count": 1,
+    "jp": "パトリオットリターン①",
+    "en": "Patriot Return①"
+  },
+  {
+    "id": "ovl05_u405",
+    "count": 1,
+    "jp": "パートナービンタ①",
+    "en": "Partner Slap①"
+  },
+  {
+    "id": "ovl05_u406",
+    "count": 1,
+    "jp": "ヒバリ返し①",
+    "en": "Hibari Gaeshi①"
+  },
+  {
+    "id": "ovl05_u407",
+    "count": 1,
+    "jp": "ビギナーズラック①",
+    "en": "Beginner's Luck①"
+  },
+  {
+    "id": "ovl05_u408",
+    "count": 1,
+    "jp": "ビッグショット①",
+    "en": "Big Shot①"
+  },
+  {
+    "id": "ovl05_u409",
+    "count": 1,
+    "jp": "ファイナルスマッシュ①",
+    "en": "Final Smash①"
+  },
+  {
+    "id": "ovl05_u410",
+    "count": 1,
+    "jp": "ファイヤーサーブ①",
+    "en": "Fire Serve①"
+  },
+  {
+    "id": "ovl05_u411",
+    "count": 1,
+    "jp": "ファントムショット①",
+    "en": "Phantom Shot①"
+  },
+  {
+    "id": "ovl05_u412",
+    "count": 1,
+    "jp": "フィニッシュボレー①",
+    "en": "Finish Volley①"
+  },
+  {
+    "id": "ovl05_u413",
+    "count": 1,
+    "jp": "フェニックスムーン①",
+    "en": "Phoenix Moon①"
+  },
+  {
+    "id": "ovl05_u414",
+    "count": 1,
+    "jp": "ブリット）①",
+    "en": "(Sonic Bullet)①"
+  },
+  {
+    "id": "ovl05_u415",
+    "count": 1,
+    "jp": "ブレ球①",
+    "en": "Wobble Shot①"
+  },
+  {
+    "id": "ovl05_u416",
+    "count": 1,
+    "jp": "ブーメランスネイク①",
+    "en": "Boomerang Snake①"
+  },
+  {
+    "id": "ovl05_u417",
+    "count": 1,
+    "jp": "プレゼント①",
+    "en": "Present①"
+  },
+  {
+    "id": "ovl05_u418",
+    "count": 1,
+    "jp": "プロネーションサーブ①",
+    "en": "Pronation Serve①"
+  },
+  {
+    "id": "ovl05_u419",
+    "count": 1,
+    "jp": "ヘブンズゲート①",
+    "en": "Heaven's Gate①"
+  },
+  {
+    "id": "ovl05_u420",
+    "count": 1,
+    "jp": "ヘルアンドヘブン①",
+    "en": "Hell and Heaven①"
+  },
+  {
+    "id": "ovl05_u421",
+    "count": 1,
+    "jp": "ヘルアンドヘブン（未完成）①",
+    "en": "Hell & Heaven (Incomplete)①"
+  },
+  {
+    "id": "ovl05_u422",
+    "count": 1,
+    "jp": "ホーネットアサルト①",
+    "en": "Hornet Assault①"
+  },
+  {
+    "id": "ovl05_u423",
+    "count": 1,
+    "jp": "ホーネットグライド①",
+    "en": "Hornet Glide①"
+  },
+  {
+    "id": "ovl05_u424",
+    "count": 1,
+    "jp": "ホーネットスティング①",
+    "en": "Hornet Sting①"
+  },
+  {
+    "id": "ovl05_u425",
+    "count": 1,
+    "jp": "ホーネットダンス①",
+    "en": "Hornet Dance①"
+  },
+  {
+    "id": "ovl05_u426",
+    "count": 1,
+    "jp": "ボディスマッシュ①",
+    "en": "Body Smash①"
+  },
+  {
+    "id": "ovl05_u427",
+    "count": 1,
+    "jp": "マジックボレー①",
+    "en": "Magic Volley①"
+  },
+  {
+    "id": "ovl05_u428",
+    "count": 1,
+    "jp": "マスカレード①",
+    "en": "Masquerade①"
+  },
+  {
+    "id": "ovl05_u429",
+    "count": 1,
+    "jp": "マルチコジャミング①",
+    "en": "Marutiko Jamming①"
+  },
+  {
+    "id": "ovl05_u430",
+    "count": 1,
+    "jp": "マンツーマンマーク①",
+    "en": "Man-to-Man Mark①"
+  },
+  {
+    "id": "ovl05_u431",
+    "count": 1,
+    "jp": "ミッシングツイスト①",
+    "en": "Missing Twist①"
+  },
+  {
+    "id": "ovl05_u432",
+    "count": 1,
+    "jp": "ミラージュショット①",
+    "en": "Mirage Shot①"
+  },
+  {
+    "id": "ovl05_u433",
+    "count": 1,
+    "jp": "ムーンサルト①",
+    "en": "Moonsault①"
+  },
+  {
+    "id": "ovl05_u434",
+    "count": 1,
+    "jp": "ムーンサルト殺法①",
+    "en": "Moonsault Technique①"
+  },
+  {
+    "id": "ovl05_u435",
+    "count": 1,
+    "jp": "ライジングラッシュ①",
+    "en": "Rising Rush①"
+  },
+  {
+    "id": "ovl05_u436",
+    "count": 1,
+    "jp": "ラケット弾きが１本免除になる①",
+    "en": "Negates 1 racket knock-away①"
+  },
+  {
+    "id": "ovl05_u437",
+    "count": 1,
+    "jp": "ラッキーウォッチ①",
+    "en": "Lucky Watch①"
+  },
+  {
+    "id": "ovl05_u438",
+    "count": 1,
+    "jp": "ラプラスの定理①",
+    "en": "Laplace's Theorem①"
+  },
+  {
+    "id": "ovl05_u439",
+    "count": 1,
+    "jp": "リコシェイスマッシュ①",
+    "en": "Ricochet Smash①"
+  },
+  {
+    "id": "ovl05_u440",
+    "count": 1,
+    "jp": "リョーマ君に習いたかった①",
+    "en": "Wanted to Learn from Ryoma①"
+  },
+  {
+    "id": "ovl05_u441",
+    "count": 1,
+    "jp": "リーフドロップ①",
+    "en": "Leaf Drop①"
+  },
+  {
+    "id": "ovl05_u442",
+    "count": 1,
+    "jp": "リープボレー①",
+    "en": "Leap Volley①"
+  },
+  {
+    "id": "ovl05_u443",
+    "count": 1,
+    "jp": "ルナランダー①",
+    "en": "Lunar Lander①"
+  },
+  {
+    "id": "ovl05_u444",
+    "count": 1,
+    "jp": "ルナランダー（未完成）①",
+    "en": "Lunar Lander (Incomplete)①"
+  },
+  {
+    "id": "ovl05_u445",
+    "count": 1,
+    "jp": "ループドライブドロップ①",
+    "en": "Loop Drive Drop①"
+  },
+  {
+    "id": "ovl05_u446",
+    "count": 1,
+    "jp": "レザーショット①",
+    "en": "Laser Shot①"
+  },
+  {
+    "id": "ovl05_u447",
+    "count": 1,
+    "jp": "ワクワクしてきた①",
+    "en": "Getting Excited!①"
+  },
+  {
+    "id": "ovl05_u448",
+    "count": 1,
+    "jp": "ワスプスイープ①",
+    "en": "Wasp Sweep①"
+  },
+  {
+    "id": "ovl05_u449",
+    "count": 1,
+    "jp": "ワスプダンスキャリバー①",
+    "en": "Wasp Dancecalibur①"
+  },
+  {
+    "id": "ovl05_u450",
+    "count": 1,
+    "jp": "ワスプレイド①",
+    "en": "Wasp Raid①"
+  },
+  {
+    "id": "ovl05_u451",
+    "count": 1,
+    "jp": "中心極限定理①",
+    "en": "Central Limit Theorem①"
+  },
+  {
+    "id": "ovl05_u452",
+    "count": 1,
+    "jp": "人間機関車①",
+    "en": "Human Locomotive①"
+  },
+  {
+    "id": "ovl05_u453",
+    "count": 1,
+    "jp": "任された後衛①",
+    "en": "Trusted Backcourt①"
+  },
+  {
+    "id": "ovl05_u454",
+    "count": 1,
+    "jp": "充電①",
+    "en": "Charging①"
+  },
+  {
+    "id": "ovl05_u455",
+    "count": 1,
+    "jp": "剃刀（かみそり）①",
+    "en": "Kamisori (Razor)①"
+  },
+  {
+    "id": "ovl05_u456",
+    "count": 1,
+    "jp": "勇気と忍耐①",
+    "en": "Courage & Patience①"
+  },
+  {
+    "id": "ovl05_u457",
+    "count": 1,
+    "jp": "半分になる①",
+    "en": "are cut in half①"
+  },
+  {
+    "id": "ovl05_u458",
+    "count": 1,
+    "jp": "友情と謀略①",
+    "en": "Friendship & Scheming①"
+  },
+  {
+    "id": "ovl05_u459",
+    "count": 1,
+    "jp": "古今無双①",
+    "en": "Peerless in Any Era①"
+  },
+  {
+    "id": "ovl05_u460",
+    "count": 1,
+    "jp": "叱咤激励（しったげきれい）①",
+    "en": "Rallying Shout①"
+  },
+  {
+    "id": "ovl05_u461",
+    "count": 1,
+    "jp": "咆哮（ほうこう）①",
+    "en": "Roar①"
+  },
+  {
+    "id": "ovl05_u462",
+    "count": 1,
+    "jp": "大石の領域①",
+    "en": "Oishi's Territory①"
+  },
+  {
+    "id": "ovl05_u463",
+    "count": 1,
+    "jp": "大（おお）かまいたち①",
+    "en": "Great Kamaitachi①"
+  },
+  {
+    "id": "ovl05_u464",
+    "count": 1,
+    "jp": "天衣無縫①",
+    "en": "Teni Muho①"
+  },
+  {
+    "id": "ovl05_u465",
+    "count": 1,
+    "jp": "奇天烈なトップスピン①",
+    "en": "Bizarre Topspin①"
+  },
+  {
+    "id": "ovl05_u466",
+    "count": 1,
+    "jp": "奥伝・信夫（しのぶ）：雲①",
+    "en": "Secret: Shinobu - Cloud①"
+  },
+  {
+    "id": "ovl05_u467",
+    "count": 1,
+    "jp": "奥伝・受流（うけながし）①",
+    "en": "Secret: Ukenagashi①"
+  },
+  {
+    "id": "ovl05_u468",
+    "count": 1,
+    "jp": "奥伝・壁添（かべぞい）①",
+    "en": "Secret: Kabezoi①"
+  },
+  {
+    "id": "ovl05_u469",
+    "count": 1,
+    "jp": "好調先生①",
+    "en": "Top Form Sensei①"
+  },
+  {
+    "id": "ovl05_u470",
+    "count": 1,
+    "jp": "妙技：レインボー①",
+    "en": "Fine Trick: Rainbow①"
+  },
+  {
+    "id": "ovl05_u471",
+    "count": 1,
+    "jp": "妙技：綱渡り①",
+    "en": "Fine Trick: Tightrope①"
+  },
+  {
+    "id": "ovl05_u472",
+    "count": 1,
+    "jp": "妙技：超・風船割り①",
+    "en": "Fine Trick: Super Balloon①"
+  },
+  {
+    "id": "ovl05_u473",
+    "count": 1,
+    "jp": "妙技：鉄柱当て①",
+    "en": "Fine Trick: Iron Post Hit①"
+  },
+  {
+    "id": "ovl05_u474",
+    "count": 1,
+    "jp": "妙技：風船割り①",
+    "en": "Fine Trick: Balloon Pop①"
+  },
+  {
+    "id": "ovl05_u475",
+    "count": 1,
+    "jp": "強くなれる身体①",
+    "en": "Body Made to Grow Strong①"
+  },
+  {
+    "id": "ovl05_u476",
+    "count": 1,
+    "jp": "強烈なトップスピン①",
+    "en": "Intense Topspin①"
+  },
+  {
+    "id": "ovl05_u477",
+    "count": 1,
+    "jp": "必要ポイント：１２００Ｐ①",
+    "en": "Points Needed: 1200P①"
+  },
+  {
+    "id": "ovl05_u478",
+    "count": 1,
+    "jp": "必要ポイント：１５００Ｐ①",
+    "en": "Points Needed: 1500P①"
+  },
+  {
+    "id": "ovl05_u479",
+    "count": 1,
+    "jp": "必要ポイント：３０００Ｐ①",
+    "en": "Points Needed: 3000P①"
+  },
+  {
+    "id": "ovl05_u480",
+    "count": 1,
+    "jp": "必要ポイント：８００Ｐ①",
+    "en": "Points Needed: 800P①"
+  },
+  {
+    "id": "ovl05_u481",
+    "count": 1,
+    "jp": "慈愛と礼節①",
+    "en": "Compassion & Courtesy①"
+  },
+  {
+    "id": "ovl05_u482",
+    "count": 1,
+    "jp": "憂さ晴らし①",
+    "en": "Blowing Off Steam①"
+  },
+  {
+    "id": "ovl05_u483",
+    "count": 1,
+    "jp": "捨て身の防御①",
+    "en": "Desperate Defense①"
+  },
+  {
+    "id": "ovl05_u484",
+    "count": 1,
+    "jp": "昼寝で元気①",
+    "en": "Recharged by a Nap①"
+  },
+  {
+    "id": "ovl05_u485",
+    "count": 1,
+    "jp": "暴嵐波動陣（ぼうらんはどう①",
+    "en": "Tempest Hadokyu Array①"
+  },
+  {
+    "id": "ovl05_u486",
+    "count": 1,
+    "jp": "最高じゃねーの！①",
+    "en": "Isn't That the Best!①"
+  },
+  {
+    "id": "ovl05_u487",
+    "count": 1,
+    "jp": "月の輪落とし①",
+    "en": "Moon Ring Drop①"
+  },
+  {
+    "id": "ovl05_u488",
+    "count": 1,
+    "jp": "月光とピエロ①",
+    "en": "Moonlight & Pierrot①"
+  },
+  {
+    "id": "ovl05_u489",
+    "count": 1,
+    "jp": "波動球①",
+    "en": "Hadokyu①"
+  },
+  {
+    "id": "ovl05_u490",
+    "count": 1,
+    "jp": "洞察力①",
+    "en": "Insight①"
+  },
+  {
+    "id": "ovl05_u491",
+    "count": 1,
+    "jp": "激ダサだな①",
+    "en": "So Lame①"
+  },
+  {
+    "id": "ovl05_u492",
+    "count": 1,
+    "jp": "激烈なトップスピン①",
+    "en": "Fierce Topspin①"
+  },
+  {
+    "id": "ovl05_u493",
+    "count": 1,
+    "jp": "烈風扇①",
+    "en": "Gale Fan①"
+  },
+  {
+    "id": "ovl05_u494",
+    "count": 1,
+    "jp": "無意識に刻まれた技①",
+    "en": "Move Etched in Instinct①"
+  },
+  {
+    "id": "ovl05_u495",
+    "count": 1,
+    "jp": "爆裂砕①",
+    "en": "Explosive Crush①"
+  },
+  {
+    "id": "ovl05_u496",
+    "count": 1,
+    "jp": "特訓の成果①",
+    "en": "Fruits of Training①"
+  },
+  {
+    "id": "ovl05_u497",
+    "count": 1,
+    "jp": "生まれ変わります①",
+    "en": "I Will Be Reborn①"
+  },
+  {
+    "id": "ovl05_u498",
+    "count": 1,
+    "jp": "白鯨①",
+    "en": "Hakugei①"
+  },
+  {
+    "id": "ovl05_u499",
+    "count": 1,
+    "jp": "百烈ボレー①",
+    "en": "100-Hit Volley①"
+  },
+  {
+    "id": "ovl05_u500",
+    "count": 1,
+    "jp": "目覚めよと呼ぶ声有り①",
+    "en": "Sleepers, Awake!①"
+  },
+  {
+    "id": "ovl05_u501",
+    "count": 1,
+    "jp": "真・レーザービーム①",
+    "en": "True Laser Beam①"
+  },
+  {
+    "id": "ovl05_u502",
+    "count": 1,
+    "jp": "真・全英ボール１号①",
+    "en": "True All-England Ball #1①"
+  },
+  {
+    "id": "ovl05_u503",
+    "count": 1,
+    "jp": "知性と教養①",
+    "en": "Intellect & Culture①"
+  },
+  {
+    "id": "ovl05_u504",
+    "count": 1,
+    "jp": "神に愛された手首①",
+    "en": "God-Blessed Wrist①"
+  },
+  {
+    "id": "ovl05_u505",
+    "count": 1,
+    "jp": "禁伝・牙突（きばづき）①",
+    "en": "Forbidden: Kibazuki①"
+  },
+  {
+    "id": "ovl05_u506",
+    "count": 1,
+    "jp": "禁伝・百八式：青龍①",
+    "en": "Forbidden 108: Seiryu①"
+  },
+  {
+    "id": "ovl05_u507",
+    "count": 1,
+    "jp": "究めた基本プレー①",
+    "en": "Mastered Basics①"
+  },
+  {
+    "id": "ovl05_u508",
+    "count": 1,
+    "jp": "究められた理①",
+    "en": "Perfected Logic①"
+  },
+  {
+    "id": "ovl05_u509",
+    "count": 1,
+    "jp": "空中浮遊①",
+    "en": "Levitation①"
+  },
+  {
+    "id": "ovl05_u510",
+    "count": 1,
+    "jp": "空中消失①",
+    "en": "Midair Vanish①"
+  },
+  {
+    "id": "ovl05_u511",
+    "count": 1,
+    "jp": "空中脱出①",
+    "en": "Midair Escape①"
+  },
+  {
+    "id": "ovl05_u512",
+    "count": 1,
+    "jp": "笑わせるなよ①",
+    "en": "Don't Make Me Laugh①"
+  },
+  {
+    "id": "ovl05_u513",
+    "count": 1,
+    "jp": "純粋な心①",
+    "en": "Pure Heart①"
+  },
+  {
+    "id": "ovl05_u514",
+    "count": 1,
+    "jp": "羆（ひぐま）落とし①",
+    "en": "Higuma Otoshi①"
+  },
+  {
+    "id": "ovl05_u515",
+    "count": 1,
+    "jp": "美人薄命①",
+    "en": "Beauty Fades Soon①"
+  },
+  {
+    "id": "ovl05_u516",
+    "count": 1,
+    "jp": "菊丸バズーカ①",
+    "en": "Kikumaru Bazooka①"
+  },
+  {
+    "id": "ovl05_u517",
+    "count": 1,
+    "jp": "菊丸ビーム①",
+    "en": "Kikumaru Beam①"
+  },
+  {
+    "id": "ovl05_u518",
+    "count": 1,
+    "jp": "菊丸印のステップ①",
+    "en": "Kikumaru Step①"
+  },
+  {
+    "id": "ovl05_u519",
+    "count": 1,
+    "jp": "落鳳（らくほう）①",
+    "en": "Rakuho (Phoenix Drop)①"
+  },
+  {
+    "id": "ovl05_u520",
+    "count": 1,
+    "jp": "蒼天球①",
+    "en": "Azure Sky Ball①"
+  },
+  {
+    "id": "ovl05_u521",
+    "count": 1,
+    "jp": "虎砲（こほう）①",
+    "en": "Koho (Tiger Cannon)①"
+  },
+  {
+    "id": "ovl05_u522",
+    "count": 1,
+    "jp": "裏奥伝・壱式：土蜘蛛①",
+    "en": "Hidden Art I: Tsuchigumo①"
+  },
+  {
+    "id": "ovl05_u523",
+    "count": 1,
+    "jp": "裏奥伝・弐式：埋火（うめび）①",
+    "en": "Hidden Art II: Umebi①"
+  },
+  {
+    "id": "ovl05_u524",
+    "count": 1,
+    "jp": "見つけました①",
+    "en": "I Found You①"
+  },
+  {
+    "id": "ovl05_u525",
+    "count": 1,
+    "jp": "見切ったぜ①",
+    "en": "I Read You!①"
+  },
+  {
+    "id": "ovl05_u526",
+    "count": 1,
+    "jp": "調整済ストローク①",
+    "en": "Calibrated Stroke①"
+  },
+  {
+    "id": "ovl05_u527",
+    "count": 1,
+    "jp": "諸行無常①",
+    "en": "All Things Pass①"
+  },
+  {
+    "id": "ovl05_u528",
+    "count": 1,
+    "jp": "豹眼（ひょうがん）①",
+    "en": "Hyogan (Leopard Eye)①"
+  },
+  {
+    "id": "ovl05_u529",
+    "count": 1,
+    "jp": "超ダンクスマッシュ①",
+    "en": "Super Dunk Smash①"
+  },
+  {
+    "id": "ovl05_u530",
+    "count": 1,
+    "jp": "超音速弾（ハイパーソニック①",
+    "en": "Hypersonic Bullet①"
+  },
+  {
+    "id": "ovl05_u531",
+    "count": 1,
+    "jp": "逆だ小僧①",
+    "en": "Wrong Way, Kid①"
+  },
+  {
+    "id": "ovl05_u532",
+    "count": 1,
+    "jp": "連携指示①",
+    "en": "Teamwork Orders①"
+  },
+  {
+    "id": "ovl05_u533",
+    "count": 1,
+    "jp": "銀華三昧（ぎんかざんまい）①",
+    "en": "Ginka Extravaganza①"
+  },
+  {
+    "id": "ovl05_u534",
+    "count": 1,
+    "jp": "銀華魂①",
+    "en": "Ginka Spirit①"
+  },
+  {
+    "id": "ovl05_u535",
+    "count": 1,
+    "jp": "隼①",
+    "en": "Hayabusa (Falcon)①"
+  },
+  {
+    "id": "ovl05_u536",
+    "count": 1,
+    "jp": "集中攻撃①",
+    "en": "Focused Attack①"
+  },
+  {
+    "id": "ovl05_u537",
+    "count": 1,
+    "jp": "雷鳴と電光①",
+    "en": "Thunder & Lightning①"
+  },
+  {
+    "id": "ovl05_u538",
+    "count": 1,
+    "jp": "音速弾（ソニックブリット）①",
+    "en": "Sonic Bullet①"
+  },
+  {
+    "id": "ovl05_u539",
+    "count": 1,
+    "jp": "魔弾の射手①",
+    "en": "Der Freischutz①"
+  },
+  {
+    "id": "ovl05_u540",
+    "count": 1,
+    "jp": "鳳破（おうは）①",
+    "en": "Oha (Phoenix Break)①"
+  },
+  {
+    "id": "ovl05_u541",
+    "count": 1,
+    "jp": "黒鯱（くろしゃち）①",
+    "en": "Kuroshachi (Black Orca)①"
+  },
+  {
+    "id": "ovl05_u542",
+    "count": 1,
+    "jp": "（せいりゅう）①",
+    "en": "(Seiryu)①"
+  },
+  {
+    "id": "ovl05_u543",
+    "count": 1,
+    "jp": "（つちぐも）①",
+    "en": "(Tsuchigumo)①"
+  },
+  {
+    "id": "ovl05_u544",
+    "count": 1,
+    "jp": "（変装柳生）①",
+    "en": "(Disguised Yagyu)①"
+  },
+  {
+    "id": "ovl05_u545",
+    "count": 1,
+    "jp": "４ゲーム以降、ゲームカウント①",
+    "en": "From Game 4 on, if trailing①"
+  },
+  {
+    "id": "ovl05_u546",
+    "count": 1,
+    "jp": "Ｇ線上のアリア①",
+    "en": "Air on the G String①"
+  },
+  {
+    "id": "ovl05_u547",
+    "count": 1,
+    "jp": "ＨＧドロップ①",
+    "en": "HG Drop①"
+  }
+]

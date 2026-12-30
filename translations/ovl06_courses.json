@@ -1,0 +1,1058 @@
+{
+  "tournaments": [
+    {
+      "id": "ovl06_tour_00",
+      "offset": "0x062C4",
+      "max_bytes": 39,
+      "jp": "都大会シングルスの部",
+      "en": "Tokyo Pref. Singles"
+    },
+    {
+      "id": "ovl06_tour_01",
+      "offset": "0x062EC",
+      "max_bytes": 39,
+      "jp": "関東大会シングルスの部",
+      "en": "Kanto Singles"
+    },
+    {
+      "id": "ovl06_tour_02",
+      "offset": "0x06314",
+      "max_bytes": 39,
+      "jp": "全国大会シングルスの部",
+      "en": "Nationals Singles"
+    },
+    {
+      "id": "ovl06_tour_03",
+      "offset": "0x0633C",
+      "max_bytes": 39,
+      "jp": "Ｊｒ．選抜ト－ナメント",
+      "en": "Jr. Select Tournament"
+    },
+    {
+      "id": "ovl06_tour_04",
+      "offset": "0x06364",
+      "max_bytes": 39,
+      "jp": "トップオブレフティ",
+      "en": "Top of Lefty"
+    },
+    {
+      "id": "ovl06_tour_05",
+      "offset": "0x0638C",
+      "max_bytes": 39,
+      "jp": "オ－プンカップシングルス",
+      "en": "Open Cup Singles"
+    },
+    {
+      "id": "ovl06_tour_06",
+      "offset": "0x063B4",
+      "max_bytes": 39,
+      "jp": "爆庭闘球祭：孤",
+      "en": "Baku-Tei Fest: Solo"
+    },
+    {
+      "id": "ovl06_tour_07",
+      "offset": "0x063DC",
+      "max_bytes": 39,
+      "jp": "アイアンプレ－ト１",
+      "en": "Iron Plate 1"
+    },
+    {
+      "id": "ovl06_tour_08",
+      "offset": "0x06404",
+      "max_bytes": 39,
+      "jp": "マキシマムオ－バ－キルＳ",
+      "en": "Maximum Overkill S"
+    },
+    {
+      "id": "ovl06_tour_09",
+      "offset": "0x0642C",
+      "max_bytes": 39,
+      "jp": "アルティメットシングルス",
+      "en": "Ultimate Singles"
+    },
+    {
+      "id": "ovl06_tour_10",
+      "offset": "0x06454",
+      "max_bytes": 39,
+      "jp": "Ｄ．Ｕ．Ｓ．",
+      "en": "D.U.S."
+    },
+    {
+      "id": "ovl06_tour_11",
+      "offset": "0x0647C",
+      "max_bytes": 39,
+      "jp": "都大会ダブルスの部",
+      "en": "Tokyo Pref. Doubles"
+    },
+    {
+      "id": "ovl06_tour_12",
+      "offset": "0x064A4",
+      "max_bytes": 39,
+      "jp": "関東大会ダブルスの部",
+      "en": "Kanto Doubles"
+    },
+    {
+      "id": "ovl06_tour_13",
+      "offset": "0x064CC",
+      "max_bytes": 39,
+      "jp": "全国大会ダブルスの部",
+      "en": "Nationals Doubles"
+    },
+    {
+      "id": "ovl06_tour_14",
+      "offset": "0x064F4",
+      "max_bytes": 39,
+      "jp": "オ－プンカップダブルス",
+      "en": "Open Cup Doubles"
+    },
+    {
+      "id": "ovl06_tour_15",
+      "offset": "0x0651C",
+      "max_bytes": 39,
+      "jp": "爆庭闘球祭：双",
+      "en": "Baku-Tei Fest: Pair"
+    },
+    {
+      "id": "ovl06_tour_16",
+      "offset": "0x06544",
+      "max_bytes": 39,
+      "jp": "アイアンプレ－ト２",
+      "en": "Iron Plate 2"
+    },
+    {
+      "id": "ovl06_tour_17",
+      "offset": "0x0656C",
+      "max_bytes": 39,
+      "jp": "マキシマムオ－バ－キルＤ",
+      "en": "Maximum Overkill D"
+    },
+    {
+      "id": "ovl06_tour_18",
+      "offset": "0x06594",
+      "max_bytes": 39,
+      "jp": "アルティメットダブルス",
+      "en": "Ultimate Doubles"
+    },
+    {
+      "id": "ovl06_tour_19",
+      "offset": "0x065BC",
+      "max_bytes": 39,
+      "jp": "ダミー",
+      "en": "Dummy"
+    },
+    {
+      "id": "ovl06_tour_20",
+      "offset": "0x065E4",
+      "max_bytes": 39,
+      "jp": "Ｔ－１ト－ナメント",
+      "en": "T-1 Tournament"
+    },
+    {
+      "id": "ovl06_tour_21",
+      "offset": "0x0660C",
+      "max_bytes": 39,
+      "jp": "Ｒ－１ト－ナメント",
+      "en": "R-1 Tournament"
+    },
+    {
+      "id": "ovl06_tour_22",
+      "offset": "0x06634",
+      "max_bytes": 39,
+      "jp": "Ｉ－１ト－ナメント",
+      "en": "I-1 Tournament"
+    },
+    {
+      "id": "ovl06_tour_23",
+      "offset": "0x0665C",
+      "max_bytes": 39,
+      "jp": "Ｍ－１ト－ナメント",
+      "en": "M-1 Tournament"
+    },
+    {
+      "id": "ovl06_tour_24",
+      "offset": "0x06684",
+      "max_bytes": 39,
+      "jp": "Ｕ－１ト－ナメント",
+      "en": "U-1 Tournament"
+    },
+    {
+      "id": "ovl06_tour_25",
+      "offset": "0x066AC",
+      "max_bytes": 39,
+      "jp": "キングオブストロ－カ－ズ",
+      "en": "King of Strokers"
+    },
+    {
+      "id": "ovl06_tour_26",
+      "offset": "0x066D4",
+      "max_bytes": 39,
+      "jp": "アイアンプレ－ト３",
+      "en": "Iron Plate 3"
+    },
+    {
+      "id": "ovl06_tour_27",
+      "offset": "0x066FC",
+      "max_bytes": 39,
+      "jp": "スピリットオブハ－ドコア",
+      "en": "Spirit of Hardcore"
+    },
+    {
+      "id": "ovl06_tour_28",
+      "offset": "0x06724",
+      "max_bytes": 39,
+      "jp": "都大会団体の部",
+      "en": "Tokyo Pref. Team"
+    },
+    {
+      "id": "ovl06_tour_29",
+      "offset": "0x0674C",
+      "max_bytes": 39,
+      "jp": "関東大会団体の部",
+      "en": "Kanto Team"
+    },
+    {
+      "id": "ovl06_tour_30",
+      "offset": "0x06774",
+      "max_bytes": 39,
+      "jp": "全国大会団体の部",
+      "en": "Nationals Team"
+    },
+    {
+      "id": "ovl06_tour_31",
+      "offset": "0x0679C",
+      "max_bytes": 39,
+      "jp": "オ－プンカップチ－ムズ",
+      "en": "Open Cup Teams"
+    },
+    {
+      "id": "ovl06_tour_32",
+      "offset": "0x067C4",
+      "max_bytes": 39,
+      "jp": "爆庭闘球祭：群",
+      "en": "Baku-Tei Fest: Team"
+    },
+    {
+      "id": "ovl06_tour_33",
+      "offset": "0x067EC",
+      "max_bytes": 39,
+      "jp": "アイアンプレ－ト４",
+      "en": "Iron Plate 4"
+    },
+    {
+      "id": "ovl06_tour_34",
+      "offset": "0x06814",
+      "max_bytes": 39,
+      "jp": "アルティメットチ－ムズ",
+      "en": "Ultimate Teams"
+    },
+    {
+      "id": "ovl06_tour_35",
+      "offset": "0x0683C",
+      "max_bytes": 39,
+      "jp": "ダミー",
+      "en": "Dummy"
+    }
+  ],
+  "endroll": [
+    {
+      "id": "ovl06_end_29864",
+      "offset": "0x29864",
+      "max_bytes": 31,
+      "jp": "　原作",
+      "en": "Original Work"
+    },
+    {
+      "id": "ovl06_end_29884",
+      "offset": "0x29884",
+      "max_bytes": 31,
+      "jp": "　オリジナル",
+      "en": "Original"
+    },
+    {
+      "id": "ovl06_end_298A4",
+      "offset": "0x298A4",
+      "max_bytes": 31,
+      "jp": "　キャラクターデザイン",
+      "en": "Character Design"
+    },
+    {
+      "id": "ovl06_end_298E4",
+      "offset": "0x298E4",
+      "max_bytes": 31,
+      "jp": "　　許斐　剛",
+      "en": "  Takeshi Konomi"
+    },
+    {
+      "id": "ovl06_end_29A64",
+      "offset": "0x29A64",
+      "max_bytes": 31,
+      "jp": "　キャスト",
+      "en": "Cast"
+    },
+    {
+      "id": "ovl06_end_29AA4",
+      "offset": "0x29AA4",
+      "max_bytes": 31,
+      "jp": "　　皆川　　純子",
+      "en": "  Junko Minagawa"
+    },
+    {
+      "id": "ovl06_end_29AC4",
+      "offset": "0x29AC4",
+      "max_bytes": 31,
+      "jp": "　　楠　　　大典",
+      "en": "  Taiten Kusunoki"
+    },
+    {
+      "id": "ovl06_end_29AE4",
+      "offset": "0x29AE4",
+      "max_bytes": 31,
+      "jp": "　　石井　　康嗣",
+      "en": "  Koji Ishii"
+    },
+    {
+      "id": "ovl06_end_29B04",
+      "offset": "0x29B04",
+      "max_bytes": 31,
+      "jp": "　　外波山　文明",
+      "en": "  Bunmei Tobayama"
+    },
+    {
+      "id": "ovl06_end_29B24",
+      "offset": "0x29B24",
+      "max_bytes": 31,
+      "jp": "　　大浦　　冬華",
+      "en": "  Fuyuka Oura"
+    },
+    {
+      "id": "ovl06_end_29B84",
+      "offset": "0x29B84",
+      "max_bytes": 31,
+      "jp": "　　喜安　　浩平",
+      "en": "  Kohei Kiyasu"
+    },
+    {
+      "id": "ovl06_end_29BA4",
+      "offset": "0x29BA4",
+      "max_bytes": 31,
+      "jp": "　　小野坂　昌也",
+      "en": "  Masaya Onosaka"
+    },
+    {
+      "id": "ovl06_end_29BC4",
+      "offset": "0x29BC4",
+      "max_bytes": 31,
+      "jp": "　　川本　　成",
+      "en": "  Naru Kawamoto"
+    },
+    {
+      "id": "ovl06_end_29BE4",
+      "offset": "0x29BE4",
+      "max_bytes": 31,
+      "jp": "　　高橋　　広樹",
+      "en": "  Hiroki Takahashi"
+    },
+    {
+      "id": "ovl06_end_29C04",
+      "offset": "0x29C04",
+      "max_bytes": 31,
+      "jp": "　　近藤　　孝行",
+      "en": "  Takayuki Kondo"
+    },
+    {
+      "id": "ovl06_end_29C24",
+      "offset": "0x29C24",
+      "max_bytes": 31,
+      "jp": "　　甲斐田　ゆき",
+      "en": "  Yuki Kaida"
+    },
+    {
+      "id": "ovl06_end_29C84",
+      "offset": "0x29C84",
+      "max_bytes": 31,
+      "jp": "　　置鮎　龍太郎",
+      "en": "  Ryotaro Okiayu"
+    },
+    {
+      "id": "ovl06_end_29CA4",
+      "offset": "0x29CA4",
+      "max_bytes": 31,
+      "jp": "　　津田　健次郎",
+      "en": "  Kenjiro Tsuda"
+    },
+    {
+      "id": "ovl06_end_29CC4",
+      "offset": "0x29CC4",
+      "max_bytes": 31,
+      "jp": "　　池田　政典",
+      "en": "  Masanori Ikeda"
+    },
+    {
+      "id": "ovl06_end_29CE4",
+      "offset": "0x29CE4",
+      "max_bytes": 31,
+      "jp": "　　鈴木　千尋",
+      "en": "  Chihiro Suzuki"
+    },
+    {
+      "id": "ovl06_end_29D04",
+      "offset": "0x29D04",
+      "max_bytes": 31,
+      "jp": "　　森山　栄治",
+      "en": "  Eiji Moriyama"
+    },
+    {
+      "id": "ovl06_end_29D24",
+      "offset": "0x29D24",
+      "max_bytes": 31,
+      "jp": "　　前田　剛",
+      "en": "  Takeshi Maeda"
+    },
+    {
+      "id": "ovl06_end_29D84",
+      "offset": "0x29D84",
+      "max_bytes": 31,
+      "jp": "　　川原　慶久",
+      "en": "  Yoshihisa Kawahara"
+    },
+    {
+      "id": "ovl06_end_29DA4",
+      "offset": "0x29DA4",
+      "max_bytes": 31,
+      "jp": "　　植木　誠",
+      "en": "  Makoto Ueki"
+    },
+    {
+      "id": "ovl06_end_29DC4",
+      "offset": "0x29DC4",
+      "max_bytes": 31,
+      "jp": "　　岩崎　征実",
+      "en": "  Masami Iwasaki"
+    },
+    {
+      "id": "ovl06_end_29DE4",
+      "offset": "0x29DE4",
+      "max_bytes": 31,
+      "jp": "　　鶴岡　聡",
+      "en": "  Satoshi Tsuruoka"
+    },
+    {
+      "id": "ovl06_end_29E04",
+      "offset": "0x29E04",
+      "max_bytes": 31,
+      "jp": "　　森　　訓久",
+      "en": "  Norihisa Mori"
+    },
+    {
+      "id": "ovl06_end_29E24",
+      "offset": "0x29E24",
+      "max_bytes": 31,
+      "jp": "　　冨田　真",
+      "en": "  Makoto Tomita"
+    },
+    {
+      "id": "ovl06_end_29E84",
+      "offset": "0x29E84",
+      "max_bytes": 31,
+      "jp": "　　石田　彰",
+      "en": "  Akira Ishida"
+    },
+    {
+      "id": "ovl06_end_29EA4",
+      "offset": "0x29EA4",
+      "max_bytes": 31,
+      "jp": "　　鳥海　浩輔",
+      "en": "  Kosuke Toriumi"
+    },
+    {
+      "id": "ovl06_end_29EC4",
+      "offset": "0x29EC4",
+      "max_bytes": 31,
+      "jp": "　　佐々木望",
+      "en": "  Nozomu Sasaki"
+    },
+    {
+      "id": "ovl06_end_29EE4",
+      "offset": "0x29EE4",
+      "max_bytes": 31,
+      "jp": "　　小林　由美子",
+      "en": "  Yumiko Kobayashi"
+    },
+    {
+      "id": "ovl06_end_29F04",
+      "offset": "0x29F04",
+      "max_bytes": 31,
+      "jp": "　　石川　正明",
+      "en": "  Masaaki Ishikawa"
+    },
+    {
+      "id": "ovl06_end_29F24",
+      "offset": "0x29F24",
+      "max_bytes": 31,
+      "jp": "　　永野　善一",
+      "en": "  Yoshikazu Nagano"
+    },
+    {
+      "id": "ovl06_end_29F84",
+      "offset": "0x29F84",
+      "max_bytes": 31,
+      "jp": "　　平野　貴裕",
+      "en": "  Takahiro Hirano"
+    },
+    {
+      "id": "ovl06_end_29FA4",
+      "offset": "0x29FA4",
+      "max_bytes": 31,
+      "jp": "　　岸尾　大輔",
+      "en": "  Daisuke Kishio"
+    },
+    {
+      "id": "ovl06_end_29FC4",
+      "offset": "0x29FC4",
+      "max_bytes": 31,
+      "jp": "　　下崎　紘史",
+      "en": "  Hiroshi Shimozaki"
+    },
+    {
+      "id": "ovl06_end_29FE4",
+      "offset": "0x29FE4",
+      "max_bytes": 31,
+      "jp": "　　諏訪部順一",
+      "en": "  Junichi Suwabe"
+    },
+    {
+      "id": "ovl06_end_2A004",
+      "offset": "0x2A004",
+      "max_bytes": 31,
+      "jp": "　　保志　総一朗",
+      "en": "  Soichiro Hoshi"
+    },
+    {
+      "id": "ovl06_end_2A024",
+      "offset": "0x2A024",
+      "max_bytes": 31,
+      "jp": "　　木内　秀信",
+      "en": "  Hidenobu Kiuchi"
+    },
+    {
+      "id": "ovl06_end_2A084",
+      "offset": "0x2A084",
+      "max_bytes": 31,
+      "jp": "　　楠田　敏之",
+      "en": "  Toshiyuki Kusuda"
+    },
+    {
+      "id": "ovl06_end_2A0A4",
+      "offset": "0x2A0A4",
+      "max_bytes": 31,
+      "jp": "　　浪川　大輔",
+      "en": "  Daisuke Namikawa"
+    },
+    {
+      "id": "ovl06_end_2A0C4",
+      "offset": "0x2A0C4",
+      "max_bytes": 31,
+      "jp": "　　上田　祐司",
+      "en": "  Yuji Ueda"
+    },
+    {
+      "id": "ovl06_end_2A0E4",
+      "offset": "0x2A0E4",
+      "max_bytes": 31,
+      "jp": "　　小杉　十郎太",
+      "en": "  Jurota Kosugi"
+    },
+    {
+      "id": "ovl06_end_2A104",
+      "offset": "0x2A104",
+      "max_bytes": 31,
+      "jp": "　　竹内　幸輔",
+      "en": "  Kosuke Takeuchi"
+    },
+    {
+      "id": "ovl06_end_2A124",
+      "offset": "0x2A124",
+      "max_bytes": 31,
+      "jp": "　　大黒　和広",
+      "en": "  Kazuhiro Oguro"
+    },
+    {
+      "id": "ovl06_end_2A184",
+      "offset": "0x2A184",
+      "max_bytes": 31,
+      "jp": "　　豊永　利行",
+      "en": "  Toshiyuki Toyonaga"
+    },
+    {
+      "id": "ovl06_end_2A1A4",
+      "offset": "0x2A1A4",
+      "max_bytes": 31,
+      "jp": "　　有馬　克明",
+      "en": "  Katsuaki Arima"
+    },
+    {
+      "id": "ovl06_end_2A1C4",
+      "offset": "0x2A1C4",
+      "max_bytes": 31,
+      "jp": "　　蓮　　岳大",
+      "en": "  Takehiro Hasu"
+    },
+    {
+      "id": "ovl06_end_2A1E4",
+      "offset": "0x2A1E4",
+      "max_bytes": 31,
+      "jp": "　　森久保祥太郎",
+      "en": "  Showtaro Morikubo"
+    },
+    {
+      "id": "ovl06_end_2A204",
+      "offset": "0x2A204",
+      "max_bytes": 31,
+      "jp": "　　竹本　英史",
+      "en": "  Eiji Takemoto"
+    },
+    {
+      "id": "ovl06_end_2A224",
+      "offset": "0x2A224",
+      "max_bytes": 31,
+      "jp": "　　檜山　修之",
+      "en": "  Nobuyuki Hiyama"
+    },
+    {
+      "id": "ovl06_end_2A284",
+      "offset": "0x2A284",
+      "max_bytes": 31,
+      "jp": "　　津田　英佑",
+      "en": "  Eisuke Tsuda"
+    },
+    {
+      "id": "ovl06_end_2A2A4",
+      "offset": "0x2A2A4",
+      "max_bytes": 31,
+      "jp": "　　高橋　直純",
+      "en": "  Naozumi Takahashi"
+    },
+    {
+      "id": "ovl06_end_2A2C4",
+      "offset": "0x2A2C4",
+      "max_bytes": 31,
+      "jp": "　　増田　裕生",
+      "en": "  Yuki Masuda"
+    },
+    {
+      "id": "ovl06_end_2A2E4",
+      "offset": "0x2A2E4",
+      "max_bytes": 31,
+      "jp": "　　永井　幸子",
+      "en": "  Sachiko Nagai"
+    },
+    {
+      "id": "ovl06_end_2A304",
+      "offset": "0x2A304",
+      "max_bytes": 31,
+      "jp": "　　木村　亜希子",
+      "en": "  Akiko Kimura"
+    },
+    {
+      "id": "ovl06_end_2A384",
+      "offset": "0x2A384",
+      "max_bytes": 31,
+      "jp": "　　高橋　美佳子",
+      "en": "  Mikako Takahashi"
+    },
+    {
+      "id": "ovl06_end_2A3A4",
+      "offset": "0x2A3A4",
+      "max_bytes": 31,
+      "jp": "　　松山　鷹志",
+      "en": "  Takashi Matsuyama"
+    },
+    {
+      "id": "ovl06_end_2A3C4",
+      "offset": "0x2A3C4",
+      "max_bytes": 31,
+      "jp": "　　西村　和彦",
+      "en": "  Kazuhiko Nishimura"
+    },
+    {
+      "id": "ovl06_end_2A3E4",
+      "offset": "0x2A3E4",
+      "max_bytes": 31,
+      "jp": "　　尾小平志津香",
+      "en": "  Shizuka Okohira"
+    },
+    {
+      "id": "ovl06_end_2A484",
+      "offset": "0x2A484",
+      "max_bytes": 31,
+      "jp": "　エグゼクティブ",
+      "en": "Executive"
+    },
+    {
+      "id": "ovl06_end_2A4A4",
+      "offset": "0x2A4A4",
+      "max_bytes": 31,
+      "jp": "　プロデューサー",
+      "en": "Producer"
+    },
+    {
+      "id": "ovl06_end_2A4E4",
+      "offset": "0x2A4E4",
+      "max_bytes": 31,
+      "jp": "　　吉岡　基行",
+      "en": "  Motoyuki Yoshioka"
+    },
+    {
+      "id": "ovl06_end_2A584",
+      "offset": "0x2A584",
+      "max_bytes": 31,
+      "jp": "　プロデューサー",
+      "en": "Producer"
+    },
+    {
+      "id": "ovl06_end_2A5C4",
+      "offset": "0x2A5C4",
+      "max_bytes": 31,
+      "jp": "　　下村　聡",
+      "en": "  Satoshi Shimomura"
+    },
+    {
+      "id": "ovl06_end_2A604",
+      "offset": "0x2A604",
+      "max_bytes": 31,
+      "jp": "　　亀田　岳志",
+      "en": "  Takeshi Kameda"
+    },
+    {
+      "id": "ovl06_end_2A6A4",
+      "offset": "0x2A6A4",
+      "max_bytes": 31,
+      "jp": "　ディレクター",
+      "en": "Director"
+    },
+    {
+      "id": "ovl06_end_2A6E4",
+      "offset": "0x2A6E4",
+      "max_bytes": 31,
+      "jp": "　　面谷　知志",
+      "en": "  Satoshi Omotani"
+    },
+    {
+      "id": "ovl06_end_2A7A4",
+      "offset": "0x2A7A4",
+      "max_bytes": 31,
+      "jp": "　ゲームデザイン",
+      "en": "Game Design"
+    },
+    {
+      "id": "ovl06_end_2A7E4",
+      "offset": "0x2A7E4",
+      "max_bytes": 31,
+      "jp": "　　野口　但",
+      "en": "  Tadashi Noguchi"
+    },
+    {
+      "id": "ovl06_end_2A864",
+      "offset": "0x2A864",
+      "max_bytes": 31,
+      "jp": "　プログラム",
+      "en": "Programming"
+    },
+    {
+      "id": "ovl06_end_2A8A4",
+      "offset": "0x2A8A4",
+      "max_bytes": 31,
+      "jp": "　　清水　季也",
+      "en": "  Toshiya Shimizu"
+    },
+    {
+      "id": "ovl06_end_2A8E4",
+      "offset": "0x2A8E4",
+      "max_bytes": 31,
+      "jp": "　　うきん",
+      "en": "  Ukin"
+    },
+    {
+      "id": "ovl06_end_2A904",
+      "offset": "0x2A904",
+      "max_bytes": 31,
+      "jp": "　　しょっぺ",
+      "en": "  Shoppe"
+    },
+    {
+      "id": "ovl06_end_2A924",
+      "offset": "0x2A924",
+      "max_bytes": 31,
+      "jp": "　　山本　健司",
+      "en": "  Kenji Yamamoto"
+    },
+    {
+      "id": "ovl06_end_2A964",
+      "offset": "0x2A964",
+      "max_bytes": 31,
+      "jp": "　グラフィックス",
+      "en": "Graphics"
+    },
+    {
+      "id": "ovl06_end_2A9A4",
+      "offset": "0x2A9A4",
+      "max_bytes": 31,
+      "jp": "　　石原　郁朗",
+      "en": "  Ikuro Ishihara"
+    },
+    {
+      "id": "ovl06_end_2A9E4",
+      "offset": "0x2A9E4",
+      "max_bytes": 31,
+      "jp": "　　久保　勇二",
+      "en": "  Yuji Kubo"
+    },
+    {
+      "id": "ovl06_end_2AA04",
+      "offset": "0x2AA04",
+      "max_bytes": 31,
+      "jp": "　　加藤　友紀",
+      "en": "  Yuki Kato"
+    },
+    {
+      "id": "ovl06_end_2AA24",
+      "offset": "0x2AA24",
+      "max_bytes": 31,
+      "jp": "　　佐藤　みずほ",
+      "en": "  Mizuho Sato"
+    },
+    {
+      "id": "ovl06_end_2AA64",
+      "offset": "0x2AA64",
+      "max_bytes": 31,
+      "jp": "　音楽",
+      "en": "Music"
+    },
+    {
+      "id": "ovl06_end_2AAA4",
+      "offset": "0x2AAA4",
+      "max_bytes": 31,
+      "jp": "　　安慶名　伸行",
+      "en": "  Nobuyuki Akena"
+    },
+    {
+      "id": "ovl06_end_2AAE4",
+      "offset": "0x2AAE4",
+      "max_bytes": 31,
+      "jp": "　効果音",
+      "en": "Sound Effects"
+    },
+    {
+      "id": "ovl06_end_2AB24",
+      "offset": "0x2AB24",
+      "max_bytes": 31,
+      "jp": "　　古澤　利久",
+      "en": "  Toshihisa Furusawa"
+    },
+    {
+      "id": "ovl06_end_2ABA4",
+      "offset": "0x2ABA4",
+      "max_bytes": 31,
+      "jp": "　プロダクトデザイン",
+      "en": "Product Design"
+    },
+    {
+      "id": "ovl06_end_2ABE4",
+      "offset": "0x2ABE4",
+      "max_bytes": 31,
+      "jp": "　　田中　盛介",
+      "en": "  Seisuke Tanaka"
+    },
+    {
+      "id": "ovl06_end_2AC64",
+      "offset": "0x2AC64",
+      "max_bytes": 31,
+      "jp": "　スペシャルサンクス",
+      "en": "Special Thanks"
+    },
+    {
+      "id": "ovl06_end_2ACA4",
+      "offset": "0x2ACA4",
+      "max_bytes": 31,
+      "jp": "　　集英社",
+      "en": "  Shueisha"
+    },
+    {
+      "id": "ovl06_end_2ACE4",
+      "offset": "0x2ACE4",
+      "max_bytes": 31,
+      "jp": "　　　鳥嶋　和彦",
+      "en": "    Kazuhiko Torishima"
+    },
+    {
+      "id": "ovl06_end_2AD04",
+      "offset": "0x2AD04",
+      "max_bytes": 31,
+      "jp": "　　　茨木　政彦",
+      "en": "    Masahiko Ibaraki"
+    },
+    {
+      "id": "ovl06_end_2AD24",
+      "offset": "0x2AD24",
+      "max_bytes": 31,
+      "jp": "　　　高橋　雅奈",
+      "en": "    Mana Takahashi"
+    },
+    {
+      "id": "ovl06_end_2AD84",
+      "offset": "0x2AD84",
+      "max_bytes": 31,
+      "jp": "　　　中崎　敦",
+      "en": "    Atsushi Nakazaki"
+    },
+    {
+      "id": "ovl06_end_2ADA4",
+      "offset": "0x2ADA4",
+      "max_bytes": 31,
+      "jp": "　　　近藤　裕",
+      "en": "    Yutaka Kondo"
+    },
+    {
+      "id": "ovl06_end_2ADC4",
+      "offset": "0x2ADC4",
+      "max_bytes": 31,
+      "jp": "　　　嶋　　智之",
+      "en": "    Tomoyuki Shima"
+    },
+    {
+      "id": "ovl06_end_2ADE4",
+      "offset": "0x2ADE4",
+      "max_bytes": 31,
+      "jp": "　　　寺師　大輔",
+      "en": "    Daisuke Terashi"
+    },
+    {
+      "id": "ovl06_end_2AE64",
+      "offset": "0x2AE64",
+      "max_bytes": 31,
+      "jp": "　スペシャルサンクス",
+      "en": "Special Thanks"
+    },
+    {
+      "id": "ovl06_end_2AEA4",
+      "offset": "0x2AEA4",
+      "max_bytes": 31,
+      "jp": "　　ドリームス",
+      "en": "  Dreams"
+    },
+    {
+      "id": "ovl06_end_2AEE4",
+      "offset": "0x2AEE4",
+      "max_bytes": 31,
+      "jp": "　　　柴田　直樹",
+      "en": "    Naoki Shibata"
+    },
+    {
+      "id": "ovl06_end_2AF04",
+      "offset": "0x2AF04",
+      "max_bytes": 31,
+      "jp": "　　　佐藤　良",
+      "en": "    Ryo Sato"
+    },
+    {
+      "id": "ovl06_end_2AFA4",
+      "offset": "0x2AFA4",
+      "max_bytes": 31,
+      "jp": "　　ネルケプランニング",
+      "en": "  Nelke Planning"
+    },
+    {
+      "id": "ovl06_end_2AFE4",
+      "offset": "0x2AFE4",
+      "max_bytes": 31,
+      "jp": "　　　野上　祥子",
+      "en": "    Shoko Nogami"
+    },
+    {
+      "id": "ovl06_end_2B064",
+      "offset": "0x2B064",
+      "max_bytes": 31,
+      "jp": "　　コナミ株式会社",
+      "en": "  Konami Co., Ltd."
+    },
+    {
+      "id": "ovl06_end_2B0A4",
+      "offset": "0x2B0A4",
+      "max_bytes": 31,
+      "jp": "　　　北上　一三",
+      "en": "    Ichizo Kitakami"
+    },
+    {
+      "id": "ovl06_end_2B0E4",
+      "offset": "0x2B0E4",
+      "max_bytes": 31,
+      "jp": "　　　中山　克洋",
+      "en": "    Katsuhiro Nakayama"
+    },
+    {
+      "id": "ovl06_end_2B104",
+      "offset": "0x2B104",
+      "max_bytes": 31,
+      "jp": "　　　服部　明美",
+      "en": "    Akemi Hattori"
+    },
+    {
+      "id": "ovl06_end_2B124",
+      "offset": "0x2B124",
+      "max_bytes": 31,
+      "jp": "　　　玉田　祐子",
+      "en": "    Yuko Tamada"
+    },
+    {
+      "id": "ovl06_end_2B1A4",
+      "offset": "0x2B1A4",
+      "max_bytes": 31,
+      "jp": "コナミマーケティング株式会社",
+      "en": "Konami Marketing Co., Ltd."
+    },
+    {
+      "id": "ovl06_end_2B1E4",
+      "offset": "0x2B1E4",
+      "max_bytes": 31,
+      "jp": "　　　山田　政樹",
+      "en": "    Masaki Yamada"
+    },
+    {
+      "id": "ovl06_end_2B284",
+      "offset": "0x2B284",
+      "max_bytes": 31,
+      "jp": "制作",
+      "en": "Produced by"
+    },
+    {
+      "id": "ovl06_end_2B2C4",
+      "offset": "0x2B2C4",
+      "max_bytes": 31,
+      "jp": "　コナミＪＰＮ　ＥＡＳＴ",
+      "en": "  Konami JPN EAST"
+    }
+  ],
+  "stats": [
+    {
+      "id": "ovl06_stat_clear_time",
+      "offset": "0x2B614",
+      "max_bytes": 31,
+      "jp": "クリアタイム　%02d：%02d：%02d\n",
+      "en": "Clear Time %02d:%02d:%02d\n"
+    },
+    {
+      "id": "ovl06_stat_rackets_blown",
+      "offset": "0x2B634",
+      "max_bytes": 23,
+      "jp": "飛ばしたラケット　%d本\n",
+      "en": "Rackets Knocked %d\n"
+    },
+    {
+      "id": "ovl06_stat_clear_bonus",
+      "offset": "0x2B64C",
+      "max_bytes": 31,
+      "jp": "クリアボーナス　%dＰＴＳ\n",
+      "en": "Clear Bonus %d PTS\n"
+    }
+  ]
+}

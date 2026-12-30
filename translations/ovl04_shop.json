@@ -1,0 +1,2899 @@
+[
+  {
+    "id": "ovl04_18454",
+    "offset": "0x18454",
+    "refs": [
+      "0x1B16C"
+    ],
+    "orig_bytes": 4,
+    "max_bytes": 7,
+    "jp": "なし",
+    "en": "None"
+  },
+  {
+    "id": "ovl04_1845C",
+    "offset": "0x1845C",
+    "refs": [
+      "0x1B168"
+    ],
+    "orig_bytes": 4,
+    "max_bytes": 7,
+    "jp": "なし",
+    "en": "None"
+  },
+  {
+    "id": "ovl04_18464",
+    "offset": "0x18464",
+    "refs": [
+      "0x1B140"
+    ],
+    "orig_bytes": 4,
+    "max_bytes": 7,
+    "jp": "なし",
+    "en": "None"
+  },
+  {
+    "id": "ovl04_1846C",
+    "offset": "0x1846C",
+    "refs": [
+      "0x1B170"
+    ],
+    "orig_bytes": 4,
+    "max_bytes": 7,
+    "jp": "なし",
+    "en": "None"
+  },
+  {
+    "id": "ovl04_18474",
+    "offset": "0x18474",
+    "refs": [
+      "0x1B0E8"
+    ],
+    "orig_bytes": 4,
+    "max_bytes": 7,
+    "jp": "なし",
+    "en": "None"
+  },
+  {
+    "id": "ovl04_1847C",
+    "offset": "0x1847C",
+    "refs": [
+      "0x1B160"
+    ],
+    "orig_bytes": 4,
+    "max_bytes": 7,
+    "jp": "なし",
+    "en": "None"
+  },
+  {
+    "id": "ovl04_18484",
+    "offset": "0x18484",
+    "refs": [
+      "0x1B138"
+    ],
+    "orig_bytes": 4,
+    "max_bytes": 7,
+    "jp": "なし",
+    "en": "None"
+  },
+  {
+    "id": "ovl04_1848C",
+    "offset": "0x1848C",
+    "refs": [
+      "0x1B0F0"
+    ],
+    "orig_bytes": 4,
+    "max_bytes": 7,
+    "jp": "なし",
+    "en": "None"
+  },
+  {
+    "id": "ovl04_18494",
+    "offset": "0x18494",
+    "refs": [
+      "0x1B144"
+    ],
+    "orig_bytes": 4,
+    "max_bytes": 7,
+    "jp": "なし",
+    "en": "None"
+  },
+  {
+    "id": "ovl04_1849C",
+    "offset": "0x1849C",
+    "refs": [
+      "0x1B150"
+    ],
+    "orig_bytes": 4,
+    "max_bytes": 7,
+    "jp": "なし",
+    "en": "None"
+  },
+  {
+    "id": "ovl04_184A4",
+    "offset": "0x184A4",
+    "refs": [
+      "0x1B0EC"
+    ],
+    "orig_bytes": 4,
+    "max_bytes": 7,
+    "jp": "なし",
+    "en": "None"
+  },
+  {
+    "id": "ovl04_184AC",
+    "offset": "0x184AC",
+    "refs": [
+      "0x1B128"
+    ],
+    "orig_bytes": 4,
+    "max_bytes": 7,
+    "jp": "なし",
+    "en": "None"
+  },
+  {
+    "id": "ovl04_184B4",
+    "offset": "0x184B4",
+    "refs": [
+      "0x1B0F4"
+    ],
+    "orig_bytes": 4,
+    "max_bytes": 7,
+    "jp": "なし",
+    "en": "None"
+  },
+  {
+    "id": "ovl04_184BC",
+    "offset": "0x184BC",
+    "refs": [
+      "0x1B134"
+    ],
+    "orig_bytes": 4,
+    "max_bytes": 7,
+    "jp": "なし",
+    "en": "None"
+  },
+  {
+    "id": "ovl04_184C4",
+    "offset": "0x184C4",
+    "refs": [
+      "0x1B158"
+    ],
+    "orig_bytes": 4,
+    "max_bytes": 7,
+    "jp": "なし",
+    "en": "None"
+  },
+  {
+    "id": "ovl04_184CC",
+    "offset": "0x184CC",
+    "refs": [
+      "0x1B154"
+    ],
+    "orig_bytes": 4,
+    "max_bytes": 7,
+    "jp": "なし",
+    "en": "None"
+  },
+  {
+    "id": "ovl04_184D4",
+    "offset": "0x184D4",
+    "refs": [
+      "0x1B13C"
+    ],
+    "orig_bytes": 4,
+    "max_bytes": 7,
+    "jp": "なし",
+    "en": "None"
+  },
+  {
+    "id": "ovl04_184DC",
+    "offset": "0x184DC",
+    "refs": [
+      "0x1B190"
+    ],
+    "orig_bytes": 6,
+    "max_bytes": 7,
+    "jp": "はい、",
+    "en": "Here, "
+  },
+  {
+    "id": "ovl04_184E4",
+    "offset": "0x184E4",
+    "refs": [
+      "0x1B014"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "ほらよ、",
+    "en": "Here you go, "
+  },
+  {
+    "id": "ovl04_184F0",
+    "offset": "0x184F0",
+    "refs": [
+      "0x1B044"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "竹内倫子",
+    "en": "Rinko Takeuchi"
+  },
+  {
+    "id": "ovl04_184FC",
+    "offset": "0x184FC",
+    "refs": [
+      "0x1AEC8"
+    ],
+    "orig_bytes": 12,
+    "max_bytes": 15,
+    "jp": "スミスコーチ",
+    "en": "Coach Smith"
+  },
+  {
+    "id": "ovl04_1850C",
+    "offset": "0x1850C",
+    "refs": [
+      "0x1B004"
+    ],
+    "orig_bytes": 14,
+    "max_bytes": 15,
+    "jp": "でいいんだな。",
+    "en": " sounds good?"
+  },
+  {
+    "id": "ovl04_1851C",
+    "offset": "0x1851C",
+    "refs": [
+      "0x1B0DC"
+    ],
+    "orig_bytes": 14,
+    "max_bytes": 15,
+    "jp": "続けて買うの？",
+    "en": "Buying more?"
+  },
+  {
+    "id": "ovl04_1852C",
+    "offset": "0x1852C",
+    "refs": [
+      "0x1AF60"
+    ],
+    "orig_bytes": 16,
+    "max_bytes": 19,
+    "jp": "続けて買うかい？",
+    "en": "Buy anything else?"
+  },
+  {
+    "id": "ovl04_18540",
+    "offset": "0x18540",
+    "refs": [
+      "0x1B058"
+    ],
+    "orig_bytes": 16,
+    "max_bytes": 19,
+    "jp": "ほかに何かいる？",
+    "en": "Need anything else?"
+  },
+  {
+    "id": "ovl04_18554",
+    "offset": "0x18554",
+    "refs": [
+      "0x1B180"
+    ],
+    "orig_bytes": 16,
+    "max_bytes": 19,
+    "jp": "さんでいいのね。",
+    "en": " is the one?"
+  },
+  {
+    "id": "ovl04_18568",
+    "offset": "0x18568",
+    "refs": [
+      "0x1B1B4"
+    ],
+    "orig_bytes": 18,
+    "max_bytes": 19,
+    "jp": "ありがと、またね。",
+    "en": "Thanks! See you!"
+  },
+  {
+    "id": "ovl04_1857C",
+    "offset": "0x1857C",
+    "refs": [
+      "0x1AEDC"
+    ],
+    "orig_bytes": 20,
+    "max_bytes": 23,
+    "jp": "ほかに何かいるのか？",
+    "en": "Need anything else?"
+  },
+  {
+    "id": "ovl04_185C4",
+    "offset": "0x185C4",
+    "refs": [
+      "0x1B03C"
+    ],
+    "orig_bytes": 22,
+    "max_bytes": 23,
+    "jp": "店を出るなら左端だぜ。",
+    "en": "Exit's on the far left."
+  },
+  {
+    "id": "ovl04_185DC",
+    "offset": "0x185DC",
+    "refs": [
+      "0x1AFCC"
+    ],
+    "orig_bytes": 22,
+    "max_bytes": 23,
+    "jp": "次の試合を当てれば倍の",
+    "en": "Win the next pick for 2x"
+  },
+  {
+    "id": "ovl04_185F4",
+    "offset": "0x185F4",
+    "refs": [
+      "0x1B008"
+    ],
+    "orig_bytes": 22,
+    "max_bytes": 23,
+    "jp": "効果があったようだな。",
+    "en": "Looks like it worked!"
+  },
+  {
+    "id": "ovl04_1860C",
+    "offset": "0x1860C",
+    "refs": [
+      "0x1AFDC"
+    ],
+    "orig_bytes": 24,
+    "max_bytes": 27,
+    "jp": "では、ここまでのポイント",
+    "en": "Now settling your points"
+  },
+  {
+    "id": "ovl04_18644",
+    "offset": "0x18644",
+    "refs": [
+      "0x1AFE0"
+    ],
+    "orig_bytes": 24,
+    "max_bytes": 27,
+    "jp": "を清算して、終了します。",
+    "en": " earned so far. Finished!"
+  },
+  {
+    "id": "ovl04_18660",
+    "offset": "0x18660",
+    "refs": [
+      "0x1B038"
+    ],
+    "orig_bytes": 24,
+    "max_bytes": 27,
+    "jp": "おう、また来てくれよな。",
+    "en": "Yeah, come back anytime!"
+  },
+  {
+    "id": "ovl04_1867C",
+    "offset": "0x1867C",
+    "refs": [
+      "0x1AFE8"
+    ],
+    "orig_bytes": 24,
+    "max_bytes": 27,
+    "jp": "がないと挑戦できません。",
+    "en": " required to enter."
+  },
+  {
+    "id": "ovl04_18698",
+    "offset": "0x18698",
+    "refs": [
+      "0x1B1A0"
+    ],
+    "orig_bytes": 24,
+    "max_bytes": 27,
+    "jp": "残念、これ苦手なのよね。",
+    "en": "Aw, I hate this stuff..."
+  },
+  {
+    "id": "ovl04_186D0",
+    "offset": "0x186D0",
+    "refs": [
+      "0x1B01C"
+    ],
+    "orig_bytes": 24,
+    "max_bytes": 27,
+    "jp": "おっ、俺にくれるのかい？",
+    "en": "Oh, is this for me?"
+  },
+  {
+    "id": "ovl04_186EC",
+    "offset": "0x186EC",
+    "refs": [
+      "0x1B020"
+    ],
+    "orig_bytes": 24,
+    "max_bytes": 27,
+    "jp": "俺はこれが大好物なんだ。",
+    "en": "This is my favorite!"
+  },
+  {
+    "id": "ovl04_18708",
+    "offset": "0x18708",
+    "refs": [
+      "0x1AFD0"
+    ],
+    "orig_bytes": 26,
+    "max_bytes": 27,
+    "jp": "になります。挑戦しますか？",
+    "en": ". Want to challenge?"
+  },
+  {
+    "id": "ovl04_18724",
+    "offset": "0x18724",
+    "refs": [
+      "0x1B19C"
+    ],
+    "orig_bytes": 26,
+    "max_bytes": 27,
+    "jp": "ありがと。これ大好きなの。",
+    "en": "Thanks! I love this!"
+  },
+  {
+    "id": "ovl04_18740",
+    "offset": "0x18740",
+    "refs": [
+      "0x1B198"
+    ],
+    "orig_bytes": 26,
+    "max_bytes": 27,
+    "jp": "あらっ、あたしにくれるの？",
+    "en": "Oh! Is that for me?"
+  },
+  {
+    "id": "ovl04_1875C",
+    "offset": "0x1875C",
+    "refs": [
+      "0x1B024"
+    ],
+    "orig_bytes": 26,
+    "max_bytes": 27,
+    "jp": "げげっ、こんな物食えるか！",
+    "en": "Gah! I can't eat this!"
+  },
+  {
+    "id": "ovl04_18778",
+    "offset": "0x18778",
+    "refs": [
+      "0x1B06C"
+    ],
+    "orig_bytes": 28,
+    "max_bytes": 31,
+    "jp": "あれ？ポイントがたらないわ。",
+    "en": "Huh? Not enough points."
+  },
+  {
+    "id": "ovl04_18798",
+    "offset": "0x18798",
+    "refs": [
+      "0x1B04C"
+    ],
+    "orig_bytes": 28,
+    "max_bytes": 31,
+    "jp": "ほかに何か欲しいものはある？",
+    "en": "Want anything else?"
+  },
+  {
+    "id": "ovl04_187B8",
+    "offset": "0x187B8",
+    "refs": [
+      "0x1B1B8"
+    ],
+    "orig_bytes": 28,
+    "max_bytes": 31,
+    "jp": "お店の出口は左端にあるわよ。",
+    "en": "The exit is on the far left."
+  },
+  {
+    "id": "ovl04_187D8",
+    "offset": "0x187D8",
+    "refs": [
+      "0x1AFC8"
+    ],
+    "orig_bytes": 28,
+    "max_bytes": 31,
+    "jp": "おめでとう！ここでやめれば、",
+    "en": "Congrats! If you stop now,"
+  },
+  {
+    "id": "ovl04_187F8",
+    "offset": "0x187F8",
+    "refs": [
+      "0x1B184"
+    ],
+    "orig_bytes": 30,
+    "max_bytes": 31,
+    "jp": "効果あったみたい、喜んでるわ。",
+    "en": "It worked! They're thrilled."
+  },
+  {
+    "id": "ovl04_18838",
+    "offset": "0x18838",
+    "refs": [
+      "0x1B00C"
+    ],
+    "orig_bytes": 32,
+    "max_bytes": 35,
+    "jp": "逆効果だ、嫌いな物だったようだ。",
+    "en": "Backfired! They hated it."
+  },
+  {
+    "id": "ovl04_1885C",
+    "offset": "0x1885C",
+    "refs": [
+      "0x1B188"
+    ],
+    "orig_bytes": 32,
+    "max_bytes": 35,
+    "jp": "あら残念、嫌いな物だったみたい。",
+    "en": "Oh no, they hated that..."
+  },
+  {
+    "id": "ovl04_18880",
+    "offset": "0x18880",
+    "refs": [
+      "0x1B1BC"
+    ],
+    "orig_bytes": 32,
+    "max_bytes": 35,
+    "jp": "お店の品物はタッチして選んでね。",
+    "en": "Touch an item to select it."
+  },
+  {
+    "id": "ovl04_188C8",
+    "offset": "0x188C8",
+    "refs": [
+      "0x1AED0"
+    ],
+    "orig_bytes": 32,
+    "max_bytes": 35,
+    "jp": "ほかに何かほしいものはあるかい？",
+    "en": "Want anything else here?"
+  },
+  {
+    "id": "ovl04_188EC",
+    "offset": "0x188EC",
+    "refs": [
+      "0x1AEF0"
+    ],
+    "orig_bytes": 32,
+    "max_bytes": 35,
+    "jp": "なんだい、ポイントがたらないぜ。",
+    "en": "Hey, not enough points."
+  },
+  {
+    "id": "ovl04_18910",
+    "offset": "0x18910",
+    "refs": [
+      "0x1B010"
+    ],
+    "orig_bytes": 34,
+    "max_bytes": 35,
+    "jp": "好きでも、嫌いでもなかったようだ。",
+    "en": "Seems neither liked nor hated."
+  },
+  {
+    "id": "ovl04_18958",
+    "offset": "0x18958",
+    "refs": [
+      "0x1B034"
+    ],
+    "orig_bytes": 34,
+    "max_bytes": 35,
+    "jp": "これは好きでも、嫌いでもないんだ。",
+    "en": "I don't love or hate this."
+  },
+  {
+    "id": "ovl04_189A4",
+    "offset": "0x189A4",
+    "refs": [
+      "0x1B18C"
+    ],
+    "orig_bytes": 36,
+    "max_bytes": 39,
+    "jp": "好きでも、嫌いでもなかったみたいね。",
+    "en": "Seems they felt neutral about it."
+  },
+  {
+    "id": "ovl04_18A1C",
+    "offset": "0x18A1C",
+    "refs": [
+      "0x1B040"
+    ],
+    "orig_bytes": 36,
+    "max_bytes": 39,
+    "jp": "店の品物は直接タッチして選んでくれ。",
+    "en": "Tap an item directly to pick it."
+  },
+  {
+    "id": "ovl04_18A44",
+    "offset": "0x18A44",
+    "refs": [
+      "0x1AFE4"
+    ],
+    "orig_bytes": 38,
+    "max_bytes": 39,
+    "jp": "ポイントが足りません。次の賭けポイント",
+    "en": "Not enough points. Next bet:"
+  },
+  {
+    "id": "ovl04_18A6C",
+    "offset": "0x18A6C",
+    "refs": [
+      "0x1AFEC"
+    ],
+    "orig_bytes": 38,
+    "max_bytes": 39,
+    "jp": "今までのポイントを清算して終了します。",
+    "en": "Cashing out your points. Game over."
+  },
+  {
+    "id": "ovl04_1B1C0",
+    "offset": "0x1B1C0",
+    "refs": [
+      "0x1B530"
+    ],
+    "orig_bytes": 6,
+    "max_bytes": 7,
+    "jp": "Jr選抜",
+    "en": "Jr. Select"
+  },
+  {
+    "id": "ovl04_1B1C8",
+    "offset": "0x1B1C8",
+    "refs": [
+      "0x1B6C0"
+    ],
+    "orig_bytes": 10,
+    "max_bytes": 11,
+    "jp": "都大会団体",
+    "en": "Tokyo Pref. Team"
+  },
+  {
+    "id": "ovl04_1B1D4",
+    "offset": "0x1B1D4",
+    "refs": [
+      "0x1B630"
+    ],
+    "orig_bytes": 12,
+    "max_bytes": 15,
+    "jp": "SIDE BY SIDE",
+    "en": "SIDE BY SIDE"
+  },
+  {
+    "id": "ovl04_1B1E4",
+    "offset": "0x1B1E4",
+    "refs": [
+      "0x1B6E0"
+    ],
+    "orig_bytes": 12,
+    "max_bytes": 15,
+    "jp": "全国大会団体",
+    "en": "Nationals Team"
+  },
+  {
+    "id": "ovl04_1B1F4",
+    "offset": "0x1B1F4",
+    "refs": [
+      "0x1B6D0"
+    ],
+    "orig_bytes": 12,
+    "max_bytes": 15,
+    "jp": "関東大会団体",
+    "en": "Kanto Team"
+  },
+  {
+    "id": "ovl04_1B204",
+    "offset": "0x1B204",
+    "refs": [
+      "0x1B5B0"
+    ],
+    "orig_bytes": 14,
+    "max_bytes": 15,
+    "jp": "都大会 DOUBLES",
+    "en": "Tokyo Pref. DOUBLES"
+  },
+  {
+    "id": "ovl04_1B214",
+    "offset": "0x1B214",
+    "refs": [
+      "0x1B500"
+    ],
+    "orig_bytes": 14,
+    "max_bytes": 15,
+    "jp": "都大会 SINGLES",
+    "en": "Tokyo Pref. SINGLES"
+  },
+  {
+    "id": "ovl04_1B224",
+    "offset": "0x1B224",
+    "refs": [
+      "0x1B4F0"
+    ],
+    "orig_bytes": 14,
+    "max_bytes": 15,
+    "jp": "青学ランキング",
+    "en": "Seigaku Ranking"
+  },
+  {
+    "id": "ovl04_1B234",
+    "offset": "0x1B234",
+    "refs": [
+      "0x1B5C0"
+    ],
+    "orig_bytes": 16,
+    "max_bytes": 19,
+    "jp": "関東大会 DOUBLES",
+    "en": "Kanto DOUBLES"
+  },
+  {
+    "id": "ovl04_1B248",
+    "offset": "0x1B248",
+    "refs": [
+      "0x1B510"
+    ],
+    "orig_bytes": 16,
+    "max_bytes": 19,
+    "jp": "関東大会 SINGLES",
+    "en": "Kanto SINGLES"
+  },
+  {
+    "id": "ovl04_1B25C",
+    "offset": "0x1B25C",
+    "refs": [
+      "0x1B520"
+    ],
+    "orig_bytes": 16,
+    "max_bytes": 19,
+    "jp": "全国大会 SINGLES",
+    "en": "Nationals SINGLES"
+  },
+  {
+    "id": "ovl04_1B270",
+    "offset": "0x1B270",
+    "refs": [
+      "0x1B5D0"
+    ],
+    "orig_bytes": 16,
+    "max_bytes": 19,
+    "jp": "全国大会 DOUBLES",
+    "en": "Nationals DOUBLES"
+  },
+  {
+    "id": "ovl04_1B284",
+    "offset": "0x1B284",
+    "refs": [
+      "0x1B650"
+    ],
+    "orig_bytes": 18,
+    "max_bytes": 19,
+    "jp": "Ｒ－１の参加申込書",
+    "en": "R-1 Entry Form"
+  },
+  {
+    "id": "ovl04_1B298",
+    "offset": "0x1B298",
+    "refs": [
+      "0x1B660"
+    ],
+    "orig_bytes": 18,
+    "max_bytes": 19,
+    "jp": "Ｉ－１の参加申込書",
+    "en": "I-1 Entry Form"
+  },
+  {
+    "id": "ovl04_1B2AC",
+    "offset": "0x1B2AC",
+    "refs": [
+      "0x1B550"
+    ],
+    "orig_bytes": 18,
+    "max_bytes": 19,
+    "jp": "ＯＣＳの参加申込書",
+    "en": "OCS Entry Form"
+  },
+  {
+    "id": "ovl04_1B2C0",
+    "offset": "0x1B2C0",
+    "refs": [
+      "0x1B670"
+    ],
+    "orig_bytes": 18,
+    "max_bytes": 19,
+    "jp": "Ｍ－１の参加申込書",
+    "en": "M-1 Entry Form"
+  },
+  {
+    "id": "ovl04_1B2D4",
+    "offset": "0x1B2D4",
+    "refs": [
+      "0x1B680"
+    ],
+    "orig_bytes": 18,
+    "max_bytes": 19,
+    "jp": "Ｕ－１の参加申込書",
+    "en": "U-1 Entry Form"
+  },
+  {
+    "id": "ovl04_1B2E8",
+    "offset": "0x1B2E8",
+    "refs": [
+      "0x1B690"
+    ],
+    "orig_bytes": 18,
+    "max_bytes": 19,
+    "jp": "ＫＯＳの参加申込書",
+    "en": "KOS Entry Form"
+  },
+  {
+    "id": "ovl04_1B2FC",
+    "offset": "0x1B2FC",
+    "refs": [
+      "0x1B6F0"
+    ],
+    "orig_bytes": 18,
+    "max_bytes": 19,
+    "jp": "ＯＣＴの参加申込書",
+    "en": "OCT Entry Form"
+  },
+  {
+    "id": "ovl04_1B310",
+    "offset": "0x1B310",
+    "refs": [
+      "0x1B6B0"
+    ],
+    "orig_bytes": 18,
+    "max_bytes": 19,
+    "jp": "ＳＯＨの参加申込書",
+    "en": "SOH Entry Form"
+  },
+  {
+    "id": "ovl04_1B324",
+    "offset": "0x1B324",
+    "refs": [
+      "0x1B5E0"
+    ],
+    "orig_bytes": 18,
+    "max_bytes": 19,
+    "jp": "ＯＣＤの参加申込書",
+    "en": "OCD Entry Form"
+  },
+  {
+    "id": "ovl04_1B338",
+    "offset": "0x1B338",
+    "refs": [
+      "0x1B540"
+    ],
+    "orig_bytes": 18,
+    "max_bytes": 19,
+    "jp": "ＴＯＬの参加申込書",
+    "en": "TOL Entry Form"
+  },
+  {
+    "id": "ovl04_1B34C",
+    "offset": "0x1B34C",
+    "refs": [
+      "0x1B640"
+    ],
+    "orig_bytes": 18,
+    "max_bytes": 19,
+    "jp": "Ｔ－１の参加申込書",
+    "en": "T-1 Entry Form"
+  },
+  {
+    "id": "ovl04_1B360",
+    "offset": "0x1B360",
+    "refs": [
+      "0x1B5A0"
+    ],
+    "orig_bytes": 24,
+    "max_bytes": 27,
+    "jp": "Ｄ．Ｕ．Ｓ．の参加申込書",
+    "en": "D.U.S. Entry Form"
+  },
+  {
+    "id": "ovl04_1B37C",
+    "offset": "0x1B37C",
+    "refs": [
+      "0x1B560"
+    ],
+    "orig_bytes": 26,
+    "max_bytes": 27,
+    "jp": "爆庭闘球祭：孤の参加申込書",
+    "en": "Baku-Tei Solo Entry"
+  },
+  {
+    "id": "ovl04_1B398",
+    "offset": "0x1B398",
+    "refs": [
+      "0x1B5F0"
+    ],
+    "orig_bytes": 26,
+    "max_bytes": 27,
+    "jp": "爆庭闘球祭：双の参加申込書",
+    "en": "Baku-Tei Pair Entry"
+  },
+  {
+    "id": "ovl04_1B3B4",
+    "offset": "0x1B3B4",
+    "refs": [
+      "0x1B700"
+    ],
+    "orig_bytes": 26,
+    "max_bytes": 27,
+    "jp": "爆庭闘球祭：群の参加申込書",
+    "en": "Baku-Tei Team Entry"
+  },
+  {
+    "id": "ovl04_1B3D0",
+    "offset": "0x1B3D0",
+    "refs": [
+      "0x1B570"
+    ],
+    "orig_bytes": 28,
+    "max_bytes": 31,
+    "jp": "アイアンプレート１参加申込書",
+    "en": "Iron Plate 1 Entry"
+  },
+  {
+    "id": "ovl04_1B3F0",
+    "offset": "0x1B3F0",
+    "refs": [
+      "0x1B580"
+    ],
+    "orig_bytes": 28,
+    "max_bytes": 31,
+    "jp": "マキシマムＯＫＳの参加申込書",
+    "en": "Max Overkill S Entry"
+  },
+  {
+    "id": "ovl04_1B410",
+    "offset": "0x1B410",
+    "refs": [
+      "0x1B590"
+    ],
+    "orig_bytes": 28,
+    "max_bytes": 31,
+    "jp": "アルティメットＳの参加申込書",
+    "en": "Ultimate S Entry"
+  },
+  {
+    "id": "ovl04_1B430",
+    "offset": "0x1B430",
+    "refs": [
+      "0x1B710"
+    ],
+    "orig_bytes": 28,
+    "max_bytes": 31,
+    "jp": "アイアンプレート４参加申込書",
+    "en": "Iron Plate 4 Entry"
+  },
+  {
+    "id": "ovl04_1B450",
+    "offset": "0x1B450",
+    "refs": [
+      "0x1B600"
+    ],
+    "orig_bytes": 28,
+    "max_bytes": 31,
+    "jp": "アイアンプレート２参加申込書",
+    "en": "Iron Plate 2 Entry"
+  },
+  {
+    "id": "ovl04_1B470",
+    "offset": "0x1B470",
+    "refs": [
+      "0x1B6A0"
+    ],
+    "orig_bytes": 28,
+    "max_bytes": 31,
+    "jp": "アイアンプレート３参加申込書",
+    "en": "Iron Plate 3 Entry"
+  },
+  {
+    "id": "ovl04_1B490",
+    "offset": "0x1B490",
+    "refs": [
+      "0x1B610"
+    ],
+    "orig_bytes": 28,
+    "max_bytes": 31,
+    "jp": "マキシマムＯＫＤの参加申込書",
+    "en": "Max Overkill D Entry"
+  },
+  {
+    "id": "ovl04_1B4B0",
+    "offset": "0x1B4B0",
+    "refs": [
+      "0x1B620"
+    ],
+    "orig_bytes": 28,
+    "max_bytes": 31,
+    "jp": "アルティメットＤの参加申込書",
+    "en": "Ultimate D Entry"
+  },
+  {
+    "id": "ovl04_1B4D0",
+    "offset": "0x1B4D0",
+    "refs": [
+      "0x1B720"
+    ],
+    "orig_bytes": 28,
+    "max_bytes": 31,
+    "jp": "アルティメットＴの参加申込書",
+    "en": "Ultimate T Entry"
+  },
+  {
+    "id": "ovl04_1B740",
+    "offset": "0x1B740",
+    "refs": [
+      "0x1B730"
+    ],
+    "orig_bytes": 22,
+    "max_bytes": 23,
+    "jp": "ジュークボックス修理代",
+    "en": "Jukebox Repair Fee"
+  },
+  {
+    "id": "ovl04_1B768",
+    "offset": "0x1B768",
+    "refs": [
+      "0x1B758"
+    ],
+    "orig_bytes": 16,
+    "max_bytes": 19,
+    "jp": "地下庭球場会員証",
+    "en": "Underground Court Pass"
+  },
+  {
+    "id": "ovl04_1B77C",
+    "offset": "0x1B77C",
+    "refs": [
+      "0x1B7C8"
+    ],
+    "orig_bytes": 16,
+    "max_bytes": 19,
+    "jp": "スミス：選手契約",
+    "en": "Smith: Player Contract"
+  },
+  {
+    "id": "ovl04_1B790",
+    "offset": "0x1B790",
+    "refs": [
+      "0x1B7D8"
+    ],
+    "orig_bytes": 18,
+    "max_bytes": 19,
+    "jp": "竹内倫子：選手契約",
+    "en": "Rinko: Player Contract"
+  },
+  {
+    "id": "ovl04_1B7A4",
+    "offset": "0x1B7A4",
+    "refs": [
+      "0x1B7B8"
+    ],
+    "orig_bytes": 18,
+    "max_bytes": 19,
+    "jp": "スミス：コーチ契約",
+    "en": "Smith: Coach Contract"
+  },
+  {
+    "id": "ovl04_1B7E8",
+    "offset": "0x1B7E8",
+    "refs": [
+      "0x1BB44"
+    ],
+    "orig_bytes": 2,
+    "max_bytes": 3,
+    "jp": "梨",
+    "en": "Pear"
+  },
+  {
+    "id": "ovl04_1B7EC",
+    "offset": "0x1B7EC",
+    "refs": [
+      "0x1BCC4"
+    ],
+    "orig_bytes": 4,
+    "max_bytes": 7,
+    "jp": "うに",
+    "en": "Sea Urchin"
+  },
+  {
+    "id": "ovl04_1B7F4",
+    "offset": "0x1B7F4",
+    "refs": [
+      "0x1BBA4"
+    ],
+    "orig_bytes": 4,
+    "max_bytes": 7,
+    "jp": "すし",
+    "en": "Sushi"
+  },
+  {
+    "id": "ovl04_1B7FC",
+    "offset": "0x1B7FC",
+    "refs": [
+      "0x1BC84"
+    ],
+    "orig_bytes": 4,
+    "max_bytes": 7,
+    "jp": "牛丼",
+    "en": "Beef Bowl"
+  },
+  {
+    "id": "ovl04_1B804",
+    "offset": "0x1B804",
+    "refs": [
+      "0x1BC74"
+    ],
+    "orig_bytes": 4,
+    "max_bytes": 7,
+    "jp": "納豆",
+    "en": "Natto"
+  },
+  {
+    "id": "ovl04_1B80C",
+    "offset": "0x1B80C",
+    "refs": [
+      "0x1BC94"
+    ],
+    "orig_bytes": 4,
+    "max_bytes": 7,
+    "jp": "ガム",
+    "en": "Gum"
+  },
+  {
+    "id": "ovl04_1B814",
+    "offset": "0x1B814",
+    "refs": [
+      "0x1BEE4"
+    ],
+    "orig_bytes": 4,
+    "max_bytes": 7,
+    "jp": "餃子",
+    "en": "Gyoza"
+  },
+  {
+    "id": "ovl04_1B81C",
+    "offset": "0x1B81C",
+    "refs": [
+      "0x1BE04"
+    ],
+    "orig_bytes": 4,
+    "max_bytes": 7,
+    "jp": "牛乳",
+    "en": "Milk"
+  },
+  {
+    "id": "ovl04_1B824",
+    "offset": "0x1B824",
+    "refs": [
+      "0x1BB64"
+    ],
+    "orig_bytes": 4,
+    "max_bytes": 7,
+    "jp": "乾汁",
+    "en": "Inui Juice"
+  },
+  {
+    "id": "ovl04_1B82C",
+    "offset": "0x1B82C",
+    "refs": [
+      "0x1BCF4"
+    ],
+    "orig_bytes": 4,
+    "max_bytes": 7,
+    "jp": "焼肉",
+    "en": "Yakiniku"
+  },
+  {
+    "id": "ovl04_1B834",
+    "offset": "0x1B834",
+    "refs": [
+      "0x1BDF4"
+    ],
+    "orig_bytes": 6,
+    "max_bytes": 7,
+    "jp": "和菓子",
+    "en": "Wagashi"
+  },
+  {
+    "id": "ovl04_1B83C",
+    "offset": "0x1B83C",
+    "refs": [
+      "0x1BE44"
+    ],
+    "orig_bytes": 6,
+    "max_bytes": 7,
+    "jp": "ポトフ",
+    "en": "Pot-au-Feu"
+  },
+  {
+    "id": "ovl04_1B844",
+    "offset": "0x1B844",
+    "refs": [
+      "0x1BE74"
+    ],
+    "orig_bytes": 6,
+    "max_bytes": 7,
+    "jp": "焼き鳥",
+    "en": "Yakitori"
+  },
+  {
+    "id": "ovl04_1B84C",
+    "offset": "0x1B84C",
+    "refs": [
+      "0x1BB84"
+    ],
+    "orig_bytes": 6,
+    "max_bytes": 7,
+    "jp": "かき氷",
+    "en": "Shaved Ice"
+  },
+  {
+    "id": "ovl04_1B854",
+    "offset": "0x1B854",
+    "refs": [
+      "0x1BD44"
+    ],
+    "orig_bytes": 6,
+    "max_bytes": 7,
+    "jp": "とん汁",
+    "en": "Pork Soup"
+  },
+  {
+    "id": "ovl04_1B85C",
+    "offset": "0x1B85C",
+    "refs": [
+      "0x1BB24"
+    ],
+    "orig_bytes": 6,
+    "max_bytes": 7,
+    "jp": "うなぎ",
+    "en": "Eel"
+  },
+  {
+    "id": "ovl04_1B864",
+    "offset": "0x1B864",
+    "refs": [
+      "0x1BC54"
+    ],
+    "orig_bytes": 6,
+    "max_bytes": 7,
+    "jp": "ケーキ",
+    "en": "Cake"
+  },
+  {
+    "id": "ovl04_1B86C",
+    "offset": "0x1B86C",
+    "refs": [
+      "0x1BD24"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "クレープ",
+    "en": "Crepe"
+  },
+  {
+    "id": "ovl04_1B878",
+    "offset": "0x1B878",
+    "refs": [
+      "0x1BD54"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "焼きいも",
+    "en": "Sweet Potato"
+  },
+  {
+    "id": "ovl04_1B884",
+    "offset": "0x1B884",
+    "refs": [
+      "0x1BD64"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "おにぎり",
+    "en": "Onigiri"
+  },
+  {
+    "id": "ovl04_1B890",
+    "offset": "0x1B890",
+    "refs": [
+      "0x1BBF4"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "せんべい",
+    "en": "Rice Cracker"
+  },
+  {
+    "id": "ovl04_1B89C",
+    "offset": "0x1B89C",
+    "refs": [
+      "0x1BD94"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "コロッケ",
+    "en": "Croquette"
+  },
+  {
+    "id": "ovl04_1B8A8",
+    "offset": "0x1B8A8",
+    "refs": [
+      "0x1BC24"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "つけもの",
+    "en": "Pickles"
+  },
+  {
+    "id": "ovl04_1B8B4",
+    "offset": "0x1B8B4",
+    "refs": [
+      "0x1BDB4"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "ししゃも",
+    "en": "Shishamo"
+  },
+  {
+    "id": "ovl04_1B8C0",
+    "offset": "0x1B8C0",
+    "refs": [
+      "0x1BEA4"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "からすみ",
+    "en": "Karasumi"
+  },
+  {
+    "id": "ovl04_1B8CC",
+    "offset": "0x1B8CC",
+    "refs": [
+      "0x1BDD4"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "ババロア",
+    "en": "Bavarois"
+  },
+  {
+    "id": "ovl04_1B8D8",
+    "offset": "0x1B8D8",
+    "refs": [
+      "0x1BD14"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "キャビア",
+    "en": "Caviar"
+  },
+  {
+    "id": "ovl04_1B8E4",
+    "offset": "0x1B8E4",
+    "refs": [
+      "0x1BEF4"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "からあげ",
+    "en": "Karaage"
+  },
+  {
+    "id": "ovl04_1B8F0",
+    "offset": "0x1B8F0",
+    "refs": [
+      "0x1BB94"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "マツタケ",
+    "en": "Matsutake"
+  },
+  {
+    "id": "ovl04_1B8FC",
+    "offset": "0x1B8FC",
+    "refs": [
+      "0x1BCE4"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "コーヒー",
+    "en": "Coffee"
+  },
+  {
+    "id": "ovl04_1B908",
+    "offset": "0x1B908",
+    "refs": [
+      "0x1BE14"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "ドリアン",
+    "en": "Durian"
+  },
+  {
+    "id": "ovl04_1B914",
+    "offset": "0x1B914",
+    "refs": [
+      "0x1BE94"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "にんじん",
+    "en": "Carrot"
+  },
+  {
+    "id": "ovl04_1B920",
+    "offset": "0x1B920",
+    "refs": [
+      "0x1BB34"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "はまぐり",
+    "en": "Clam"
+  },
+  {
+    "id": "ovl04_1B92C",
+    "offset": "0x1B92C",
+    "refs": [
+      "0x1BD34"
+    ],
+    "orig_bytes": 10,
+    "max_bytes": 11,
+    "jp": "冷やし中華",
+    "en": "Chilled Ramen"
+  },
+  {
+    "id": "ovl04_1B938",
+    "offset": "0x1B938",
+    "refs": [
+      "0x1BB74"
+    ],
+    "orig_bytes": 10,
+    "max_bytes": 11,
+    "jp": "えびフライ",
+    "en": "Fried Shrimp"
+  },
+  {
+    "id": "ovl04_1B944",
+    "offset": "0x1B944",
+    "refs": [
+      "0x1BE34"
+    ],
+    "orig_bytes": 10,
+    "max_bytes": 11,
+    "jp": "カキフライ",
+    "en": "Fried Oysters"
+  },
+  {
+    "id": "ovl04_1B950",
+    "offset": "0x1B950",
+    "refs": [
+      "0x1BBD4"
+    ],
+    "orig_bytes": 10,
+    "max_bytes": 11,
+    "jp": "ヨーグルト",
+    "en": "Yogurt"
+  },
+  {
+    "id": "ovl04_1B95C",
+    "offset": "0x1B95C",
+    "refs": [
+      "0x1BC04"
+    ],
+    "orig_bytes": 10,
+    "max_bytes": 11,
+    "jp": "シュウマイ",
+    "en": "Shumai"
+  },
+  {
+    "id": "ovl04_1B968",
+    "offset": "0x1B968",
+    "refs": [
+      "0x1BC14"
+    ],
+    "orig_bytes": 10,
+    "max_bytes": 11,
+    "jp": "メンチカツ",
+    "en": "Minced Cutlet"
+  },
+  {
+    "id": "ovl04_1B974",
+    "offset": "0x1B974",
+    "refs": [
+      "0x1BDA4"
+    ],
+    "orig_bytes": 10,
+    "max_bytes": 11,
+    "jp": "ハンバーグ",
+    "en": "Hamburg Steak"
+  },
+  {
+    "id": "ovl04_1B980",
+    "offset": "0x1B980",
+    "refs": [
+      "0x1BC44"
+    ],
+    "orig_bytes": 10,
+    "max_bytes": 11,
+    "jp": "お好み焼き",
+    "en": "Okonomiyaki"
+  },
+  {
+    "id": "ovl04_1B98C",
+    "offset": "0x1B98C",
+    "refs": [
+      "0x1BD04"
+    ],
+    "orig_bytes": 10,
+    "max_bytes": 11,
+    "jp": "ところてん",
+    "en": "Tokoroten"
+  },
+  {
+    "id": "ovl04_1B998",
+    "offset": "0x1B998",
+    "refs": [
+      "0x1BB04"
+    ],
+    "orig_bytes": 10,
+    "max_bytes": 11,
+    "jp": "茶わん蒸し",
+    "en": "Chawanmushi"
+  },
+  {
+    "id": "ovl04_1B9A4",
+    "offset": "0x1B9A4",
+    "refs": [
+      "0x1BB54"
+    ],
+    "orig_bytes": 12,
+    "max_bytes": 15,
+    "jp": "激辛ラーメン",
+    "en": "Super Spicy Ramen"
+  },
+  {
+    "id": "ovl04_1B9B4",
+    "offset": "0x1B9B4",
+    "refs": [
+      "0x1BE24"
+    ],
+    "orig_bytes": 12,
+    "max_bytes": 15,
+    "jp": "スパゲティー",
+    "en": "Spaghetti"
+  },
+  {
+    "id": "ovl04_1B9C4",
+    "offset": "0x1B9C4",
+    "refs": [
+      "0x1BBC4"
+    ],
+    "orig_bytes": 12,
+    "max_bytes": 15,
+    "jp": "焼きそばパン",
+    "en": "Yakisoba Bread"
+  },
+  {
+    "id": "ovl04_1B9D4",
+    "offset": "0x1B9D4",
+    "refs": [
+      "0x1BBE4"
+    ],
+    "orig_bytes": 12,
+    "max_bytes": 15,
+    "jp": "果実ジュース",
+    "en": "Fruit Juice"
+  },
+  {
+    "id": "ovl04_1B9E4",
+    "offset": "0x1B9E4",
+    "refs": [
+      "0x1BD84"
+    ],
+    "orig_bytes": 12,
+    "max_bytes": 15,
+    "jp": "トムヤンクン",
+    "en": "Tom Yum Goong"
+  },
+  {
+    "id": "ovl04_1B9F4",
+    "offset": "0x1B9F4",
+    "refs": [
+      "0x1BEB4"
+    ],
+    "orig_bytes": 12,
+    "max_bytes": 15,
+    "jp": "サンドイッチ",
+    "en": "Sandwich"
+  },
+  {
+    "id": "ovl04_1BA04",
+    "offset": "0x1BA04",
+    "refs": [
+      "0x1BC34"
+    ],
+    "orig_bytes": 12,
+    "max_bytes": 15,
+    "jp": "ほうれんそう",
+    "en": "Spinach"
+  },
+  {
+    "id": "ovl04_1BA14",
+    "offset": "0x1BA14",
+    "refs": [
+      "0x1BE64"
+    ],
+    "orig_bytes": 12,
+    "max_bytes": 15,
+    "jp": "カレーライス",
+    "en": "Curry Rice"
+  },
+  {
+    "id": "ovl04_1BA24",
+    "offset": "0x1BA24",
+    "refs": [
+      "0x1BEC4"
+    ],
+    "orig_bytes": 12,
+    "max_bytes": 15,
+    "jp": "ジンギスカン",
+    "en": "Genghis Khan"
+  },
+  {
+    "id": "ovl04_1BA34",
+    "offset": "0x1BA34",
+    "refs": [
+      "0x1BDE4"
+    ],
+    "orig_bytes": 12,
+    "max_bytes": 15,
+    "jp": "ホットドッグ",
+    "en": "Hot Dog"
+  },
+  {
+    "id": "ovl04_1BA44",
+    "offset": "0x1BA44",
+    "refs": [
+      "0x1BCB4"
+    ],
+    "orig_bytes": 12,
+    "max_bytes": 15,
+    "jp": "とうもろこし",
+    "en": "Corn"
+  },
+  {
+    "id": "ovl04_1BA54",
+    "offset": "0x1BA54",
+    "refs": [
+      "0x1BE84"
+    ],
+    "orig_bytes": 12,
+    "max_bytes": 15,
+    "jp": "味噌ラーメン",
+    "en": "Miso Ramen"
+  },
+  {
+    "id": "ovl04_1BA64",
+    "offset": "0x1BA64",
+    "refs": [
+      "0x1BBB4"
+    ],
+    "orig_bytes": 14,
+    "max_bytes": 15,
+    "jp": "バランス栄養食",
+    "en": "Balance Bar"
+  },
+  {
+    "id": "ovl04_1BA74",
+    "offset": "0x1BA74",
+    "refs": [
+      "0x1BC64"
+    ],
+    "orig_bytes": 14,
+    "max_bytes": 15,
+    "jp": "ビーフステーキ",
+    "en": "Beef Steak"
+  },
+  {
+    "id": "ovl04_1BA84",
+    "offset": "0x1BA84",
+    "refs": [
+      "0x1BDC4"
+    ],
+    "orig_bytes": 14,
+    "max_bytes": 15,
+    "jp": "チョコスナック",
+    "en": "Choco Snack"
+  },
+  {
+    "id": "ovl04_1BA94",
+    "offset": "0x1BA94",
+    "refs": [
+      "0x1BCD4"
+    ],
+    "orig_bytes": 14,
+    "max_bytes": 15,
+    "jp": "チキンナゲット",
+    "en": "Chicken Nuggets"
+  },
+  {
+    "id": "ovl04_1BAA4",
+    "offset": "0x1BAA4",
+    "refs": [
+      "0x1BB14"
+    ],
+    "orig_bytes": 14,
+    "max_bytes": 15,
+    "jp": "果物味炭酸飲料",
+    "en": "Fruit Soda"
+  },
+  {
+    "id": "ovl04_1BAB4",
+    "offset": "0x1BAB4",
+    "refs": [
+      "0x1BD74"
+    ],
+    "orig_bytes": 16,
+    "max_bytes": 19,
+    "jp": "クリームシチュー",
+    "en": "Cream Stew"
+  },
+  {
+    "id": "ovl04_1BAC8",
+    "offset": "0x1BAC8",
+    "refs": [
+      "0x1BE54"
+    ],
+    "orig_bytes": 16,
+    "max_bytes": 19,
+    "jp": "とんこつラーメン",
+    "en": "Tonkotsu Ramen"
+  },
+  {
+    "id": "ovl04_1BADC",
+    "offset": "0x1BADC",
+    "refs": [
+      "0x1BCA4"
+    ],
+    "orig_bytes": 16,
+    "max_bytes": 19,
+    "jp": "いちごパフェＤＸ",
+    "en": "Berry Parfait DX"
+  },
+  {
+    "id": "ovl04_1BAF0",
+    "offset": "0x1BAF0",
+    "refs": [
+      "0x1BED4"
+    ],
+    "orig_bytes": 16,
+    "max_bytes": 19,
+    "jp": "スポーツドリンク",
+    "en": "Sports Drink"
+  },
+  {
+    "id": "ovl04_1BF54",
+    "offset": "0x1BF54",
+    "refs": [
+      "0x1C21C"
+    ],
+    "orig_bytes": 6,
+    "max_bytes": 7,
+    "jp": "ほうき",
+    "en": "Broom"
+  },
+  {
+    "id": "ovl04_1BF5C",
+    "offset": "0x1BF5C",
+    "refs": [
+      "0x1C1CC"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "ハチマキ",
+    "en": "Headband"
+  },
+  {
+    "id": "ovl04_1BF68",
+    "offset": "0x1BF68",
+    "refs": [
+      "0x1C19C"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "ラケット",
+    "en": "Racket"
+  },
+  {
+    "id": "ovl04_1BF74",
+    "offset": "0x1BF74",
+    "refs": [
+      "0x1C22C"
+    ],
+    "orig_bytes": 10,
+    "max_bytes": 11,
+    "jp": "パトライト",
+    "en": "Patrol Light"
+  },
+  {
+    "id": "ovl04_1BF80",
+    "offset": "0x1BF80",
+    "refs": [
+      "0x1C13C"
+    ],
+    "orig_bytes": 10,
+    "max_bytes": 11,
+    "jp": "白髪カツラ",
+    "en": "White Wig"
+  },
+  {
+    "id": "ovl04_1BF8C",
+    "offset": "0x1BF8C",
+    "refs": [
+      "0x1C12C"
+    ],
+    "orig_bytes": 10,
+    "max_bytes": 11,
+    "jp": "茶髪カツラ",
+    "en": "Brown Wig"
+  },
+  {
+    "id": "ovl04_1BF98",
+    "offset": "0x1BF98",
+    "refs": [
+      "0x1C1EC"
+    ],
+    "orig_bytes": 10,
+    "max_bytes": 11,
+    "jp": "猫じゃらし",
+    "en": "Cat Toy"
+  },
+  {
+    "id": "ovl04_1BFA4",
+    "offset": "0x1BFA4",
+    "refs": [
+      "0x1C14C"
+    ],
+    "orig_bytes": 12,
+    "max_bytes": 15,
+    "jp": "ロン毛カツラ",
+    "en": "Long Hair Wig"
+  },
+  {
+    "id": "ovl04_1BFB4",
+    "offset": "0x1BFB4",
+    "refs": [
+      "0x1C16C"
+    ],
+    "orig_bytes": 12,
+    "max_bytes": 15,
+    "jp": "真田邸招待券",
+    "en": "Sanada Estate Pass"
+  },
+  {
+    "id": "ovl04_1BFC4",
+    "offset": "0x1BFC4",
+    "refs": [
+      "0x1C1DC"
+    ],
+    "orig_bytes": 14,
+    "max_bytes": 15,
+    "jp": "サムライソード",
+    "en": "Samurai Sword"
+  },
+  {
+    "id": "ovl04_1BFD4",
+    "offset": "0x1BFD4",
+    "refs": [
+      "0x1C1FC"
+    ],
+    "orig_bytes": 16,
+    "max_bytes": 19,
+    "jp": "セーラー服（冬）",
+    "en": "Sailor Uniform (W)"
+  },
+  {
+    "id": "ovl04_1BFE8",
+    "offset": "0x1BFE8",
+    "refs": [
+      "0x1C15C"
+    ],
+    "orig_bytes": 16,
+    "max_bytes": 19,
+    "jp": "セミロン毛カツラ",
+    "en": "Semi-Long Wig"
+  },
+  {
+    "id": "ovl04_1BFFC",
+    "offset": "0x1BFFC",
+    "refs": [
+      "0x1C1AC"
+    ],
+    "orig_bytes": 16,
+    "max_bytes": 19,
+    "jp": "セーラー服（夏）",
+    "en": "Sailor Uniform (S)"
+  },
+  {
+    "id": "ovl04_1C010",
+    "offset": "0x1C010",
+    "refs": [
+      "0x1C24C"
+    ],
+    "orig_bytes": 16,
+    "max_bytes": 19,
+    "jp": "ボイスカード・乾",
+    "en": "Voice Card: Inui"
+  },
+  {
+    "id": "ovl04_1C024",
+    "offset": "0x1C024",
+    "refs": [
+      "0x1C1BC"
+    ],
+    "orig_bytes": 16,
+    "max_bytes": 19,
+    "jp": "学生服（白ラン）",
+    "en": "White Gakuran"
+  },
+  {
+    "id": "ovl04_1C038",
+    "offset": "0x1C038",
+    "refs": [
+      "0x1C20C"
+    ],
+    "orig_bytes": 18,
+    "max_bytes": 19,
+    "jp": "ヘッドホンステレオ",
+    "en": "Stereo Headphones"
+  },
+  {
+    "id": "ovl04_1C04C",
+    "offset": "0x1C04C",
+    "refs": [
+      "0x1C27C"
+    ],
+    "orig_bytes": 18,
+    "max_bytes": 19,
+    "jp": "ボイスカード・手塚",
+    "en": "Voice Card: Tezuka"
+  },
+  {
+    "id": "ovl04_1C060",
+    "offset": "0x1C060",
+    "refs": [
+      "0x1C28C"
+    ],
+    "orig_bytes": 18,
+    "max_bytes": 19,
+    "jp": "ボイスカード・桃城",
+    "en": "Voice Card: Momoshiro"
+  },
+  {
+    "id": "ovl04_1C074",
+    "offset": "0x1C074",
+    "refs": [
+      "0x1C2BC"
+    ],
+    "orig_bytes": 18,
+    "max_bytes": 19,
+    "jp": "ボイスカード・河村",
+    "en": "Voice Card: Kawamura"
+  },
+  {
+    "id": "ovl04_1C088",
+    "offset": "0x1C088",
+    "refs": [
+      "0x1C17C"
+    ],
+    "orig_bytes": 18,
+    "max_bytes": 19,
+    "jp": "日吉道場体験入門券",
+    "en": "Hiyoshi Dojo Pass"
+  },
+  {
+    "id": "ovl04_1C09C",
+    "offset": "0x1C09C",
+    "refs": [
+      "0x1C18C"
+    ],
+    "orig_bytes": 18,
+    "max_bytes": 19,
+    "jp": "託児所招待券２枚組",
+    "en": "Daycare Ticket x2"
+  },
+  {
+    "id": "ovl04_1C0B0",
+    "offset": "0x1C0B0",
+    "refs": [
+      "0x1C23C"
+    ],
+    "orig_bytes": 18,
+    "max_bytes": 19,
+    "jp": "学生服（Ｙシャツ）",
+    "en": "School Dress Shirt"
+  },
+  {
+    "id": "ovl04_1C0C4",
+    "offset": "0x1C0C4",
+    "refs": [
+      "0x1C2CC"
+    ],
+    "orig_bytes": 18,
+    "max_bytes": 19,
+    "jp": "ボイスカード・大石",
+    "en": "Voice Card: Oishi"
+  },
+  {
+    "id": "ovl04_1C0D8",
+    "offset": "0x1C0D8",
+    "refs": [
+      "0x1C25C"
+    ],
+    "orig_bytes": 18,
+    "max_bytes": 19,
+    "jp": "ボイスカード・菊丸",
+    "en": "Voice Card: Kikumaru"
+  },
+  {
+    "id": "ovl04_1C0EC",
+    "offset": "0x1C0EC",
+    "refs": [
+      "0x1C26C"
+    ],
+    "orig_bytes": 18,
+    "max_bytes": 19,
+    "jp": "ボイスカード・不二",
+    "en": "Voice Card: Fuji"
+  },
+  {
+    "id": "ovl04_1C100",
+    "offset": "0x1C100",
+    "refs": [
+      "0x1C2AC"
+    ],
+    "orig_bytes": 18,
+    "max_bytes": 19,
+    "jp": "ボイスカード・海堂",
+    "en": "Voice Card: Kaido"
+  },
+  {
+    "id": "ovl04_1C114",
+    "offset": "0x1C114",
+    "refs": [
+      "0x1C29C"
+    ],
+    "orig_bytes": 22,
+    "max_bytes": 23,
+    "jp": "ボイスカード・リョーマ",
+    "en": "Voice Card: Ryoma"
+  },
+  {
+    "id": "ovl04_1C2DC",
+    "offset": "0x1C2DC",
+    "refs": [
+      "0x1C4C8"
+    ],
+    "orig_bytes": 12,
+    "max_bytes": 15,
+    "jp": "Ｒｉｓｉｎｇ",
+    "en": "Rising"
+  },
+  {
+    "id": "ovl04_1C2EC",
+    "offset": "0x1C2EC",
+    "refs": [
+      "0x1C4B8"
+    ],
+    "orig_bytes": 14,
+    "max_bytes": 15,
+    "jp": "Ｕｎｄｅｒ　Ｇ",
+    "en": "Under G"
+  },
+  {
+    "id": "ovl04_1C2FC",
+    "offset": "0x1C2FC",
+    "refs": [
+      "0x1C538"
+    ],
+    "orig_bytes": 16,
+    "max_bytes": 19,
+    "jp": "Ｒｅｌｉａｂｌｅ",
+    "en": "Reliable"
+  },
+  {
+    "id": "ovl04_1C310",
+    "offset": "0x1C310",
+    "refs": [
+      "0x1C468"
+    ],
+    "orig_bytes": 16,
+    "max_bytes": 19,
+    "jp": "Ｃｈａｎｇｉｎｇ",
+    "en": "Changing"
+  },
+  {
+    "id": "ovl04_1C324",
+    "offset": "0x1C324",
+    "refs": [
+      "0x1C458"
+    ],
+    "orig_bytes": 16,
+    "max_bytes": 19,
+    "jp": "Ｊｕｎｃｔｉｏｎ",
+    "en": "Junction"
+  },
+  {
+    "id": "ovl04_1C338",
+    "offset": "0x1C338",
+    "refs": [
+      "0x1C518"
+    ],
+    "orig_bytes": 18,
+    "max_bytes": 19,
+    "jp": "Ｐｒｏｕｄ　Ａｃｅ",
+    "en": "Proud Ace"
+  },
+  {
+    "id": "ovl04_1C34C",
+    "offset": "0x1C34C",
+    "refs": [
+      "0x1C4F8"
+    ],
+    "orig_bytes": 20,
+    "max_bytes": 23,
+    "jp": "Ｉｎｖｉｎｃｉｂｌｅ",
+    "en": "Invincible"
+  },
+  {
+    "id": "ovl04_1C364",
+    "offset": "0x1C364",
+    "refs": [
+      "0x1C4A8"
+    ],
+    "orig_bytes": 22,
+    "max_bytes": 23,
+    "jp": "Ｂｉｇ　Ｔｒｏｕｂｌｅ",
+    "en": "Big Trouble"
+  },
+  {
+    "id": "ovl04_1C37C",
+    "offset": "0x1C37C",
+    "refs": [
+      "0x1C528"
+    ],
+    "orig_bytes": 22,
+    "max_bytes": 23,
+    "jp": "Ｄｒ．Ｐｒａｃｔｉｃｅ",
+    "en": "Dr. Practice"
+  },
+  {
+    "id": "ovl04_1C394",
+    "offset": "0x1C394",
+    "refs": [
+      "0x1C4D8"
+    ],
+    "orig_bytes": 24,
+    "max_bytes": 27,
+    "jp": "Ｒｅｔｕｒｎ　ｔｏ　Ｍｅ",
+    "en": "Return to Me"
+  },
+  {
+    "id": "ovl04_1C3B0",
+    "offset": "0x1C3B0",
+    "refs": [
+      "0x1C548"
+    ],
+    "orig_bytes": 24,
+    "max_bytes": 27,
+    "jp": "Ｆｉｎａｌ　Ｗｅａｐｏｎ",
+    "en": "Final Weapon"
+  },
+  {
+    "id": "ovl04_1C3CC",
+    "offset": "0x1C3CC",
+    "refs": [
+      "0x1C488"
+    ],
+    "orig_bytes": 26,
+    "max_bytes": 27,
+    "jp": "Ｔｈｅｍｅ　ｏｆ　Ｍｒ．Ｓ",
+    "en": "Theme of Mr. S"
+  },
+  {
+    "id": "ovl04_1C3E8",
+    "offset": "0x1C3E8",
+    "refs": [
+      "0x1C498"
+    ],
+    "orig_bytes": 26,
+    "max_bytes": 27,
+    "jp": "Ｍｙ　Ｅｘｈｉｂｉｔｉｏｎ",
+    "en": "My Exhibition"
+  },
+  {
+    "id": "ovl04_1C404",
+    "offset": "0x1C404",
+    "refs": [
+      "0x1C478"
+    ],
+    "orig_bytes": 26,
+    "max_bytes": 27,
+    "jp": "Ｐｅａｃｅｆｕｌ　Ｔｉｍｅ",
+    "en": "Peaceful Time"
+  },
+  {
+    "id": "ovl04_1C420",
+    "offset": "0x1C420",
+    "refs": [
+      "0x1C508"
+    ],
+    "orig_bytes": 26,
+    "max_bytes": 27,
+    "jp": "Ｕｌｔｉｍａｔｅ　Ｓｈｏｔ",
+    "en": "Ultimate Shot"
+  },
+  {
+    "id": "ovl04_1C43C",
+    "offset": "0x1C43C",
+    "refs": [
+      "0x1C4E8"
+    ],
+    "orig_bytes": 26,
+    "max_bytes": 27,
+    "jp": "Ｓｐｌｅｎｄｏｒ　Ｍｏｖｅ",
+    "en": "Splendor Move"
+  },
+  {
+    "id": "ovl04_1C558",
+    "offset": "0x1C558",
+    "refs": [
+      "0x1C8C4"
+    ],
+    "orig_bytes": 4,
+    "max_bytes": 7,
+    "jp": "橘杏",
+    "en": "Ann Tachibana"
+  },
+  {
+    "id": "ovl04_1C560",
+    "offset": "0x1C560",
+    "refs": [
+      "0x1C8D4"
+    ],
+    "orig_bytes": 6,
+    "max_bytes": 7,
+    "jp": "スミス",
+    "en": "Smith"
+  },
+  {
+    "id": "ovl04_1C568",
+    "offset": "0x1C568",
+    "refs": [
+      "0x1C890"
+    ],
+    "orig_bytes": 6,
+    "max_bytes": 7,
+    "jp": "樹希彦",
+    "en": "Marehiko Itsuki"
+  },
+  {
+    "id": "ovl04_1C570",
+    "offset": "0x1C570",
+    "refs": [
+      "0x1C878"
+    ],
+    "orig_bytes": 6,
+    "max_bytes": 7,
+    "jp": "日吉若",
+    "en": "Wakashi Hiyoshi"
+  },
+  {
+    "id": "ovl04_1C578",
+    "offset": "0x1C578",
+    "refs": [
+      "0x1C8A0"
+    ],
+    "orig_bytes": 6,
+    "max_bytes": 7,
+    "jp": "柳蓮二",
+    "en": "Renji Yanagi"
+  },
+  {
+    "id": "ovl04_1C580",
+    "offset": "0x1C580",
+    "refs": [
+      "0x1C7F8"
+    ],
+    "orig_bytes": 6,
+    "max_bytes": 7,
+    "jp": "河村隆",
+    "en": "Takashi Kawamura"
+  },
+  {
+    "id": "ovl04_1C588",
+    "offset": "0x1C588",
+    "refs": [
+      "0x1C8CC"
+    ],
+    "orig_bytes": 6,
+    "max_bytes": 7,
+    "jp": "А太郎",
+    "en": "Taro Sakaki"
+  },
+  {
+    "id": "ovl04_1C590",
+    "offset": "0x1C590",
+    "refs": [
+      "0x1C848"
+    ],
+    "orig_bytes": 6,
+    "max_bytes": 7,
+    "jp": "壇太一",
+    "en": "Taichi Dan"
+  },
+  {
+    "id": "ovl04_1C598",
+    "offset": "0x1C598",
+    "refs": [
+      "0x1C868",
+      "0x1C86C"
+    ],
+    "orig_bytes": 6,
+    "max_bytes": 7,
+    "jp": "宍戸亮",
+    "en": "Ryo Shishido"
+  },
+  {
+    "id": "ovl04_1C5A0",
+    "offset": "0x1C5A0",
+    "refs": [
+      "0x1C818"
+    ],
+    "orig_bytes": 6,
+    "max_bytes": 7,
+    "jp": "石田鉄",
+    "en": "Tetsu Ishida"
+  },
+  {
+    "id": "ovl04_1C5A8",
+    "offset": "0x1C5A8",
+    "refs": [
+      "0x1C820"
+    ],
+    "orig_bytes": 6,
+    "max_bytes": 7,
+    "jp": "橘拮平",
+    "en": "Kippei Tachibana"
+  },
+  {
+    "id": "ovl04_1C5B0",
+    "offset": "0x1C5B0",
+    "refs": [
+      "0x1C7F0"
+    ],
+    "orig_bytes": 6,
+    "max_bytes": 7,
+    "jp": "海堂薫",
+    "en": "Kaoru Kaido"
+  },
+  {
+    "id": "ovl04_1C5B8",
+    "offset": "0x1C5B8",
+    "refs": [
+      "0x1C7F4"
+    ],
+    "orig_bytes": 6,
+    "max_bytes": 7,
+    "jp": "桃城武",
+    "en": "Takeshi Momoshiro"
+  },
+  {
+    "id": "ovl04_1C5C0",
+    "offset": "0x1C5C0",
+    "refs": [
+      "0x1C80C"
+    ],
+    "orig_bytes": 6,
+    "max_bytes": 7,
+    "jp": "乾貞治",
+    "en": "Sadaharu Inui"
+  },
+  {
+    "id": "ovl04_1C5C8",
+    "offset": "0x1C5C8",
+    "refs": [
+      "0x1C85C"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "樺地崇弘",
+    "en": "Munehiro Kabaji"
+  },
+  {
+    "id": "ovl04_1C5D4",
+    "offset": "0x1C5D4",
+    "refs": [
+      "0x1C864"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "忍足侑士",
+    "en": "Yushi Oshitari"
+  },
+  {
+    "id": "ovl04_1C5E0",
+    "offset": "0x1C5E0",
+    "refs": [
+      "0x1C814"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "伊武深司",
+    "en": "Shinji Ibu"
+  },
+  {
+    "id": "ovl04_1C5EC",
+    "offset": "0x1C5EC",
+    "refs": [
+      "0x1C870"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "鳳長太郎",
+    "en": "Chotaro Otori"
+  },
+  {
+    "id": "ovl04_1C5F8",
+    "offset": "0x1C5F8",
+    "refs": [
+      "0x1C874"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "芥川慈郎",
+    "en": "Jiro Akutagawa"
+  },
+  {
+    "id": "ovl04_1C604",
+    "offset": "0x1C604",
+    "refs": [
+      "0x1C8A8",
+      "0x1C8AC"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "仁王雅治",
+    "en": "Masaharu Nio"
+  },
+  {
+    "id": "ovl04_1C610",
+    "offset": "0x1C610",
+    "refs": [
+      "0x1C8C8"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "竜崎桜乃",
+    "en": "Sakuno Ryuzaki"
+  },
+  {
+    "id": "ovl04_1C61C",
+    "offset": "0x1C61C",
+    "refs": [
+      "0x1C87C"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "滝萩之介",
+    "en": "Haginoshuke Taki"
+  },
+  {
+    "id": "ovl04_1C628",
+    "offset": "0x1C628",
+    "refs": [
+      "0x1C81C"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "桜井雅也",
+    "en": "Masaya Sakurai"
+  },
+  {
+    "id": "ovl04_1C634",
+    "offset": "0x1C634",
+    "refs": [
+      "0x1C884"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "黒羽春風",
+    "en": "Harukaze Kurobane"
+  },
+  {
+    "id": "ovl04_1C640",
+    "offset": "0x1C640",
+    "refs": [
+      "0x1C888"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "葵剣太郎",
+    "en": "Kentaro Aoi"
+  },
+  {
+    "id": "ovl04_1C64C",
+    "offset": "0x1C64C",
+    "refs": [
+      "0x1C8D8"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "竹内倫子",
+    "en": "Rinko Takeuchi"
+  },
+  {
+    "id": "ovl04_1C658",
+    "offset": "0x1C658",
+    "refs": [
+      "0x1C804"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "不二周助",
+    "en": "Shusuke Fuji"
+  },
+  {
+    "id": "ovl04_1C664",
+    "offset": "0x1C664",
+    "refs": [
+      "0x1C860"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "向日岳人",
+    "en": "Gakuto Mukahi"
+  },
+  {
+    "id": "ovl04_1C670",
+    "offset": "0x1C670",
+    "refs": [
+      "0x1C83C"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "金田一郎",
+    "en": "Ichiro Kaneda"
+  },
+  {
+    "id": "ovl04_1C67C",
+    "offset": "0x1C67C",
+    "refs": [
+      "0x1C858"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "跡部景吾",
+    "en": "Keigo Atobe"
+  },
+  {
+    "id": "ovl04_1C688",
+    "offset": "0x1C688",
+    "refs": [
+      "0x1C840"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "千石清純",
+    "en": "Kiyosumi Sengoku"
+  },
+  {
+    "id": "ovl04_1C694",
+    "offset": "0x1C694",
+    "refs": [
+      "0x1C844"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "亜久津仁",
+    "en": "Jin Akutsu"
+  },
+  {
+    "id": "ovl04_1C6A0",
+    "offset": "0x1C6A0",
+    "refs": [
+      "0x1C84C"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "南健太郎",
+    "en": "Kentaro Minami"
+  },
+  {
+    "id": "ovl04_1C6AC",
+    "offset": "0x1C6AC",
+    "refs": [
+      "0x1C894"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "木更津亮",
+    "en": "Ryo Kisarazu"
+  },
+  {
+    "id": "ovl04_1C6B8",
+    "offset": "0x1C6B8",
+    "refs": [
+      "0x1C850"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "東方雅美",
+    "en": "Masami Higashikata"
+  },
+  {
+    "id": "ovl04_1C6C4",
+    "offset": "0x1C6C4",
+    "refs": [
+      "0x1C854"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "室町十次",
+    "en": "Toji Muromachi"
+  },
+  {
+    "id": "ovl04_1C6D0",
+    "offset": "0x1C6D0",
+    "refs": [
+      "0x1C898"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "切原赤也",
+    "en": "Akaya Kirihara"
+  },
+  {
+    "id": "ovl04_1C6DC",
+    "offset": "0x1C6DC",
+    "refs": [
+      "0x1C8C0"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "季楽靖幸",
+    "en": "Yasuyuki Kiraku"
+  },
+  {
+    "id": "ovl04_1C6E8",
+    "offset": "0x1C6E8",
+    "refs": [
+      "0x1C834"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "不二裕太",
+    "en": "Yuta Fuji"
+  },
+  {
+    "id": "ovl04_1C6F4",
+    "offset": "0x1C6F4",
+    "refs": [
+      "0x1C830"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "柳沢慎也",
+    "en": "Shinya Yanagisawa"
+  },
+  {
+    "id": "ovl04_1C700",
+    "offset": "0x1C700",
+    "refs": [
+      "0x1C828",
+      "0x1C82C"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "木更津淳",
+    "en": "Atsushi Kisarazu"
+  },
+  {
+    "id": "ovl04_1C70C",
+    "offset": "0x1C70C",
+    "refs": [
+      "0x1C824"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "赤澤吉朗",
+    "en": "Yoshiro Akazawa"
+  },
+  {
+    "id": "ovl04_1C718",
+    "offset": "0x1C718",
+    "refs": [
+      "0x1C7FC"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "菊丸英二",
+    "en": "Eiji Kikumaru"
+  },
+  {
+    "id": "ovl04_1C724",
+    "offset": "0x1C724",
+    "refs": [
+      "0x1C808"
+    ],
+    "orig_bytes": 8,
+    "max_bytes": 11,
+    "jp": "手塚国光",
+    "en": "Kunimitsu Tezuka"
+  },
+  {
+    "id": "ovl04_1C730",
+    "offset": "0x1C730",
+    "refs": [
+      "0x1C89C"
+    ],
+    "orig_bytes": 10,
+    "max_bytes": 11,
+    "jp": "真田弦一郎",
+    "en": "Genichiro Sanada"
+  },
+  {
+    "id": "ovl04_1C73C",
+    "offset": "0x1C73C",
+    "refs": [
+      "0x1C800"
+    ],
+    "orig_bytes": 10,
+    "max_bytes": 11,
+    "jp": "大石秀一郎",
+    "en": "Shuichiro Oishi"
+  },
+  {
+    "id": "ovl04_1C748",
+    "offset": "0x1C748",
+    "refs": [
+      "0x1C8A4",
+      "0x1C8B0"
+    ],
+    "orig_bytes": 10,
+    "max_bytes": 11,
+    "jp": "柳生比呂士",
+    "en": "Hiroshi Yagyu"
+  },
+  {
+    "id": "ovl04_1C754",
+    "offset": "0x1C754",
+    "refs": [
+      "0x1C810"
+    ],
+    "orig_bytes": 10,
+    "max_bytes": 11,
+    "jp": "神尾アキラ",
+    "en": "Akira Kamio"
+  },
+  {
+    "id": "ovl04_1C760",
+    "offset": "0x1C760",
+    "refs": [
+      "0x1C880"
+    ],
+    "orig_bytes": 10,
+    "max_bytes": 11,
+    "jp": "天根ヒカル",
+    "en": "Hikaru Amane"
+  },
+  {
+    "id": "ovl04_1C76C",
+    "offset": "0x1C76C",
+    "refs": [
+      "0x1C8B8"
+    ],
+    "orig_bytes": 10,
+    "max_bytes": 11,
+    "jp": "丸井ブン太",
+    "en": "Bunta Marui"
+  },
+  {
+    "id": "ovl04_1C778",
+    "offset": "0x1C778",
+    "refs": [
+      "0x1C838"
+    ],
+    "orig_bytes": 10,
+    "max_bytes": 11,
+    "jp": "観月はじめ",
+    "en": "Hajime Mizuki"
+  },
+  {
+    "id": "ovl04_1C784",
+    "offset": "0x1C784",
+    "refs": [
+      "0x1C88C"
+    ],
+    "orig_bytes": 10,
+    "max_bytes": 11,
+    "jp": "佐伯虎次郎",
+    "en": "Kojiro Saeki"
+  },
+  {
+    "id": "ovl04_1C790",
+    "offset": "0x1C790",
+    "refs": [
+      "0x1C8BC"
+    ],
+    "orig_bytes": 10,
+    "max_bytes": 11,
+    "jp": "福士ミチル",
+    "en": "Michiru Fukushi"
+  },
+  {
+    "id": "ovl04_1C79C",
+    "offset": "0x1C79C",
+    "refs": [
+      "0x1C8D0"
+    ],
+    "orig_bytes": 10,
+    "max_bytes": 11,
+    "jp": "越前南次郎",
+    "en": "Nanjiro Echizen"
+  },
+  {
+    "id": "ovl04_1C7A8",
+    "offset": "0x1C7A8",
+    "refs": [
+      "0x1C7EC"
+    ],
+    "orig_bytes": 12,
+    "max_bytes": 15,
+    "jp": "越前リョーマ",
+    "en": "Ryoma Echizen"
+  },
+  {
+    "id": "ovl04_1C7B8",
+    "offset": "0x1C7B8",
+    "refs": [
+      "0x1C8B4"
+    ],
+    "orig_bytes": 14,
+    "max_bytes": 15,
+    "jp": "ジャッカル桑原",
+    "en": "Jackal Kuwahara"
+  },
+  {
+    "id": "ovl04_1C7D8",
+    "offset": "0x1C7D8",
+    "refs": [
+      "0x1C7C8"
+    ],
+    "orig_bytes": 18,
+    "max_bytes": 19,
+    "jp": "カード（５枚入り）",
+    "en": "Card Pack (5 Cards)"
+  }
+]

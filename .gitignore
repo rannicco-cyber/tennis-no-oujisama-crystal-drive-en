@@ -1,0 +1,19 @@
+# Copyrighted ROMs and save files (NEVER commit)
+*.nds
+*.sav
+*.dsv
+*.dst
+*.ds0
+*.ds1
+
+# Provided emulators
+desmume-0.9.13-win64/
+no$gba/
+
+# Generated / temporary directories
+work/
+build/
+tools/pydeps/
+__pycache__/
+*.pyc
+*.pyo

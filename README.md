@@ -78,9 +78,13 @@ xdelta3 -d -s "Tennis no Ouji-sama 2005 - Crystal Drive (Japan).nds" "Prince_of_
 ## Repository Structure
 
 ```text
+.github/workflows/ci.yml    # Automated ROM-independent CI test workflow
 assets/
   fonts/dejavu-2.37/        # Bundled DejaVu Sans v2.37 + Bitstream Vera/DejaVu LICENSE
   graphics_en/              # Generated English UI PNG assets (shop, title, wlink)
+tests/
+  test_narc.py              # NARC round-trip, modified payload, malformed header & boundary tests
+  test_vwf_and_translations.py # VWF table math, patcher invariants, translations & ROM ID guard tests
 translations/               # Curated JSON translation files & glossary
 tools/
   build/
@@ -121,6 +125,14 @@ py tools/analysis/graphics/verify_vwf_sim.py
 ```
 
 Both `extract_rom.py` and `build_rom.py` also accept `--rom <path>` (and `build_rom.py` accepts `--out <path>`). The default output ROM is written to `build/Prince of Tennis 2005 - Crystal Drive (EN).nds`.
+
+## Running Tests
+
+The unit test suite runs without requiring a copyrighted ROM (local-ROM tests skip automatically when `work/` is absent):
+
+```powershell
+py -m unittest discover -s tests -v
+```
 
 ---
 

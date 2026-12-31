@@ -5,7 +5,6 @@ import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "tools", "pydeps"))
-from PIL import Image
 
 
 def rgb555_to_rgba(val, transparent_zero=True):
@@ -74,28 +73,21 @@ def validate_narc(data, orig_narc=None):
         prev_e = fe
 
     if orig_narc is not None:
+        validate_narc(orig_narc)
         orig_btaf_sz, orig_nfiles = struct.unpack_from("<IH", orig_narc, 0x14)
         if nfiles != orig_nfiles:
             raise ValueError(f"NARC file count mismatch vs original: {nfiles} != {orig_nfiles}")
         orig_bt_off = 0x10 + orig_btaf_sz
-        if orig_narc[orig_bt_off : orig_bt_off + 4] != b"BTNF":
-            raise ValueError("Original NARC missing BTNF chunk")
         orig_bt_sz = struct.unpack_from("<I", orig_narc, orig_bt_off + 4)[0]
         if data[bt_off : bt_off + btnf_sz] != orig_narc[orig_bt_off : orig_bt_off + orig_bt_sz]:
             raise ValueError("NARC BTNF chunk does not match original byte-for-byte")
 
 
 def parse_narc(data):
-    if data[:4] != b"NARC":
-        raise ValueError("Not a valid NARC archive")
-    bom = struct.unpack_from("<H", data, 4)[0]
-    if bom != 0xFFFE:
-        raise ValueError(f"Invalid NARC BOM: 0x{bom:04X} (expected 0xFFFE)")
+    validate_narc(data)
     btaf_sz = struct.unpack_from("<I", data, 0x14)[0]
     nfiles = struct.unpack_from("<H", data, 0x18)[0]
     bt_off = 0x10 + btaf_sz
-    if data[bt_off : bt_off + 4] != b"BTNF":
-        raise ValueError(f"Invalid BTNF magic at 0x{bt_off:X}: {data[bt_off : bt_off + 4]!r}")
     btnt_sz = struct.unpack_from("<I", data, bt_off + 4)[0]
     gmif_off = bt_off + btnt_sz + 8
     out = []
@@ -140,6 +132,8 @@ def pack_narc(subfiles, orig_narc=None):
 
 def decode_n2bg(data, is_8bpp=None):
     """Decode Konami N2BG image -> (PIL RGBA Image, metadata dict)."""
+    from PIL import Image
+
     assert data[:4] == b"N2BG", "Not a valid N2BG block"
     pal_off, pal_len, tile_off, tile_len, map_off, map_len = struct.unpack_from("<IIIIII", data, 4)
     pal_raw = data[pal_off : pal_off + pal_len]

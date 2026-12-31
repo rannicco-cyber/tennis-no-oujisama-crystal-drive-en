@@ -5,7 +5,6 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "tools", "pydeps"))
-from PIL import Image
 
 WORK = os.path.join(ROOT, "work")
 TRANS = os.path.join(ROOT, "translations")
@@ -197,6 +196,8 @@ CUSTOM_BITMAPS = {
 
 
 def build_font():
+    from PIL import Image
+
     with open(os.path.join(WORK, "font_decomp.bin"), "rb") as f:
         fd = f.read()
 

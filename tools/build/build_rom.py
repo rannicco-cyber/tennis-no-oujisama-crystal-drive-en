@@ -32,6 +32,18 @@ EXPECTED_MENU_MAPS = [
     ("data/menu/LzOPTION2005MAP.bin", os.path.join(WORK, "gfx_en_packed", "menu", "LzOPTION2005MAP.bin")),
     ("data/menu/Rule2005MAP.bin", os.path.join(WORK, "gfx_en_packed", "menu", "Rule2005MAP.bin")),
     ("data/menu/LzRule2005MAP.bin", os.path.join(WORK, "gfx_en_packed", "menu", "LzRule2005MAP.bin")),
+    ("data/menu/Edit2005MAP.bin", os.path.join(WORK, "gfx_en_packed", "menu", "Edit2005MAP.bin")),
+    ("data/menu/LzEdit2005MAP.bin", os.path.join(WORK, "gfx_en_packed", "menu", "LzEdit2005MAP.bin")),
+    ("data/menu/Mode2005MAP.bin", os.path.join(WORK, "gfx_en_packed", "menu", "Mode2005MAP.bin")),
+    ("data/menu/MenuINTO2005MAP.bin", os.path.join(WORK, "gfx_en_packed", "menu", "MenuINTO2005MAP.bin")),
+    ("data/menu/ALL2005MAP.bin", os.path.join(WORK, "gfx_en_packed", "menu", "ALL2005MAP.bin")),
+    ("data/menu/NameEntry2005MAP.bin", os.path.join(WORK, "gfx_en_packed", "menu", "NameEntry2005MAP.bin")),
+    ("data/menu/LzNameEntry2005MAP.bin", os.path.join(WORK, "gfx_en_packed", "menu", "LzNameEntry2005MAP.bin")),
+    ("data/menu/GroupSelect2005MAP.bin", os.path.join(WORK, "gfx_en_packed", "menu", "GroupSelect2005MAP.bin")),
+    ("data/menu/LzGroupSelect2005MAP.bin", os.path.join(WORK, "gfx_en_packed", "menu", "LzGroupSelect2005MAP.bin")),
+    ("data/menu/Score2005MAP.bin", os.path.join(WORK, "gfx_en_packed", "menu", "Score2005MAP.bin")),
+    ("data/menu/LzScore2005MAP.bin", os.path.join(WORK, "gfx_en_packed", "menu", "LzScore2005MAP.bin")),
+    ("data/menu/Vs2005MAP.bin", os.path.join(WORK, "gfx_en_packed", "menu", "Vs2005MAP.bin")),
 ]
 EXPECTED_OVLS = (4, 5, 6)
 SAFE_OVERLAY_RAM_END = 0x02104000

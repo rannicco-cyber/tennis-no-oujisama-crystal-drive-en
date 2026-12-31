@@ -792,4 +792,6 @@ if __name__ == "__main__":
     translate_title_narc()
     translate_wlink_narc()
     translate_option_and_rule_maps()
+    from translate_menus import translate_team_tactics_solo_maps
+    translate_team_tactics_solo_maps()
     make_preview_sheets()

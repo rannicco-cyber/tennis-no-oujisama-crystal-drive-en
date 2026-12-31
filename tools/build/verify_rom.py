@@ -240,12 +240,20 @@ def verify(src_rom_path=DEFAULT_ROM, out_rom_path=OUT_ROM):
             else:
                 gfx_verified += 1
 
-    # 6b. Verify ALL 4 translated menu MAP binaries (+ LZ10 integrity & exact sizes)
+    # 6b. Verify ALL 16 translated menu MAP binaries (+ LZ10 integrity & exact sizes)
     menu_verified = 0
     menu_embedded = {}
     expected_menu_sizes = {
         "data/menu/OPTION2005MAP.bin": 202688,
         "data/menu/Rule2005MAP.bin": 180416,
+        "data/menu/Edit2005MAP.bin": 326880,
+        "data/menu/Mode2005MAP.bin": 612768,
+        "data/menu/MenuINTO2005MAP.bin": 21600,
+        "data/menu/ALL2005MAP.bin": 314464,
+        "data/menu/NameEntry2005MAP.bin": 388000,
+        "data/menu/GroupSelect2005MAP.bin": 230336,
+        "data/menu/Score2005MAP.bin": 456096,
+        "data/menu/Vs2005MAP.bin": 541792,
     }
     for rom_path, local_path in EXPECTED_MENU_MAPS:
         if rom_path not in fnt_map:
@@ -274,12 +282,27 @@ def verify(src_rom_path=DEFAULT_ROM, out_rom_path=OUT_ROM):
     for raw_path, lz_path in (
         ("data/menu/OPTION2005MAP.bin", "data/menu/LzOPTION2005MAP.bin"),
         ("data/menu/Rule2005MAP.bin", "data/menu/LzRule2005MAP.bin"),
+        ("data/menu/Edit2005MAP.bin", "data/menu/LzEdit2005MAP.bin"),
     ):
         if raw_path in menu_embedded and lz_path in menu_embedded:
             try:
                 decomp = lz10_decompress(menu_embedded[lz_path])
                 if decomp != menu_embedded[raw_path]:
                     errors.append(f"LZ10 mismatch: {lz_path} does not decompress to {raw_path}")
+            except ValueError as exc:
+                errors.append(f"Invalid LZ10 stream for {lz_path}: {exc}")
+    for lz_path, exp_decomp_len in (
+        ("data/menu/LzNameEntry2005MAP.bin", 388000),
+        ("data/menu/LzGroupSelect2005MAP.bin", 230336),
+        ("data/menu/LzScore2005MAP.bin", 456096),
+    ):
+        if lz_path in menu_embedded:
+            try:
+                decomp = lz10_decompress(menu_embedded[lz_path])
+                if len(decomp) != exp_decomp_len:
+                    errors.append(
+                        f"LZ10 decompressed size mismatch for {lz_path}: {len(decomp)} != {exp_decomp_len}"
+                    )
             except ValueError as exc:
                 errors.append(f"Invalid LZ10 stream for {lz_path}: {exc}")
 

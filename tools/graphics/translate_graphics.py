@@ -128,7 +128,9 @@ def translate_shop_dialogs():
 
     for fn in ["BUY.narc", "EXIT.narc", "OK.narc", "WC.narc", "YES.narc"]:
         p = os.path.join(WORK, "fs", "data", "shop", fn)
-        tiles, scr, pal_raw = parse_narc(open(p, "rb").read())
+        with open(p, "rb") as f:
+            orig_narc = f.read()
+        tiles, scr, pal_raw = parse_narc(orig_narc)
         pal = [struct.unpack_from("<H", pal_raw, i * 2)[0] for i in range(len(pal_raw) // 2)]
         pal_rgb = [rgb555_to_rgba(v, False)[:3] for v in pal]
 
@@ -181,7 +183,7 @@ def translate_shop_dialogs():
                         ci = nearest_pal_index(px[tx + c, ty + r], pal_rgb, allow_zero=False)
                         new_tiles[ti * 64 + sr * 8 + sc] = ci
 
-        packed = pack_narc([bytes(new_tiles), scr, pal_raw])
+        packed = pack_narc([bytes(new_tiles), scr, pal_raw], orig_narc=orig_narc)
         with open(os.path.join(PACKED_DIR, "shop", fn), "wb") as f:
             f.write(packed)
         print(f"  Shop dialog translated: {fn} ({len(packed)}B)")
@@ -190,7 +192,9 @@ def translate_shop_dialogs():
 def translate_title_narc():
     """Translate title_03 (Credit Splash) and title_11 (Copyright line) in title.narc."""
     os.makedirs(os.path.join(EN_DIR, "title"), exist_ok=True)
-    subs = parse_narc(open(os.path.join(WORK, "fs", "data", "title", "title.narc"), "rb").read())
+    with open(os.path.join(WORK, "fs", "data", "title", "title.narc"), "rb") as f:
+        orig_narc = f.read()
+    subs = parse_narc(orig_narc)
 
     # 1. title_03: Original Work / Takeshi Konomi / Shueisha Weekly Shonen Jump / From "The Prince of Tennis"
     im3, info3 = decode_n2bg(subs[3])
@@ -213,7 +217,7 @@ def translate_title_narc():
     subs[11] = quantize_to_n2bg(im11, subs[11], info11["is_8bpp"])
 
     os.makedirs(os.path.join(PACKED_DIR, "title"), exist_ok=True)
-    packed = pack_narc(subs)
+    packed = pack_narc(subs, orig_narc=orig_narc)
     with open(os.path.join(PACKED_DIR, "title", "title.narc"), "wb") as f:
         f.write(packed)
     print(f"  title.narc translated: title_03 + title_11 ({len(packed)}B)")
@@ -222,7 +226,9 @@ def translate_title_narc():
 def translate_wlink_narc():
     """Translate the Japanese N2BG info boxes in data/wlink/wlink.narc."""
     os.makedirs(os.path.join(EN_DIR, "wlink"), exist_ok=True)
-    subs = parse_narc(open(os.path.join(WORK, "fs", "data", "wlink", "wlink.narc"), "rb").read())
+    with open(os.path.join(WORK, "fs", "data", "wlink", "wlink.narc"), "rb") as f:
+        orig_narc = f.read()
+    subs = parse_narc(orig_narc)
 
     # Specs: idx -> (clear_rect, header_text, body_lines)
     # Match exact source teal box & dark banner aesthetic!
@@ -312,7 +318,7 @@ def translate_wlink_narc():
     subs[5] = quantize_to_n2bg(im5, subs[5], info5["is_8bpp"])
 
     os.makedirs(os.path.join(PACKED_DIR, "wlink"), exist_ok=True)
-    packed = pack_narc(subs)
+    packed = pack_narc(subs, orig_narc=orig_narc)
     with open(os.path.join(PACKED_DIR, "wlink", "wlink.narc"), "wb") as f:
         f.write(packed)
     print(f"  wlink.narc translated: 12 N2BG screens ({len(packed)}B)")

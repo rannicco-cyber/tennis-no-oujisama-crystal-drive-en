@@ -8,8 +8,10 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "tools", "graphics"))
 from extract_rom import DEFAULT_ROM, crc16_modbus, validate_source_rom
 from build_rom import EXPECTED_GFX_ARCHIVES, OUT_ROM, SAFE_OVERLAY_RAM_END, align_up
+from narc_utils import validate_narc
 
 WORK = os.path.join(ROOT, "work")
 TRANS = os.path.join(ROOT, "translations")
@@ -231,7 +233,12 @@ def verify(src_rom_path=DEFAULT_ROM, out_rom_path=OUT_ROM):
         elif embedded == original:
             errors.append(f"Graphics archive {rom_path} is unchanged from Japanese source!")
         else:
-            gfx_verified += 1
+            try:
+                validate_narc(embedded, orig_narc=original)
+            except ValueError as exc:
+                errors.append(f"Invalid NARC container for {rom_path}: {exc}")
+            else:
+                gfx_verified += 1
 
     # 7. Round-trip verify ALL translated strings AND EVERY OVL_04 pointer reference
     d4 = ovl_map[4]

@@ -1,31 +1,31 @@
-# The Prince of Tennis 2005: Crystal Drive (NDS) — English Translation (`v0.1`)
+# The Prince of Tennis 2005: Crystal Drive (NDS) — English Translation (`v0.2`)
 
 > **Important Disclaimers**
 > - **AI has been used** in the creation of this translation, reverse-engineering tooling, VWF/marquee patches, and graphics scripts.
-> - **Does not necessarily represent source completely.** This is an early (`v0.1`, Pass 1 + offline Pass 2 + code-review hardening) translation and may contain phrasing nuances, formatting issues, or untranslated graphical elements that require in-game playtesting and further human review.
+> - **Does not necessarily represent source completely.** This is an early (`v0.2`, Pass 1 + offline Pass 2 + code-review hardening + boot fix) translation and may contain phrasing nuances, formatting issues, or untranslated graphical elements that require in-game playtesting and further human review.
 
 No machine translation services (e.g., Google Translate) were used. Translations were authored manually against a canonical *Prince of Tennis* glossary (`translations/glossary.json`) and checked against source context and control codes.
 
 ---
 
-## Download & Patching (`v0.1` xdelta3)
+## Download & Patching (`v0.2` xdelta3)
 
 Pre-built patch binaries are distributed via GitHub Releases (not committed into the source tree):
 
-- **Release:** [v0.1 on GitHub Releases](https://github.com/rannicco-cyber/tennis-no-oujisama-crystal-drive-en/releases/tag/v0.1)
+- **Release:** [v0.2 on GitHub Releases](https://github.com/rannicco-cyber/tennis-no-oujisama-crystal-drive-en/releases/tag/v0.2) (supersedes `v0.1`, which white-screened on boot due to malformed NARC headers)
 
 You must supply your own clean dump of the Japanese ROM (`Tennis no Ouji-sama 2005 - Crystal Drive (Japan).nds`).
 
 | File | Size | SHA-256 |
 | --- | --- | --- |
 | Base JP ROM | 67,108,864 B | `296F6C58A8F9E03843DAF39A9520AA96B6C38C4CDBAE73473DFF312A1FB1837D` |
-| `Prince_of_Tennis_2005_Crystal_Drive_EN_v0.1.xdelta` | 28,038 B | `8EB76D7507F1CBC0E7DDA7E6F723DB65B687A56B65DFDC24E8B4F51DC99500D4` |
-| Patched EN ROM | 67,108,864 B | `343EAFD1879BB4B79FAD169870BB8700A493D787BE09EB87C81137EC64306F7F` |
+| `Prince_of_Tennis_2005_Crystal_Drive_EN_v0.2.xdelta` | 29,462 B | `7A2C8A9709C82FBB93F083B06FE9934F6B6E3D3B458FE2605EB1F90DD5EC765B` |
+| Patched EN ROM | 67,108,864 B | `78AAC999D4948701EFC7908593C8D70DE6D2EAC0081FEBF38DFFC47659668626` |
 
 Apply the patch using [xdelta3](https://github.com/jmacd/xdelta-gpl/releases) (or DeltaPatcher / xdelta UI):
 
 ```powershell
-xdelta3 -d -s "Tennis no Ouji-sama 2005 - Crystal Drive (Japan).nds" "Prince_of_Tennis_2005_Crystal_Drive_EN_v0.1.xdelta" "Prince of Tennis 2005 - Crystal Drive (EN).nds"
+xdelta3 -d -s "Tennis no Ouji-sama 2005 - Crystal Drive (Japan).nds" "Prince_of_Tennis_2005_Crystal_Drive_EN_v0.2.xdelta" "Prince of Tennis 2005 - Crystal Drive (EN).nds"
 ```
 
 ---
@@ -34,16 +34,21 @@ xdelta3 -d -s "Tennis no Ouji-sama 2005 - Crystal Drive (Japan).nds" "Prince_of_
 
 | Target | Status | Notes |
 | --- | --- | --- |
-| Automated ROM verification (`tools/build/verify_rom.py`) | **Pass (0 errors)** | Source SHA-256, header/banner CRCs, 757 FAT entries (0 overlaps), 11/11 overlay bounds, BSS zeroing, 8/8 hook targets, 7/7 packed graphics SHA-256 matches, declared used size (`0x260FC00`) and trailing `0xFF` padding, `OVL_04` (263 strings / 267 ptr refs), `OVL_05` (3,964 slots), `OVL_06` (150 strings). |
+| Automated ROM verification (`tools/build/verify_rom.py`) | **Pass (0 errors)** | Source SHA-256, header/banner CRCs, 757 FAT entries (0 overlaps), 11/11 overlay bounds, BSS zeroing, 8/8 hook targets, 7/7 packed graphics SHA-256 matches + `validate_narc()` (`0xFFFE` BOM, `BTAF`/`BTNF`/`GMIF`, byte-identical `BTNF` filename tables), declared used size (`0x260FC00`) and trailing `0xFF` padding, `OVL_04` (263 strings / 267 ptr refs), `OVL_05` (3,964 slots), `OVL_06` (150 strings). |
 | Offline VWF/marquee pixel simulator (`tools/analysis/graphics/verify_vwf_sim.py`) | **Pass** | Verified identical embedded VWF tables across `OVL_04`/`05`/`06`, glyph rendering, and marquee scroll frames (`t=0, 72, 96`). |
-| `xdelta3` round-trip patch test | **Pass** | Applying `v0.1.xdelta` to clean JP ROM reproduces exact SHA-256 `343EAFD1879BB4B79FAD169870BB8700A493D787BE09EB87C81137EC64306F7F`. |
-| DeSmuME 0.9.13 x64 SSE2 (boot check) | **Pass (boot only)** | Boots cleanly, responsive window, displays English banner title `The Prince of Tennis 2005 CRYSTAL DRIVE`. |
-| Full gameplay playthrough (DeSmuME) | Untested | Scheduled for Pass 3 QA. |
-| NO$GBA / melonDS / real NDS hardware | Untested | Scheduled for Pass 3 QA. |
+| `xdelta3` round-trip patch test | **Pass** | Applying `v0.2.xdelta` to clean JP ROM reproduces exact SHA-256 `78AAC999D4948701EFC7908593C8D70DE6D2EAC0081FEBF38DFFC47659668626`. |
+| DeSmuME 0.9.13 x64 SSE2 (visual boot) | **Pass (Title Screen)** | Visual boot verified: KONAMI / KCEJ splash → `2005 / CRYSTAL DRIVE` logo → Title Screen with translated English copyright footer. |
+| melonDS 1.1 (visual boot) | **Pass (Title Screen)** | Visual boot verified: KONAMI / KCEJ splash → `2005 / CRYSTAL DRIVE` logo → Title Screen with translated English copyright footer. |
+| Full gameplay playthrough (DeSmuME / melonDS) | Untested | Scheduled for Pass 3 QA. |
+| NO$GBA / real NDS hardware | Untested | Scheduled for Pass 3 QA. |
 
 ---
 
-## What Is Included in `v0.1`
+## What Is Included in `v0.2`
+
+- **`v0.2` Boot Fix (supersedes `v0.1`):**
+  - Fixed `pack_narc()` in `tools/graphics/narc_utils.py`, which previously wrote BOM `0xFEFF` (instead of `0xFFFE`), chunk magic `BTNT` (instead of `BTNF`), and dropped original `BTNF` filename tables across all 7 repacked NARCs — causing NitroSDK's `NNS_FndMountArchive` to reject `title.narc` and `OVL_01` to halt in `OS_Terminate()` (white screen).
+  - Added strict `validate_narc()` checks in `tools/build/verify_rom.py` ensuring `0xFFFE` BOM, `BTAF`/`BTNF`/`GMIF` headers/sizes, non-overlapping `BTAF` ranges, and byte-identical `BTNF` preservation.
 
 - **Text Translations (`translations/`):**
   - `banner.json` — NDS ROM header/banner title across all 6 language slots (`The Prince of Tennis 2005 / CRYSTAL DRIVE / KONAMI`).

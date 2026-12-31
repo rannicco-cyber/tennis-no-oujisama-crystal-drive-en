@@ -240,7 +240,7 @@ def verify(src_rom_path=DEFAULT_ROM, out_rom_path=OUT_ROM):
             else:
                 gfx_verified += 1
 
-    # 6b. Verify ALL 18 translated menu MAP binaries (+ LZ10 integrity & exact sizes)
+    # 6b. Verify ALL 19 translated menu MAP binaries (+ LZ10 integrity & exact sizes)
     menu_verified = 0
     menu_embedded = {}
     expected_menu_sizes = {
@@ -297,6 +297,7 @@ def verify(src_rom_path=DEFAULT_ROM, out_rom_path=OUT_ROM):
         ("data/menu/LzGroupSelect2005MAP.bin", 230336),
         ("data/menu/LzScore2005MAP.bin", 456096),
         ("data/menu/LzVs2005MAP.bin", 541792),
+        ("data/menu/LzContinue2005MAP.bin", 71424),
     ):
         if lz_path in menu_embedded:
             try:

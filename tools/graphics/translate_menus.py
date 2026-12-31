@@ -725,6 +725,7 @@ CHAR_NAME_GROUPS = [
 
 def _translate_74_char_names(buf, base_pal_off, capture=False):
     pieces = [(0x000, 32, 16, 0, 0), (0x100, 32, 16, 32, 0)]
+    font = _get_font(12, bold=True)
     captured = []
     for rel_po, names in CHAR_NAME_GROUPS:
         po = base_pal_off + rel_po
@@ -734,26 +735,46 @@ def _translate_74_char_names(buf, base_pal_off, capture=False):
         )
         for k, txt in enumerate(names):
             bo = po + 0x20 + k * 0x200
-            im, pal_rgb = _decode_oam_pieces(buf, po, bo, pieces, 64, 16)
-            dr = ImageDraw.Draw(im)
-            dr.rectangle([0, 0, 63, 15], fill=(0, 0, 0, 0))
-            tw8 = _measure_text(txt, 8, bold=True)
-            chosen_fs = 8 if (tw8 + 4 <= 64) else 7
-            font = _get_font(chosen_fs, bold=True)
-            dr.fontmode = "1"
-            bb = dr.textbbox((0, 0), txt, font=font)
-            tw = bb[2] - bb[0]
-            # Left-aligned matching original JP sprites; tighten to x=1 for tight widths
-            tx = (1 if (tw + 2 > 61) else 2) - bb[0]
-            ty = round(8.0 - (bb[1] + bb[3]) / 2.0)
-            for dx in (-1, 0, 1):
-                for dy in (-1, 0, 1):
-                    if dx != 0 or dy != 0:
-                        dr.text((tx + dx, ty + dy), txt, font=font, fill=(0, 0, 0, 255))
-            dr.text((tx, ty), txt, font=font, fill=(255, 255, 255, 255))
+            _, pal_rgb = _decode_oam_pieces(buf, po, bo, pieces, 64, 16)
+            # Render large at fs=12 Bold with AA to match original ~11px JP height
+            tmp = Image.new("L", (200, 24), 0)
+            ImageDraw.Draw(tmp).text((8, 4), txt, font=font, fill=255)
+            crop = tmp.crop(tmp.getbbox())
+            cw, ch = crop.size
+            if cw > 60:
+                crop = crop.resize((60, ch), Image.Resampling.LANCZOS)
+                cw = 60
+            if ch > 14:
+                crop = crop.resize((cw, 14), Image.Resampling.LANCZOS)
+                ch = 14
+            m = Image.new("L", (64, 16), 0)
+            m.paste(crop, ((64 - cw) // 2, (16 - ch) // 2))
+            mpx = m.load()
+
+            im = Image.new("RGBA", (64, 16), (0, 0, 0, 0))
+            px = im.load()
+            for y in range(16):
+                for x in range(64):
+                    if mpx[x, y] >= 48:
+                        for dy in (-1, 0, 1):
+                            for dx in (-1, 0, 1):
+                                nx, ny = x + dx, y + dy
+                                if 0 <= nx < 64 and 0 <= ny < 16:
+                                    px[nx, ny] = (0, 0, 0, 255)
+            # Quantize fill onto native grayscale ramp pal_rgb[2..4]
+            for y in range(16):
+                for x in range(64):
+                    v = mpx[x, y]
+                    if v >= 200:
+                        px[x, y] = pal_rgb[4] + (255,)
+                    elif v >= 135:
+                        px[x, y] = pal_rgb[3] + (255,)
+                    elif v >= 75:
+                        px[x, y] = pal_rgb[2] + (255,)
+
             im_bb = im.getbbox()
-            assert im_bb is not None and im_bb[0] >= 0 and im_bb[2] <= 64, (
-                f"Char sprite 0x{bo:05X} overflow: {txt!r} fs={chosen_fs} bbox={im_bb}"
+            assert im_bb is not None and im_bb[0] >= 0 and im_bb[1] >= 0 and im_bb[2] <= 64 and im_bb[3] <= 16, (
+                f"Char sprite 0x{bo:05X} overflow: {txt!r} bbox={im_bb}"
             )
             _encode_oam_pieces(im, pal_rgb, bo, buf, pieces)
             if capture:
@@ -801,15 +822,14 @@ def _translate_intrude_buttons(packed_menu):
     print(f"  ALL2005MAP.bin saved ({len(all_b)}B, incl. 74 char names)")
 
     # Save dedicated 2x-zoomed preview sheet for all 74 character/coach names
-    sh_ch = Image.new("RGBA", (184 * 4, 22 * 19 + 20), (20, 24, 34, 255))
+    sh_ch = Image.new("RGBA", (160 * 4 + 8, 38 * 19 + 24), (24, 26, 32, 255))
     dr_ch = ImageDraw.Draw(sh_ch)
-    dr_ch.text((4, 2), "74 Character & Coach Name Sprites (64x16, 1x left + 1px outline)", fill=(255, 220, 120))
+    dr_ch.text((4, 4), "74 Character & Coach Name Sprites (64x16 @ 2x zoom, fs=12 Bold + native 4-gray AA)", fill=(255, 220, 120))
     for i, (txt, cim) in enumerate(char_imgs):
-        x, y = (i // 19) * 184 + 4, 18 + (i % 19) * 22
-        dr_ch.text((x, y + 3), f"{i:02d}", fill=(180, 200, 220))
-        dr_ch.rectangle([x + 19, y - 1, x + 84, y + 16], outline=(50, 60, 80))
-        sh_ch.alpha_composite(cim, (x + 20, y))
-        dr_ch.text((x + 88, y + 3), txt, fill=(210, 220, 235))
+        x, y = (i // 19) * 160 + 4, 20 + (i % 19) * 38
+        dr_ch.text((x, y + 10), f"{i:02d}", fill=(180, 200, 220))
+        dr_ch.rectangle([x + 19, y - 1, x + 148, y + 32], fill=(22, 24, 28, 255), outline=(65, 72, 86))
+        sh_ch.alpha_composite(cim.resize((128, 32), Image.Resampling.NEAREST), (x + 20, y))
     sh_ch.save(os.path.join(WORK, "gfx_en_char_names_preview.png"))
 
     # GalleryTop2005MAP.bin shares the exact same 74 char-name block at 0x26840
@@ -941,12 +961,20 @@ def _translate_team_and_sibling_maps(packed_menu, into_imgs, all_imgs):
         f.write(ne_raw_buf)
     print(f"  NameEntry2005MAP.bin (388000B) + LzNameEntry2005MAP.bin ({len(lz_ne_out)}B)")
 
-    # Sibling MAP files containing the 48 team-name sprite block (plus 74 char names in Vs/LzVs)
+    # Sibling MAP files containing the 48 team-name sprite block (plus 74 char names & Vs/Score extras)
+    with open(os.path.join(WORK, "fs", "data", "menu", "Mode2005MAP.bin"), "rb") as f:
+        mode_orig_45 = f.read()[0x18BC0:0x24140]
+    with open(os.path.join(packed_menu, "Mode2005MAP.bin"), "rb") as f:
+        mode_en_45 = f.read()[0x18BC0:0x24140]
+    assert len(mode_orig_45) == len(mode_en_45) == 0xB580
+
     siblings = [
         ("GroupSelect2005MAP.bin", "LzGroupSelect2005MAP.bin", 0x2C320, None,    230336),
         ("Score2005MAP.bin",       "LzScore2005MAP.bin",       0x63500, None,    456096),
         ("Vs2005MAP.bin",          "LzVs2005MAP.bin",          0x783C0, 0x6BF60, 541792),
     ]
+    score_preview_data = None
+    vs_ticker_img = None
     for raw_fn, lz_fn, base_po, char_po, exp_sz in siblings:
         with open(os.path.join(WORK, "fs", "data", "menu", raw_fn), "rb") as f:
             raw_buf = bytearray(f.read())
@@ -954,6 +982,10 @@ def _translate_team_and_sibling_maps(packed_menu, into_imgs, all_imgs):
         _translate_48_team_names(raw_buf, base_po)
         if char_po is not None:
             _translate_74_char_names(raw_buf, char_po)
+        if raw_fn == "Score2005MAP.bin":
+            score_preview_data = _translate_score_extras(raw_buf, mode_orig_45, mode_en_45, capture=True)
+        elif raw_fn == "Vs2005MAP.bin":
+            vs_ticker_img = _translate_vs_extras(raw_buf, mode_orig_45, mode_en_45, capture=True)
         with open(os.path.join(packed_menu, raw_fn), "wb") as f:
             f.write(raw_buf)
         if lz_fn is not None:
@@ -963,6 +995,10 @@ def _translate_team_and_sibling_maps(packed_menu, into_imgs, all_imgs):
             _translate_48_team_names(lz_buf, base_po)
             if char_po is not None:
                 _translate_74_char_names(lz_buf, char_po)
+            if raw_fn == "Score2005MAP.bin":
+                _translate_score_extras(lz_buf, mode_orig_45, mode_en_45, capture=False)
+            elif raw_fn == "Vs2005MAP.bin":
+                _translate_vs_extras(lz_buf, mode_orig_45, mode_en_45, capture=False)
             lz_out = lz10_compress(bytes(lz_buf))
             assert lz10_decompress(lz_out) == bytes(lz_buf)
             with open(os.path.join(packed_menu, lz_fn), "wb") as f:
@@ -970,6 +1006,35 @@ def _translate_team_and_sibling_maps(packed_menu, into_imgs, all_imgs):
             print(f"  {raw_fn} ({exp_sz}B) + {lz_fn} ({len(lz_out)}B)")
         else:
             print(f"  {raw_fn} ({exp_sz}B)")
+
+    # Translate LzContinue2005MAP.bin (RULE PREVIEW panel, 8 mode strings, 8 shared rule labels, 2 dojos, WAIT card, buttons)
+    _translate_continue_map(packed_menu)
+
+    # Save dedicated 2x preview sheets for VS ticker and Score extras
+    if vs_ticker_img is not None:
+        sh_vs = Image.new("RGBA", (520, 60), (20, 24, 34, 255))
+        dr_vs = ImageDraw.Draw(sh_vs)
+        dr_vs.text((4, 3), "VS Bottom Ticker Bar (256x16 @ 2x zoom: [!] + 15 pieces)", fill=(255, 220, 120))
+        sh_vs.alpha_composite(vs_ticker_img.resize((512, 32), Image.Resampling.NEAREST), (4, 20))
+        sh_vs.save(os.path.join(WORK, "gfx_en_vs_ticker_preview.png"))
+
+    if score_preview_data is not None:
+        s_cards, s_labels = score_preview_data
+        sh_sc = Image.new("RGBA", (1048, 480), (20, 24, 34, 255))
+        dr_sc = ImageDraw.Draw(sh_sc)
+        for i, (lbl, cim) in enumerate(s_cards):
+            x = (i % 2) * 520 + 4
+            y = (i // 2) * 164 + 18
+            dr_sc.text((x, y - 13), f"{lbl} (@ 2x)", fill=(180, 230, 210))
+            sh_sc.alpha_composite(cim.resize((cim.width * 2, cim.height * 2), Image.Resampling.NEAREST), (x, y))
+        yl = 342
+        dr_sc.text((4, yl), "11 Score Action/Match Labels (64x16 @ 2x zoom)", fill=(255, 220, 120))
+        for i, (lbl, lim) in enumerate(s_labels):
+            x = (i % 6) * 172 + 4
+            y = yl + 16 + (i // 6) * 52
+            dr_sc.text((x, y), lbl, fill=(180, 200, 220))
+            sh_sc.alpha_composite(lim.resize((128, 32), Image.Resampling.NEAREST), (x, y + 12))
+        sh_sc.save(os.path.join(WORK, "gfx_en_score_preview.png"))
 
     # Team/NameEntry/Intrude preview sheet
     sh = Image.new("RGBA", (548, 630), (20, 24, 34, 255))
@@ -992,6 +1057,488 @@ def _translate_team_and_sibling_maps(packed_menu, into_imgs, all_imgs):
         dr.text((x, y + 2), f"{i:02d}", fill=(180, 200, 220))
         sh.alpha_composite(tim, (x + 20, y))
     sh.save(os.path.join(WORK, "gfx_en_team_preview.png"))
+
+
+def _read_oam_idx_grid(buf, base_off, pieces, w, h):
+    grid = [[0] * w for _ in range(h)]
+    for rel_off, pw, ph, dx, dy in pieces:
+        tw, th = pw // 8, ph // 8
+        for ti in range(tw * th):
+            toff = base_off + rel_off + ti * 32
+            tx, ty = dx + (ti % tw) * 8, dy + (ti // tw) * 8
+            for r in range(8):
+                for c in range(4):
+                    b = buf[toff + r * 4 + c]
+                    grid[ty + r][tx + c * 2] = b & 0xF
+                    grid[ty + r][tx + c * 2 + 1] = (b >> 4) & 0xF
+    return grid
+
+
+def _write_oam_idx_grid(buf, base_off, pieces, grid):
+    for rel_off, pw, ph, dx, dy in pieces:
+        tw, th = pw // 8, ph // 8
+        for ti in range(tw * th):
+            toff = base_off + rel_off + ti * 32
+            tx, ty = dx + (ti % tw) * 8, dy + (ti // tw) * 8
+            for r in range(8):
+                for c in range(4):
+                    c0 = grid[ty + r][tx + c * 2] & 0xF
+                    c1 = grid[ty + r][tx + c * 2 + 1] & 0xF
+                    buf[toff + r * 4 + c] = c0 | (c1 << 4)
+
+
+def _grid_to_rgba(grid, pal_rgb, transparent_zero=True):
+    h, w = len(grid), len(grid[0])
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    px = im.load()
+    for y in range(h):
+        for x in range(w):
+            ci = grid[y][x]
+            if ci > 0 or not transparent_zero:
+                px[x, y] = pal_rgb[ci] + (255,)
+    return im
+
+
+def _draw_indexed_outlined_lines(grid, rect, fill_idx, text_idx, outline_idx, lines, font_sizes=(8, 7), center_x=None, center_y=None, bold=True):
+    """Erase rect strictly to fill_idx and stamp 1px-outlined text strictly using exact palette indices."""
+    x0, y0, x1, y1 = rect
+    for y in range(y0, y1 + 1):
+        for x in range(x0, x1 + 1):
+            grid[y][x] = fill_idx
+
+    w, h = len(grid[0]), len(grid)
+    cx = (x0 + x1) / 2.0 if center_x is None else center_x
+    cy = (y0 + y1) / 2.0 if center_y is None else center_y
+    max_w = (x1 - x0 + 1) - 2
+    max_h = (y1 - y0 + 1) - 2
+
+    chosen_fs = font_sizes[-1]
+    line_masks = []
+    for fs in font_sizes:
+        font = _get_font(fs, bold=bold)
+        masks = []
+        ok = True
+        for txt in lines:
+            tmp = Image.new("L", (256, 32), 0)
+            dr = ImageDraw.Draw(tmp)
+            if fs <= 11:
+                dr.fontmode = "1"
+            dr.text((4, 4), txt, font=font, fill=255)
+            bb = tmp.getbbox()
+            assert bb is not None, f"Empty rendered glyph mask for {txt!r}"
+            crop = tmp.crop(bb)
+            if crop.width > max_w:
+                ok = False
+            masks.append(crop)
+        gap = 1
+        total_h = sum(m.height for m in masks) + gap * (len(masks) - 1)
+        if ok and total_h <= max_h:
+            chosen_fs = fs
+            line_masks = masks
+            break
+        if fs == font_sizes[-1]:
+            chosen_fs = fs
+            line_masks = masks
+
+    gap = 1
+    total_h = sum(m.height for m in line_masks) + gap * (len(line_masks) - 1)
+    assert total_h <= max_h + 1, f"Indexed lines {lines!r} height {total_h} exceeds {max_h}"
+    y_cur = round(cy - total_h / 2.0)
+
+    fg_pts = []
+    for m in line_masks:
+        mw, mh = m.size
+        assert mw <= max_w, f"Indexed line {lines!r} width {mw} > {max_w} @ fs={chosen_fs}"
+        lx = round(cx - mw / 2.0)
+        mpx = m.load()
+        for my in range(mh):
+            for mx in range(mw):
+                if mpx[mx, my] >= 128:
+                    fg_pts.append((lx + mx, y_cur + my))
+        y_cur += mh + gap
+
+    # Stamp 8-neighbor outline first, then text fill on top so multi-line strokes merge cleanly
+    for px_x, px_y in fg_pts:
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                nx, ny = px_x + dx, px_y + dy
+                if x0 <= nx <= x1 and y0 <= ny <= y1:
+                    grid[ny][nx] = outline_idx
+    for px_x, px_y in fg_pts:
+        assert x0 <= px_x <= x1 and y0 <= px_y <= y1, f"Text pixel ({px_x},{px_y}) out of {rect}"
+        grid[px_y][px_x] = text_idx
+
+
+def _translate_vs_extras(buf, mode_orig_45, mode_en_45, capture=False):
+    # 1. Bottom black ticker bar: pal 0x5B080, piece 0 = yellow [!], pieces 1..15 = 240x16 text
+    pal_rgb = _pal_from_buf(buf, 0x5B080, 16)
+    gray_idxs = [1, 2, 3, 4, 5, 7, 8, 9, 11, 12, 13, 14, 15]
+    gray_lums = [(i, (pal_rgb[i][0] + pal_rgb[i][1] + pal_rgb[i][2]) // 3) for i in gray_idxs]
+
+    text = "Player 1, please select one."
+    font = _get_font(12, bold=True)
+    tmp = Image.new("L", (320, 24), 0)
+    ImageDraw.Draw(tmp).text((4, 4), text, font=font, fill=255)
+    bb = tmp.getbbox()
+    assert bb is not None
+    crop = tmp.crop(bb)
+    if crop.height > 12:
+        crop = crop.resize((crop.width, 12), Image.Resampling.LANCZOS)
+    assert crop.width <= 228, f"VS ticker overflow: {crop.width}px > 228px"
+
+    canvas = Image.new("L", (240, 16), 0)
+    y_pos = round((16 - crop.height) / 2.0)
+    canvas.paste(crop, (6, y_pos))
+    cpx = canvas.load()
+
+    # Map grayscale AA strictly onto grayscale indices (exclude yellow 6 and 10)
+    bg_lum = gray_lums[0][1]
+    fg_lum = gray_lums[-1][1]
+    text_grid = [[1] * 240 for _ in range(16)]
+    for y in range(16):
+        for x in range(240):
+            v = cpx[x, y]
+            if v <= 16:
+                text_grid[y][x] = 1
+            elif v >= 240:
+                text_grid[y][x] = 15
+            else:
+                target = bg_lum + (fg_lum - bg_lum) * (v / 255.0)
+                text_grid[y][x] = min(gray_lums, key=lambda il: abs(il[1] - target))[0]
+
+    pieces_15 = [(k * 0x80, 16, 16, k * 16, 0) for k in range(15)]
+    _write_oam_idx_grid(buf, 0x5B120, pieces_15, text_grid)
+
+    # 2. Copy translated 45 Mode & Tournament list sprites at 0x609E0
+    assert bytes(buf[0x609E0 : 0x609E0 + 0xB580]) == mode_orig_45, (
+        "Vs2005MAP 0x609E0 does not match original Mode2005MAP 0x18BC0!"
+    )
+    buf[0x609E0 : 0x609E0 + 0xB580] = mode_en_45
+
+    if capture:
+        full_pieces = [(k * 0x80, 16, 16, k * 16, 0) for k in range(16)]
+        full_grid = _read_oam_idx_grid(buf, 0x5B0A0, full_pieces, 256, 16)
+        return _grid_to_rgba(full_grid, pal_rgb, transparent_zero=False)
+    return None
+
+
+def _translate_score_extras(buf, mode_orig_45, mode_en_45, capture=False):
+    cards = []
+    # 1. Balance card (収支) @ 0x30080 pal, 0x300A0 tiles (256x72 linear 4bpp)
+    im_bal, pal_bal = _decode_4bpp_linear(buf, 0x30080, 0x300A0, 32, 9, transparent_zero=True)
+    dark_bal = pal_bal[1] + (255,)
+    fill_bal = pal_bal[15] + (255,)
+    dr = ImageDraw.Draw(im_bal)
+    dr.rectangle([56, 6, 200, 17], fill=fill_bal)
+    _draw_text_centered_box(im_bal, 128.0, 11.5, "Balance", dark_bal, font_size=10, bold=True)
+    dr.rectangle([53, 21, 122, 33], fill=fill_bal)
+    draw_bitmap_text(im_bal, 54, 24, "Points Earned", dark_bal, font_size=9, bold=False)
+    assert 54 + _measure_text("Points Earned", 9, bold=False) <= 122, "Score Balance row 1 overflow"
+    dr.rectangle([53, 35, 122, 46], fill=fill_bal)
+    draw_bitmap_text(im_bal, 54, 37, "Points Spent", dark_bal, font_size=9, bold=False)
+    assert 54 + _measure_text("Points Spent", 9, bold=False) <= 122, "Score Balance row 2 overflow"
+    dr.rectangle([53, 52, 125, 64], fill=fill_bal)
+    draw_bitmap_text(im_bal, 54, 54, "Total Points", dark_bal, font_size=9, bold=False)
+    assert 54 + _measure_text("Total Points", 9, bold=False) <= 125, "Score Balance row 3 overflow"
+    buf[0x300A0 : 0x300A0 + 0x2400] = _encode_4bpp_linear(im_bal, pal_bal, transparent_zero=True)
+    if capture:
+        cards.append(("Balance 0x30080", im_bal))
+
+    # 2. Save Screen card ([!] セーブ画面) @ 0x4FD80 pal, 0x4FDA0 tiles (256x72)
+    im_sv, pal_sv = _decode_4bpp_linear(buf, 0x4FD80, 0x4FDA0, 32, 9, transparent_zero=True)
+    dark_sv = pal_sv[1] + (255,)
+    fill_sv = pal_sv[12] + (255,)
+    dr_sv = ImageDraw.Draw(im_sv)
+    # Preserve yellow [!] triangle at x=56..69
+    dr_sv.rectangle([76, 5, 206, 15], fill=fill_sv)
+    _draw_text_centered_box(im_sv, 141.0, 10.0, "Save Screen", dark_sv, font_size=10, bold=True)
+    dr_sv.rectangle([30, 23, 223, 64], fill=fill_sv)
+    for li, line in enumerate(["Save your match record here.", "Overwriting will erase", "your previous save data."]):
+        draw_bitmap_text(im_sv, 0, 26 + li * 12, line, dark_sv, center_x=127, font_size=9, bold=False)
+    buf[0x4FDA0 : 0x4FDA0 + 0x2400] = _encode_4bpp_linear(im_sv, pal_sv, transparent_zero=True)
+    if capture:
+        cards.append(("Save Screen 0x4FD80", im_sv))
+
+    # 3. Save Complete (0x521A0, 256x64) & Save Failed (0x541C0, 256x64) — keep SAVE O.K./ERROR intact
+    for lbl, off, text in [
+        ("Save Complete 0x521A0", 0x521A0, "Save Complete"),
+        ("Save Failed 0x541C0",   0x541C0, "Save Failed"),
+    ]:
+        im_r, pal_r = _decode_4bpp_linear(buf, off, off + 0x20, 32, 8, transparent_zero=True)
+        dark_r = _dark_ink(pal_r)
+        fill_r = pal_r[11] + (255,)
+        ImageDraw.Draw(im_r).rectangle([56, 18, 209, 36], fill=fill_r)
+        _draw_text_centered_box(im_r, 132.5, 27.0, text, dark_r, font_size=11, bold=True)
+        buf[off + 0x20 : off + 0x2020] = _encode_4bpp_linear(im_r, pal_r, transparent_zero=True)
+        if capture:
+            cards.append((lbl, im_r))
+
+    # 4. 11 Paired 64x16 Score Action/Match Labels (0x561E0 pal, 0x56200..0x577FF)
+    pieces_64 = [(0x000, 32, 16, 0, 0), (0x100, 32, 16, 32, 0)]
+    label_specs = [
+        (0x56200, "Overwrite", 9,    True),
+        (0x56400, "Continue",  12,   True),
+        (0x56600, "Match 1",   None, True),
+        (0x56800, "Match 2",   None, True),
+        (0x56A00, "Match 3",   None, True),
+        (0x56C00, "Match 4",   None, True),
+        (0x56E00, "New Game",  9,    True),
+        (0x57000, "Continue",  12,   True),
+        (0x57200, "Forfeit",   9,    True),
+        (0x57400, "Continue",  12,   True),
+        (0x57600, "Wins",      None, False),
+    ]
+    pal_56 = _pal_from_buf(buf, 0x561E0, 16)
+    labels_out = []
+    for bo, text, fill_idx, is_centered in label_specs:
+        if fill_idx is not None:
+            grid = _read_oam_idx_grid(buf, bo, pieces_64, 64, 16)
+            _draw_indexed_outlined_lines(
+                grid, (3, 3, 60, 12), fill_idx, 7, 1, [text], font_sizes=(8, 7),
+                center_x=31.5, center_y=7.5,
+            )
+            _write_oam_idx_grid(buf, bo, pieces_64, grid)
+            im_l = _grid_to_rgba(grid, pal_56, transparent_zero=True)
+        else:
+            im_l = Image.new("RGBA", (64, 16), (0, 0, 0, 0))
+            if is_centered:
+                _draw_outlined_centered_box(
+                    im_l, 32.0, 7.5, text, (255, 255, 255, 255), (32, 32, 32, 255),
+                    font_size=9, bold=True,
+                )
+            else:
+                draw_outlined_text(
+                    im_l, 3, 3, text, (255, 255, 255, 255), (32, 32, 32, 255),
+                    font_size=9, bold=True,
+                )
+            _encode_oam_pieces(im_l, pal_56, bo, buf, pieces_64)
+        if capture:
+            labels_out.append((f"0x{bo:05X}", im_l))
+
+    # 5. Copy translated 45 Mode & Tournament list sprites at 0x57F80
+    assert bytes(buf[0x57F80 : 0x57F80 + 0xB580]) == mode_orig_45, (
+        "Score2005MAP 0x57F80 does not match original Mode2005MAP 0x18BC0!"
+    )
+    buf[0x57F80 : 0x57F80 + 0xB580] = mode_en_45
+
+    return (cards, labels_out) if capture else None
+
+
+def patch_rule_oam_labels_and_dojos(buf, label_pal_off, label_base_off, court_pal_off, dojo_base_off, capture=False):
+    """Patch the 8 shared Rule left-column teal/red OAM labels and 2 dojo court pills in palette-index space."""
+    # Verify expected shared palettes match
+    assert struct.unpack_from("<H", buf, label_pal_off)[0] == 0x7C1F
+    assert struct.unpack_from("<H", buf, label_pal_off + 0x20)[0] == 0x7C1F
+    assert struct.unpack_from("<H", buf, court_pal_off)[0] == 0x7C1F
+
+    pieces_64 = [(0x000, 32, 16, 0, 0), (0x100, 32, 16, 32, 0)]
+    pieces_96 = [(0x000, 32, 16, 0, 0), (0x100, 32, 16, 32, 0), (0x200, 32, 16, 64, 0)]
+    pieces_64x32 = [(0x000, 64, 32, 0, 0)]
+    # Clear x >= 9 to preserve the red-palette selection dot at x=2..7
+    label_specs = [
+        ("games",     0x0000, pieces_64,    64, 16, (9, 1, 53, 14),  ["Games"],             (8, 7), 31.0, 7.5, True),
+        ("sets",      0x0200, pieces_64,    64, 16, (9, 1, 53, 14),  ["Sets"],              (8, 7), 31.0, 7.5, True),
+        ("cgauge",    0x0400, pieces_64,    64, 16, (9, 1, 53, 14),  ["C-Gauge"],           (8, 7), 31.0, 7.5, True),
+        ("cutin",     0x0600, pieces_64,    64, 16, (9, 0, 53, 15),  ["Special", "Cut-In"], (7, 6), 32.5, 7.5, True),
+        ("rackets",   0x0800, pieces_64,    64, 16, (9, 1, 53, 14),  ["Rackets"],           (8, 7), 31.0, 7.5, True),
+        ("court",     0x0A00, pieces_64x32, 64, 32, (9, 2, 53, 28),  ["Court", "Type"],     (8, 7), 31.0, 15.0, True),
+        ("confirm",   0x0E00, pieces_96,    96, 16, (11, 2, 87, 13), ["Confirm"],           (9, 8), 46.5, 7.5, True),
+        ("surrender", 0x1100, pieces_64,    64, 16, (9, 1, 53, 14),  ["Surrender"],         (8, 7), 31.5, 7.5, False),
+    ]
+    pr_teal = _pal_from_buf(buf, label_pal_off, 16)
+    pr_red = _pal_from_buf(buf, label_pal_off + 0x20, 16)
+    rule_imgs = []
+    for name, rel, pieces, w, h, rect, lines, fss, cx, cy, is_bold in label_specs:
+        grid = _read_oam_idx_grid(buf, label_base_off + rel, pieces, w, h)
+        _draw_indexed_outlined_lines(grid, rect, 3, 7, 2, lines, font_sizes=fss, center_x=cx, center_y=cy, bold=is_bold)
+        _write_oam_idx_grid(buf, label_base_off + rel, pieces, grid)
+        if capture:
+            rule_imgs.append((name, _grid_to_rgba(grid, pr_teal), _grid_to_rgba(grid, pr_red)))
+
+    # 2 Dojo court pills: 48x16 = 16x16 + 32x8 (top) + 32x8 (bottom)
+    dojo_pieces = [(0x000, 16, 16, 0, 0), (0x080, 32, 8, 16, 0), (0x100, 32, 8, 16, 8)]
+    pr_court = _pal_from_buf(buf, court_pal_off, 16)
+    dojo_imgs = []
+    for idx, (rel, txt) in enumerate([(0x000, "SANADA"), (0x180, "HIYOSHI")]):
+        grid = _read_oam_idx_grid(buf, dojo_base_off + rel, dojo_pieces, 48, 16)
+        # Preserve pill border; fill interior (x=3..44, y=3..12) with idx 6, text idx 7, NO extra outline needed
+        for y in range(3, 13):
+            for x in range(3, 45):
+                grid[y][x] = 6
+        # DejaVu Sans Regular fs=9 gives crisp unambiguous Y/A glyphs within 40x8 interior
+        font = _get_font(9, bold=False)
+        tmp = Image.new("L", (128, 24), 0)
+        dr = ImageDraw.Draw(tmp)
+        dr.fontmode = "1"
+        dr.text((4, 4), txt, font=font, fill=255)
+        crop = tmp.crop(tmp.getbbox())
+        assert crop.width <= 40 and crop.height <= 8, f"Dojo pill {txt!r} size {crop.size} overflow"
+        lx = round(23.5 - crop.width / 2.0)
+        ly = round(7.5 - crop.height / 2.0)
+        cpx = crop.load()
+        for my in range(crop.height):
+            for mx in range(crop.width):
+                if cpx[mx, my] >= 128:
+                    grid[ly + my][lx + mx] = 7
+        _write_oam_idx_grid(buf, dojo_base_off + rel, dojo_pieces, grid)
+        if capture:
+            dojo_imgs.append((txt, _grid_to_rgba(grid, pr_court)))
+
+    return (rule_imgs, dojo_imgs) if capture else None
+
+
+def _translate_continue_map(packed_menu):
+    with open(os.path.join(WORK, "fs", "data", "menu", "LzContinue2005MAP.bin"), "rb") as f:
+        orig_lz = f.read()
+    buf = bytearray(lz10_decompress(orig_lz))
+    assert len(buf) == 71424, f"LzContinue2005MAP decomp size mismatch: {len(buf)}"
+
+    # 1. Baked RULE PREVIEW top panel (0x0000 pal, 0x0020..0x5820 = 256x176 mirrored 4bpp linear)
+    pal_panel = _pal_from_buf(buf, 0x0000, 16)
+    pgrid = [[0] * 256 for _ in range(176)]
+    for y in range(176):
+        ro = 0x0020 + y * 128
+        for x in range(0, 256, 2):
+            b = buf[ro + x // 2]
+            pgrid[y][255 - x] = b & 0xF
+            pgrid[y][255 - (x + 1)] = (b >> 4) & 0xF
+
+    pill_specs = [
+        ((10, 10, 60, 25),   ["Game Mode"],         (8, 7), False),
+        ((10, 35, 60, 48),   ["Games"],             (8, 7), True),
+        ((10, 53, 60, 66),   ["Sets"],              (8, 7), True),
+        ((10, 71, 60, 84),   ["Gauge Spd"],         (8, 7), False),
+        ((10, 88, 60, 103),  ["Special", "Cut-In"], (7, 6), True),
+        ((10, 107, 60, 120), ["Surrender"],         (8, 7), False),
+        ((10, 125, 60, 138), ["Rackets"],           (8, 7), True),
+        ((10, 143, 60, 156), ["Court Type"],        (8, 7), False),
+    ]
+    for rect, lines, fss, is_bold in pill_specs:
+        _draw_indexed_outlined_lines(pgrid, rect, 13, 9, 2, lines, font_sizes=fss, bold=is_bold)
+
+    for y in range(176):
+        ro = 0x0020 + y * 128
+        for x in range(0, 256, 2):
+            c0 = pgrid[y][255 - x] & 0xF
+            c1 = pgrid[y][255 - (x + 1)] & 0xF
+            buf[ro + x // 2] = c0 | (c1 << 4)
+    panel_preview = _grid_to_rgba(pgrid, pal_panel, transparent_zero=False)
+
+    # 2. 8 Mode strings on Row 1 (0xD2A0 pal, 0xD2E0..0xF2DF, 4x 32x16 = 128x16, stride 0x400)
+    mode_pieces = [(0x000, 32, 16, 0, 0), (0x100, 32, 16, 32, 0), (0x200, 32, 16, 64, 0), (0x300, 32, 16, 96, 0)]
+    mode_specs = [
+        (0xD2E0, "Official",   True),
+        (0xD6E0, "Practice",   True),
+        (0xDAE0, "Singles",    False),
+        (0xDEE0, "Doubles",    False),
+        (0xE2E0, "TR Singles", False),
+        (0xE6E0, "SV Singles", False),
+        (0xEAE0, "Mix Match",  False),
+        (0xEEE0, "Wireless",   True),
+    ]
+    pal_d2 = _pal_from_buf(buf, 0xD2A0, 16)
+    mode_imgs = []
+    for bo, txt, is_narrow in mode_specs:
+        im_m = Image.new("RGBA", (128, 16), (0, 0, 0, 0))
+        if is_narrow:
+            _draw_outlined_fit(
+                im_m, 1, 2, txt, (255, 255, 255, 255), (32, 32, 32, 255),
+                max_x=42, font_sizes=(8, 7), bold=True,
+            )
+            bb = im_m.getbbox()
+            assert bb is not None and bb[2] <= 41, f"Cont narrow mode 0x{bo:05X} overflow: {txt!r} bbox={bb}"
+        else:
+            _, x1, _ = _draw_outlined_fit(
+                im_m, 2, 2, txt, (255, 255, 255, 255), (32, 32, 32, 255),
+                max_x=127, font_sizes=(9, 8), bold=True,
+            )
+            assert x1 <= 128, f"Cont mode 0x{bo:05X} overflow: {txt!r} ends at {x1}"
+        # Map cleanly onto palette indices 0 (trans), 1 (outline), 6 (white)
+        grid_m = [[0] * 128 for _ in range(16)]
+        pxm = im_m.load()
+        for y in range(16):
+            for x in range(128):
+                r, g, b, a = pxm[x, y]
+                if a >= 64:
+                    grid_m[y][x] = 6 if (r + g + b) > 380 else 1
+        _write_oam_idx_grid(buf, bo, mode_pieces, grid_m)
+        mode_imgs.append((txt, _grid_to_rgba(grid_m, pal_d2)))
+
+    # 3. Shared 8 Rule left-column OAM labels & 2 Dojo court pills
+    rule_imgs, dojo_imgs = patch_rule_oam_labels_and_dojos(buf, 0xBF60, 0xBFA0, 0x9D80, 0xBA60, capture=True)
+
+    # 4. Red wireless WAIT card (0xF2E0 pal, 0xF300..0x116FF, 256x72; preserve white WAIT hand icon y>=18)
+    im_wait, pal_wait = _decode_4bpp_linear(buf, 0xF2E0, 0xF300, 32, 9, transparent_zero=True)
+    dr_w = ImageDraw.Draw(im_wait)
+    dr_w.rectangle([20, 2, 235, 16], fill=pal_wait[1] + (255,))
+    _draw_text_centered_box(im_wait, 128.0, 8.5, "Selecting... Please wait.", (255, 255, 255, 255), font_size=10, bold=True)
+    buf[0xF300 : 0xF300 + 0x2400] = _encode_4bpp_linear(im_wait, pal_wait, transparent_zero=True)
+
+    # 5. Continue menu button text overlays (0x7D40 pal, leave OK/YES/NO untouched)
+    pal_7d = _pal_from_buf(buf, 0x7D40, 16)
+    btn_pieces_64x16 = [(0x000, 32, 16, 0, 0), (0x100, 32, 16, 32, 0)]
+    btn_pieces_64x32 = [(0x000, 32, 16, 0, 0), (0x200, 32, 16, 32, 0), (0x100, 32, 16, 0, 16), (0x300, 32, 16, 32, 16)]
+    btn_imgs = []
+    for bo, pieces, w, h, lines in [
+        (0x8580, btn_pieces_64x16, 64, 16, ["Settings"]),
+        (0x8780, btn_pieces_64x16, 64, 16, ["End Link"]),
+        (0x8980, btn_pieces_64x32, 64, 32, ["Return to", "Title"]),
+        (0x9180, btn_pieces_64x16, 64, 16, ["Retry"]),
+        (0x9380, btn_pieces_64x16, 64, 16, ["Change"]),
+    ]:
+        grid_b = [[0] * w for _ in range(h)]
+        # pal_7d: idx 12 is bright white (0x7FFF? Check: pal_7d[-1] is brightest white; pick brightest & darkest non-0)
+        white_idx = max(range(1, 16), key=lambda i: sum(pal_7d[i]))
+        dark_idx = min(range(1, 16), key=lambda i: sum(pal_7d[i]))
+        _draw_indexed_outlined_lines(
+            grid_b, (0, 0, w - 1, h - 1), 0, white_idx, dark_idx, lines, font_sizes=(9, 8, 7),
+        )
+        _write_oam_idx_grid(buf, bo, pieces, grid_b)
+        btn_imgs.append((f"0x{bo:04X}", _grid_to_rgba(grid_b, pal_7d)))
+
+    assert len(buf) == 71424
+    lz_out = lz10_compress(bytes(buf))
+    assert lz10_decompress(lz_out) == bytes(buf), "LzContinue2005MAP round-trip mismatch!"
+    with open(os.path.join(packed_menu, "LzContinue2005MAP.bin"), "wb") as f:
+        f.write(lz_out)
+    print(f"  LzContinue2005MAP.bin saved ({len(lz_out)}B, decomp={len(buf)}B)")
+
+    # Save 2x preview sheet for Continue/Rule
+    sh = Image.new("RGBA", (1120, 760), (20, 24, 34, 255))
+    dr = ImageDraw.Draw(sh)
+    dr.text((4, 2), "RULE PREVIEW Top Panel (256x176 @ 2x zoom, upright view)", fill=(255, 220, 120))
+    sh.alpha_composite(panel_preview.resize((512, 352), Image.Resampling.NEAREST), (4, 18))
+
+    dr.text((532, 2), "Shared Rule OAM Labels @ 2x (Teal | Red pal)", fill=(255, 220, 120))
+    yr = 18
+    for name, it, ir in rule_imgs:
+        sh.alpha_composite(it.resize((it.width * 2, it.height * 2), Image.Resampling.NEAREST), (532, yr))
+        sh.alpha_composite(ir.resize((ir.width * 2, ir.height * 2), Image.Resampling.NEAREST), (736, yr))
+        dr.text((940, yr + 8), name, fill=(180, 220, 255))
+        yr += it.height * 2 + 6
+
+    dr.text((532, yr + 4), "2 Dojo Court Pills @ 2x (Cont & Rule)", fill=(255, 220, 120))
+    for i, (txt, dim) in enumerate(dojo_imgs):
+        sh.alpha_composite(dim.resize((96, 32), Image.Resampling.NEAREST), (532 + i * 116, yr + 20))
+
+    dr.text((4, 382), "8 Row-1 Mode Strings (128x16 @ 2x zoom)", fill=(255, 220, 120))
+    for i, (txt, mim) in enumerate(mode_imgs):
+        x = 4 + (i % 2) * 260
+        y = 398 + (i // 2) * 38
+        dr.rectangle([x, y, x + 255, y + 31], fill=(20, 24, 30, 255), outline=(65, 72, 86))
+        sh.alpha_composite(mim.resize((256, 32), Image.Resampling.NEAREST), (x, y))
+
+    dr.text((4, 560), "Red Wireless WAIT Card (256x72 @ 2x zoom)", fill=(255, 220, 120))
+    sh.alpha_composite(im_wait.resize((512, 144), Image.Resampling.NEAREST), (4, 576))
+
+    dr.text((532, 560), "Continue Button Overlays @ 2x", fill=(255, 220, 120))
+    for i, (lbl, bim) in enumerate(btn_imgs):
+        x = 532 + (i % 3) * 150
+        y = 576 + (i // 3) * 80
+        dr.text((x, y), lbl, fill=(180, 200, 220))
+        dr.rectangle([x, y + 12, x + bim.width * 2, y + 12 + bim.height * 2], fill=(40, 46, 58, 255), outline=(70, 80, 96))
+        sh.alpha_composite(bim.resize((bim.width * 2, bim.height * 2), Image.Resampling.NEAREST), (x, y + 12))
+    sh.save(os.path.join(WORK, "gfx_en_continue_preview.png"))
 
 
 def translate_team_tactics_solo_maps():

@@ -725,6 +725,9 @@ def translate_option_and_rule_maps():
         cim.save(os.path.join(opt_dir, f"{name}.png"))
         rule_cards.append((name, cim))
 
+    from translate_menus import patch_rule_oam_labels_and_dojos
+    patch_rule_oam_labels_and_dojos(rule, 0xC620, 0xC660, 0xA440, 0xC120)
+
     assert len(rule) == len(rule_orig) == 180416, f"Rule2005MAP size changed: {len(rule)}"
     rule_bytes = bytes(rule)
     lz_rule = lz10_compress(rule_bytes)

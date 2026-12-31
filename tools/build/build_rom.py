@@ -46,6 +46,7 @@ EXPECTED_MENU_MAPS = [
     ("data/menu/Vs2005MAP.bin", os.path.join(WORK, "gfx_en_packed", "menu", "Vs2005MAP.bin")),
     ("data/menu/LzVs2005MAP.bin", os.path.join(WORK, "gfx_en_packed", "menu", "LzVs2005MAP.bin")),
     ("data/menu/GalleryTop2005MAP.bin", os.path.join(WORK, "gfx_en_packed", "menu", "GalleryTop2005MAP.bin")),
+    ("data/menu/LzContinue2005MAP.bin", os.path.join(WORK, "gfx_en_packed", "menu", "LzContinue2005MAP.bin")),
 ]
 EXPECTED_OVLS = (4, 5, 6)
 SAFE_OVERLAY_RAM_END = 0x02104000

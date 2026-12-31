@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORK = os.path.join(ROOT, "work")
 sys.path.insert(0, os.path.join(ROOT, "tools", "graphics"))
 
-from narc_utils import pack_narc, parse_narc, validate_narc
+from narc_utils import lz10_compress, lz10_decompress, pack_narc, parse_narc, validate_narc
 
 REAL_NARCS = [
     "data/title/title.narc",
@@ -204,6 +204,57 @@ class TestNarcRegression(unittest.TestCase):
                 repacked_mod = pack_narc(modified, orig_narc=orig)
                 validate_narc(repacked_mod, orig_narc=orig)
                 self.assertEqual(parse_narc(repacked_mod), modified)
+
+
+class TestLz10Compression(unittest.TestCase):
+    def test_lz10_roundtrip_and_vram_safety(self):
+        cases = [
+            ("empty", b""),
+            ("single", b"\x42"),
+            ("short", b"ABCDE"),
+            ("repetitive_rle", b"\xAA" * 512 + b"\x00" * 1024),
+            ("mixed", b"OPTION2005MAP" * 80 + bytes(i & 0xFF for i in range(1024))),
+            ("large_64k", (b"CrystalDrive!" * 128 + bytes((i * 73) & 0xFF for i in range(256))) * 34),
+        ]
+        for label, payload in cases:
+            with self.subTest(case=label):
+                comp = lz10_compress(payload)
+                self.assertEqual(comp[0], 0x10)
+                self.assertEqual(lz10_decompress(comp), payload)
+                # Walk compressed stream to verify VRAM-safe displacement >= 2
+                pos = 4
+                out_len = 0
+                while out_len < len(payload):
+                    flags = comp[pos]
+                    pos += 1
+                    for bit in range(8):
+                        if out_len >= len(payload):
+                            break
+                        if flags & (0x80 >> bit):
+                            b1, b2 = comp[pos], comp[pos + 1]
+                            pos += 2
+                            disp = (((b1 & 0x0F) << 8) | b2) + 1
+                            length = (b1 >> 4) + 3
+                            self.assertGreaterEqual(disp, 2, "LZ10 emitted VRAM-unsafe disp=1")
+                            out_len += length
+                        else:
+                            pos += 1
+                            out_len += 1
+
+    def test_lz10_rejects_malformed_streams(self):
+        bad_cases = [
+            ("empty", b""),
+            ("short_header", b"\x10\x01\x00"),
+            ("bad_sig", b"\x11\x00\x00\x00"),
+            ("truncated_flag", b"\x10\x04\x00\x00"),
+            ("truncated_literal", b"\x10\x04\x00\x00\x00\x41"),
+            ("truncated_backref", b"\x10\x04\x00\x00\x80\x00"),
+            ("disp_past_start", b"\x10\x05\x00\x00\x40\x41\x00\x02"),
+        ]
+        for label, bad in bad_cases:
+            with self.subTest(case=label):
+                with self.assertRaises(ValueError):
+                    lz10_decompress(bad)
 
 
 if __name__ == "__main__":

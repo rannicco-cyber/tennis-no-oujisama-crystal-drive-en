@@ -10,8 +10,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools", "graphics"))
 from extract_rom import DEFAULT_ROM, crc16_modbus, validate_source_rom
-from build_rom import EXPECTED_GFX_ARCHIVES, OUT_ROM, SAFE_OVERLAY_RAM_END, align_up
-from narc_utils import validate_narc
+from build_rom import EXPECTED_GFX_ARCHIVES, EXPECTED_MENU_MAPS, OUT_ROM, SAFE_OVERLAY_RAM_END, align_up
+from narc_utils import lz10_decompress, validate_narc
 
 WORK = os.path.join(ROOT, "work")
 TRANS = os.path.join(ROOT, "translations")
@@ -240,6 +240,49 @@ def verify(src_rom_path=DEFAULT_ROM, out_rom_path=OUT_ROM):
             else:
                 gfx_verified += 1
 
+    # 6b. Verify ALL 4 translated menu MAP binaries (+ LZ10 integrity & exact sizes)
+    menu_verified = 0
+    menu_embedded = {}
+    expected_menu_sizes = {
+        "data/menu/OPTION2005MAP.bin": 202688,
+        "data/menu/Rule2005MAP.bin": 180416,
+    }
+    for rom_path, local_path in EXPECTED_MENU_MAPS:
+        if rom_path not in fnt_map:
+            errors.append(f"Menu map path missing from ROM FNT: {rom_path}")
+            continue
+        if not os.path.isfile(local_path):
+            errors.append(f"Expected packed menu map missing locally: {local_path}")
+            continue
+        fid = fnt_map[rom_path]
+        s, e = struct.unpack_from("<II", rom, fat_off + fid * 8)
+        ss, se = struct.unpack_from("<II", src, src_fat_off + fid * 8)
+        embedded = rom[s:e]
+        original = src[ss:se]
+        expected = open(local_path, "rb").read()
+        if embedded != expected:
+            errors.append(f"Menu map mismatch for {rom_path}")
+        elif embedded == original:
+            errors.append(f"Menu map {rom_path} is unchanged from Japanese source!")
+        elif rom_path in expected_menu_sizes and len(embedded) != expected_menu_sizes[rom_path]:
+            errors.append(
+                f"Menu map size changed for {rom_path}: {len(embedded)} != {expected_menu_sizes[rom_path]}"
+            )
+        else:
+            menu_embedded[rom_path] = embedded
+            menu_verified += 1
+    for raw_path, lz_path in (
+        ("data/menu/OPTION2005MAP.bin", "data/menu/LzOPTION2005MAP.bin"),
+        ("data/menu/Rule2005MAP.bin", "data/menu/LzRule2005MAP.bin"),
+    ):
+        if raw_path in menu_embedded and lz_path in menu_embedded:
+            try:
+                decomp = lz10_decompress(menu_embedded[lz_path])
+                if decomp != menu_embedded[raw_path]:
+                    errors.append(f"LZ10 mismatch: {lz_path} does not decompress to {raw_path}")
+            except ValueError as exc:
+                errors.append(f"Invalid LZ10 stream for {lz_path}: {exc}")
+
     # 7. Round-trip verify ALL translated strings AND EVERY OVL_04 pointer reference
     d4 = ovl_map[4]
     with open(os.path.join(TRANS, "ovl04_shop.json"), "r", encoding="utf-8") as f:
@@ -291,6 +334,7 @@ def verify(src_rom_path=DEFAULT_ROM, out_rom_path=OUT_ROM):
     print(f"  FAT entries      : {len(fat_entries)} (overlaps: {overlaps})")
     print(f"  Overlays         : {ovl_len // 32}/11 bounds OK | {hook_count}/8 hooks in range | BSS zeroed")
     print(f"  Graphics inserted: {gfx_verified}/{len(EXPECTED_GFX_ARCHIVES)} exact SHA-256 match & modified")
+    print(f"  Menu maps        : {menu_verified}/{len(EXPECTED_MENU_MAPS)} exact match, modified & LZ10 verified")
     print(f"  Strings verified : OVL_04={len(j4)} ({ovl04_refs_checked} ptr refs), OVL_05={len(s5)} slots, OVL_06={len(j6['tournaments'])+len(j6['endroll'])+len(j6['stats'])}")
     print(f"  Errors           : {len(errors)}")
     for er in errors[:20]:

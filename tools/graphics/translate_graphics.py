@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools", "pydeps"))
 from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from narc_utils import parse_narc, pack_narc, decode_n2bg, rgb555_to_rgba
+from narc_utils import parse_narc, pack_narc, decode_n2bg, rgb555_to_rgba, lz10_compress, lz10_decompress
 
 WORK = os.path.join(ROOT, "work")
 EN_DIR = os.path.join(ROOT, "assets", "graphics_en")
@@ -352,8 +352,444 @@ def make_preview_sheets():
     print("Saved gfx_en_*_preview.png sheets!")
 
 
+def draw_outlined_text(img, x, y, text, color, outline_color, center_x=None, font_size=9, bold=True):
+    """Draw crisp 1px 8-neighbor outlined text using strictly bundled DejaVu Sans v2.37."""
+    font_path = FONT_BOLD if bold else FONT_REG
+    if not os.path.isfile(font_path):
+        raise FileNotFoundError(
+            f"Bundled font missing: {font_path}. "
+            "Refusing to fall back to OS fonts so builds stay reproducible."
+        )
+    key = (font_path, font_size)
+    font = _FONT_CACHE.get(key)
+    if font is None:
+        font = ImageFont.truetype(font_path, font_size)
+        _FONT_CACHE[key] = font
+    draw = ImageDraw.Draw(img)
+    if font_size <= 11:
+        draw.fontmode = "1"
+    bb = draw.textbbox((0, 0), text, font=font)
+    tw = bb[2] - bb[0]
+    tx = int(center_x - tw / 2) if center_x is not None else x
+    for dx in (-1, 0, 1):
+        for dy in (-1, 0, 1):
+            if dx != 0 or dy != 0:
+                draw.text((tx + dx, y + dy), text, font=font, fill=outline_color)
+    draw.text((tx, y), text, font=font, fill=color)
+    return tx, tx + tw
+
+
+def _pal_from_buf(buf, pal_off, count=16):
+    raw = [struct.unpack_from("<H", buf, pal_off + i * 2)[0] for i in range(count)]
+    return [rgb555_to_rgba(v, False)[:3] for v in raw]
+
+
+def _decode_4bpp_linear(buf, pal_off, tile_off, wt, ht, transparent_zero=True):
+    pal_rgb = _pal_from_buf(buf, pal_off, 16)
+    im = Image.new("RGBA", (wt * 8, ht * 8), (0, 0, 0, 0))
+    px = im.load()
+    for ti in range(wt * ht):
+        toff = tile_off + ti * 32
+        tx, ty = (ti % wt) * 8, (ti // wt) * 8
+        for r in range(8):
+            for c in range(4):
+                b = buf[toff + r * 4 + c]
+                c0, c1 = b & 0xF, (b >> 4) & 0xF
+                if c0 > 0 or not transparent_zero:
+                    px[tx + c * 2, ty + r] = pal_rgb[c0] + (255,)
+                if c1 > 0 or not transparent_zero:
+                    px[tx + c * 2 + 1, ty + r] = pal_rgb[c1] + (255,)
+    return im, pal_rgb
+
+
+def _encode_4bpp_linear(img, pal_rgb, transparent_zero=True):
+    wt, ht = img.width // 8, img.height // 8
+    px = img.load()
+    out = bytearray(wt * ht * 32)
+    for ti in range(wt * ht):
+        tx, ty = (ti % wt) * 8, (ti // wt) * 8
+        off = ti * 32
+        for r in range(8):
+            for c in range(4):
+                c0 = nearest_pal_index(px[tx + c * 2, ty + r], pal_rgb, allow_zero=not transparent_zero)
+                c1 = nearest_pal_index(px[tx + c * 2 + 1, ty + r], pal_rgb, allow_zero=not transparent_zero)
+                out[off + r * 4 + c] = (c0 & 0xF) | ((c1 & 0xF) << 4)
+    return bytes(out)
+
+
+def _decode_4bpp_tilemap(buf, pal_off, tile_off, map_off, wt=32, ht=24):
+    pal_rgb = _pal_from_buf(buf, pal_off, 16)
+    im = Image.new("RGBA", (wt * 8, ht * 8), (0, 0, 0, 0))
+    px = im.load()
+    for idx in range(wt * ht):
+        e = struct.unpack_from("<H", buf, map_off + idx * 2)[0]
+        ti, hf, vf = e & 0x3FF, bool(e & 0x400), bool(e & 0x800)
+        tx, ty = (idx % wt) * 8, (idx // wt) * 8
+        toff = tile_off + ti * 32
+        for r in range(8):
+            sr = 7 - r if vf else r
+            for c in range(8):
+                sc = 7 - c if hf else c
+                b = buf[toff + sr * 4 + (sc >> 1)]
+                ci = ((b >> 4) if (sc & 1) else b) & 0xF
+                if ci > 0:
+                    px[tx + c, ty + r] = pal_rgb[ci] + (255,)
+    return im, pal_rgb
+
+
+def _flip_tile_4bpp(tb, hf, vf):
+    out = bytearray(32)
+    for r in range(8):
+        sr = 7 - r if vf else r
+        for c in range(8):
+            sc = 7 - c if hf else c
+            b = tb[sr * 4 + (sc >> 1)]
+            ci = ((b >> 4) if (sc & 1) else b) & 0xF
+            di = r * 4 + (c >> 1)
+            if c & 1:
+                out[di] = (out[di] & 0x0F) | (ci << 4)
+            else:
+                out[di] = (out[di] & 0xF0) | ci
+    return bytes(out)
+
+
+def _encode_4bpp_tilemap_inplace(img, pal_rgb, orig_tile_len, wt=32, ht=24):
+    """Encode 4bpp tilemap with H/V-flip deduplication strictly within orig_tile_len."""
+    px = img.load()
+    tile_map = {}
+    tiles_out = bytearray()
+    scr_out = bytearray(wt * ht * 2)
+    max_tiles = orig_tile_len // 32
+
+    for ty in range(ht):
+        for tx in range(wt):
+            tb = bytearray(32)
+            for r in range(8):
+                for c in range(4):
+                    c0 = nearest_pal_index(px[tx * 8 + c * 2, ty * 8 + r], pal_rgb, allow_zero=False)
+                    c1 = nearest_pal_index(px[tx * 8 + c * 2 + 1, ty * 8 + r], pal_rgb, allow_zero=False)
+                    tb[r * 4 + c] = (c0 & 0xF) | ((c1 & 0xF) << 4)
+            tb_b = bytes(tb)
+            entry = tile_map.get(tb_b)
+            if entry is None:
+                ti = len(tiles_out) // 32
+                tiles_out.extend(tb_b)
+                entry = ti
+                # Register all 4 flip variants pointing to this tile
+                for hf, vf, flag in ((False, False, 0), (True, False, 0x400), (False, True, 0x800), (True, True, 0xC00)):
+                    key = _flip_tile_4bpp(tb_b, hf, vf)
+                    if key not in tile_map:
+                        tile_map[key] = ti | flag
+            struct.pack_into("<H", scr_out, (ty * wt + tx) * 2, entry)
+
+    n_used = len(tiles_out) // 32
+    if len(tiles_out) > orig_tile_len:
+        raise ValueError(f"Tilemap overflow: {n_used} tiles ({len(tiles_out)}B) > budget {max_tiles} tiles ({orig_tile_len}B)")
+    tiles_out.extend(b"\x00" * (orig_tile_len - len(tiles_out)))
+    return bytes(tiles_out), bytes(scr_out), n_used
+
+
+def _decode_oam_pieces(buf, pal_off, base_off, pieces, w, h):
+    """pieces: list of (rel_off, pw, ph, dx, dy)."""
+    pal_rgb = _pal_from_buf(buf, pal_off, 16)
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    px = im.load()
+    for rel_off, pw, ph, dx, dy in pieces:
+        tw, th = pw // 8, ph // 8
+        for ti in range(tw * th):
+            toff = base_off + rel_off + ti * 32
+            tx, ty = dx + (ti % tw) * 8, dy + (ti // tw) * 8
+            for r in range(8):
+                for c in range(4):
+                    b = buf[toff + r * 4 + c]
+                    c0, c1 = b & 0xF, (b >> 4) & 0xF
+                    if c0 > 0:
+                        px[tx + c * 2, ty + r] = pal_rgb[c0] + (255,)
+                    if c1 > 0:
+                        px[tx + c * 2 + 1, ty + r] = pal_rgb[c1] + (255,)
+    return im, pal_rgb
+
+
+def _encode_oam_pieces(img, pal_rgb, base_off, buf, pieces):
+    px = img.load()
+    for rel_off, pw, ph, dx, dy in pieces:
+        tw, th = pw // 8, ph // 8
+        for ti in range(tw * th):
+            toff = base_off + rel_off + ti * 32
+            tx, ty = dx + (ti % tw) * 8, dy + (ti // tw) * 8
+            for r in range(8):
+                for c in range(4):
+                    c0 = nearest_pal_index(px[tx + c * 2, ty + r], pal_rgb, allow_zero=False)
+                    c1 = nearest_pal_index(px[tx + c * 2 + 1, ty + r], pal_rgb, allow_zero=False)
+                    buf[toff + r * 4 + c] = (c0 & 0xF) | ((c1 & 0xF) << 4)
+
+
+def _draw_teal_card(buf, pal_off, tile_off, header, lines, has_graphic=True):
+    im, pal_rgb = _decode_4bpp_linear(buf, pal_off, tile_off, 32, 9, transparent_zero=True)
+    dark = pal_rgb[1] + (255,)
+    draw = ImageDraw.Draw(im)
+    # Header pill interior
+    hdr_bg = max((im.getpixel((66, 10)), im.getpixel((189, 10))), key=sum)
+    draw.rectangle([64, 6, 191, 16], fill=hdr_bg)
+    draw_bitmap_text(im, 0, 6, header, dark, center_x=128, font_size=10, bold=True)
+    if lines is not None:
+        if has_graphic:
+            # Sample corners of the right body box so old JP text never pollutes fill color
+            body_bg = max(
+                (im.getpixel((230, 29)), im.getpixel((230, 59)), im.getpixel((102, 59))),
+                key=sum,
+            )
+            draw.rectangle([98, 27, 234, 62], fill=body_bg)
+            y0 = 28 if len(lines) >= 3 else 34
+            for li, line in enumerate(lines):
+                draw_bitmap_text(im, 103, y0 + li * 11, line, dark, font_size=9, bold=False)
+        else:
+            body_bg = max(
+                (im.getpixel((188, 29)), im.getpixel((188, 59)), im.getpixel((68, 59))),
+                key=sum,
+            )
+            draw.rectangle([64, 26, 191, 62], fill=body_bg)
+            y0 = 29 if len(lines) >= 3 else 35
+            for li, line in enumerate(lines):
+                draw_bitmap_text(im, 0, y0 + li * 11, line, dark, center_x=128, font_size=9, bold=False)
+    buf[tile_off : tile_off + 0x2400] = _encode_4bpp_linear(im, pal_rgb, transparent_zero=True)
+    return im
+
+
+def translate_option_and_rule_maps():
+    """Translate Option menu, Data Clear, Unlock popups, and Rule cards strictly in-place."""
+    opt_dir = os.path.join(EN_DIR, "option")
+    packed_menu = os.path.join(PACKED_DIR, "menu")
+    os.makedirs(opt_dir, exist_ok=True)
+    os.makedirs(packed_menu, exist_ok=True)
+
+    with open(os.path.join(WORK, "fs", "data", "menu", "OPTION2005MAP.bin"), "rb") as f:
+        opt_orig = f.read()
+    opt = bytearray(opt_orig)
+
+    # 1. Six Purple Touch Screen Category Panels (32x24 4bpp tilemaps)
+    panel_specs = [
+        ("P0", 0x00000, 0x00020, 0x00AA0, "GAME LEVEL"),
+        ("P1", 0x010A0, 0x010C0, 0x01C80, "C.GAUGE SPEED"),
+        ("P2", 0x02280, 0x022A0, 0x02BC0, "SURRENDER"),
+        ("P3", 0x031C0, 0x031E0, 0x03CC0, "RACKET COUNT"),
+        ("P4", 0x042C0, 0x042E0, 0x04D40, "S.SHOT CUT-IN"),
+        ("P5", 0x2AC00, 0x2AC20, 0x2B580, "BACK LIGHT"),
+    ]
+    panel_imgs = []
+    for lbl, po, to, mo, title in panel_specs:
+        im, pal_rgb = _decode_4bpp_tilemap(opt, po, to, mo, 32, 24)
+        bar_bg = im.getpixel((200, 10))
+        ImageDraw.Draw(im).rectangle([36, 3, 218, 18], fill=bar_bg)
+        draw_bitmap_text(im, 40, 5, title, (255, 255, 255, 255), font_size=10, bold=True)
+        tiles_out, scr_out, n_used = _encode_4bpp_tilemap_inplace(im, pal_rgb, mo - to, 32, 24)
+        opt[to:mo] = tiles_out
+        opt[mo : mo + 0x600] = scr_out
+        im.save(os.path.join(opt_dir, f"panel_{lbl}.png"))
+        panel_imgs.append((lbl, im, n_used, (mo - to) // 32))
+        print(f"  Option panel {lbl}: {title!r} ({n_used}/{(mo - to) // 32} tiles)")
+
+    # 2. Red CAUTION Box (0x0E240, 80x48 split into 4 OAM pieces)
+    caution_pieces = [
+        (0 * 32, 64, 32, 0, 0),
+        (32 * 32, 64, 16, 0, 32),
+        (52 * 32, 16, 32, 64, 0),
+        (60 * 32, 16, 16, 64, 32),
+    ]
+    c_im, c_pal = _decode_oam_pieces(opt, 0x0CFA0, 0x0E240, caution_pieces, 80, 48)
+    c_red = c_im.getpixel((10, 27))
+    ImageDraw.Draw(c_im).rectangle([5, 19, 71, 26], fill=c_red)
+    draw_outlined_text(c_im, 0, 18, "DATA CLEAR", (255, 255, 255, 255), (32, 32, 32, 255), center_x=38, font_size=8, bold=True)
+    _encode_oam_pieces(c_im, c_pal, 0x0E240, opt, caution_pieces)
+    c_im.save(os.path.join(opt_dir, "caution_box.png"))
+
+    # 3. 15 Choice Button Labels (112x16 split into 4 OAM pieces; keep left sprites intact)
+    btn_pieces = [
+        (0x000, 16, 16, 0, 0),
+        (0x080, 32, 16, 16, 0),
+        (0x180, 32, 16, 48, 0),
+        (0x280, 32, 16, 80, 0),
+    ]
+    btn_specs = [
+        ("GL0", 0x0EA40, 0x0EA60, 52, ":Beginner"),
+        ("GL1", 0x0EA40, 0x0EDE0, 53, ":Medium"),
+        ("GL2", 0x0EA40, 0x0F160, 48, ":Advanced"),
+        ("CG0", 0x0EA40, 0x0F4E0, 53, ":1x Speed"),
+        ("CG1", 0x0EA40, 0x0F860, 53, ":2x Speed"),
+        ("CG2", 0x0EA40, 0x0FBE0, 45, ":Max Speed"),
+        ("SU0", 0x0EA40, 0x0FF60, 45, ":Allow"),
+        ("SU1", 0x0EA40, 0x102E0, 45, ":Disabled"),
+        ("RK0", 0x10660, 0x10680, 30, "Racket"),
+        ("RK1", 0x10660, 0x10A00, 30, "Rackets"),
+        ("RK2", 0x10660, 0x10D80, 30, "Rackets"),
+        ("RK3", 0x10660, 0x11100, 30, "Rackets"),
+        ("RK4", 0x10660, 0x11480, 30, "Rackets"),
+        ("SC0", 0x10660, 0x11800, 45, ":Cut-in On"),
+        ("SC1", 0x10660, 0x11B80, 45, ":Cut-in Off"),
+    ]
+    btn_imgs = []
+    for lbl, po, bo, cut_x, text in btn_specs:
+        bim, bpal = _decode_oam_pieces(opt, po, bo, btn_pieces, 112, 16)
+        ImageDraw.Draw(bim).rectangle([cut_x, 0, 111, 15], fill=(0, 0, 0, 0))
+        x0, x1 = draw_outlined_text(bim, cut_x + 1, 3, text, (255, 255, 255, 255), (0, 0, 0, 255), font_size=9, bold=True)
+        if x1 > 111:
+            # Retry with slightly smaller font so label never clips at right edge
+            bim, bpal = _decode_oam_pieces(opt, po, bo, btn_pieces, 112, 16)
+            ImageDraw.Draw(bim).rectangle([cut_x, 0, 111, 15], fill=(0, 0, 0, 0))
+            x0, x1 = draw_outlined_text(bim, cut_x + 1, 4, text, (255, 255, 255, 255), (0, 0, 0, 255), font_size=8, bold=True)
+        assert x1 <= 112, f"Button {lbl} text overflow: {text!r} ends at {x1}"
+        _encode_oam_pieces(bim, bpal, bo, opt, btn_pieces)
+        btn_imgs.append((lbl, bim))
+        bim.save(os.path.join(opt_dir, f"btn_{lbl}.png"))
+
+    # 4. Data Clear Screens & Top Boxes (linear 4bpp)
+    dc0, dc0_pal = _decode_4bpp_linear(opt, 0x06220, 0x06240, 32, 9, transparent_zero=True)
+    dark_red = dc0_pal[1] + (255,)
+    d0 = ImageDraw.Draw(dc0)
+    d0.rectangle([85, 6, 187, 16], fill=dc0.getpixel((175, 10)))
+    draw_bitmap_text(dc0, 0, 6, "DATA CLEAR", dark_red, center_x=136, font_size=10, bold=True)
+    warn_bg = max((dc0.getpixel((28, 22)), dc0.getpixel((226, 22)), dc0.getpixel((28, 34))), key=sum)
+    d0.rectangle([28, 20, 227, 36], fill=warn_bg)
+    draw_bitmap_text(dc0, 0, 22, "WARNING!", dark_red, center_x=128, font_size=11, bold=True)
+    dc0_body_bg = max((dc0.getpixel((28, 42)), dc0.getpixel((226, 42)), dc0.getpixel((28, 60))), key=sum)
+    d0.rectangle([28, 39, 227, 62], fill=dc0_body_bg)
+    draw_bitmap_text(dc0, 0, 41, "All saved data will be erased.", dark_red, center_x=128, font_size=9, bold=False)
+    draw_bitmap_text(dc0, 0, 51, "Are you sure?", dark_red, center_x=128, font_size=9, bold=False)
+    opt[0x06240 : 0x06240 + 0x2400] = _encode_4bpp_linear(dc0, dc0_pal, transparent_zero=True)
+    dc0.save(os.path.join(opt_dir, "dc0_confirm.png"))
+
+    dc1, dc1_pal = _decode_4bpp_linear(opt, 0x08640, 0x08660, 32, 9, transparent_zero=True)
+    dark_red1 = dc1_pal[1] + (255,)
+    d1 = ImageDraw.Draw(dc1)
+    d1.rectangle([85, 6, 191, 16], fill=dc1.getpixel((182, 10)))
+    draw_bitmap_text(dc1, 0, 6, "DATA CLEARED", dark_red1, center_x=138, font_size=10, bold=True)
+    d1.rectangle([30, 22, 226, 60], fill=dc1.getpixel((30, 40)))
+    draw_bitmap_text(dc1, 0, 36, "All saved data has been erased.", dark_red1, center_x=128, font_size=9, bold=False)
+    opt[0x08660 : 0x08660 + 0x2400] = _encode_4bpp_linear(dc1, dc1_pal, transparent_zero=True)
+    dc1.save(os.path.join(opt_dir, "dc1_done.png"))
+
+    aa, aa_pal = _decode_4bpp_linear(opt, 0x0AA60, 0x0AA80, 17, 8, transparent_zero=True)
+    ImageDraw.Draw(aa).rectangle([12, 22, 123, 35], fill=aa.getpixel((14, 24)))
+    draw_outlined_text(aa, 0, 24, "DATA CLEAR", (255, 255, 255, 255), (0, 0, 0, 255), center_x=68, font_size=9, bold=True)
+    opt[0x0AA80 : 0x0AA80 + 17 * 8 * 32] = _encode_4bpp_linear(aa, aa_pal, transparent_zero=True)
+    aa.save(os.path.join(opt_dir, "dc_top_confirm.png"))
+
+    bb, bb_pal = _decode_4bpp_linear(opt, 0x0BB80, 0x0BBA0, 17, 8, transparent_zero=True)
+    ImageDraw.Draw(bb).rectangle([12, 22, 123, 39], fill=bb.getpixel((14, 30)))
+    draw_outlined_text(bb, 0, 26, "DATA CLEARED", (255, 255, 255, 255), (0, 0, 0, 255), center_x=68, font_size=9, bold=True)
+    opt[0x0BBA0 : 0x0BBA0 + 17 * 8 * 32] = _encode_4bpp_linear(bb, bb_pal, transparent_zero=True)
+    bb.save(os.path.join(opt_dir, "dc_top_done.png"))
+
+    # 5. Five Teal 256x72 Cards inside OPTION2005MAP.bin
+    opt_teal_specs = [
+        ("adj_game_level", 0x1B2A0, "GAME LEVEL", ["Sets the difficulty", "level during gameplay."], True),
+        ("adj_back_light", 0x1D6C0, "BACK LIGHT", ["Changes the screen", "backlight setting."], True),
+        ("unlock_char",    0x14640, "NEW CHARACTER", ["A new character", "has been unlocked!"], False),
+        ("unlock_coach",   0x16A60, "NEW COACH", ["A new coach", "has been unlocked!"], False),
+        ("unlock_team",    0x18E80, "NEW TEAM", ["A new team", "has been unlocked!"], False),
+    ]
+    opt_cards = []
+    for name, off, hdr, lines, has_gfx in opt_teal_specs:
+        cim = _draw_teal_card(opt, off, off + 0x20, hdr, lines, has_gfx)
+        cim.save(os.path.join(opt_dir, f"{name}.png"))
+        opt_cards.append((name, cim))
+
+    assert len(opt) == len(opt_orig) == 202688, f"OPTION2005MAP size changed: {len(opt)}"
+    opt_bytes = bytes(opt)
+    lz_opt = lz10_compress(opt_bytes)
+    assert lz10_decompress(lz_opt) == opt_bytes, "LzOPTION2005MAP round-trip mismatch!"
+    with open(os.path.join(packed_menu, "OPTION2005MAP.bin"), "wb") as f:
+        f.write(opt_bytes)
+    with open(os.path.join(packed_menu, "LzOPTION2005MAP.bin"), "wb") as f:
+        f.write(lz_opt)
+    print(f"  OPTION2005MAP.bin saved ({len(opt_bytes)}B) + LzOPTION2005MAP.bin ({len(lz_opt)}B)")
+
+    # 6. Eight Teal 256x72 Cards inside Rule2005MAP.bin (+ LzRule2005MAP.bin)
+    with open(os.path.join(WORK, "fs", "data", "menu", "Rule2005MAP.bin"), "rb") as f:
+        rule_orig = f.read()
+    rule = bytearray(rule_orig)
+
+    rule_teal_specs = [
+        ("rule_games",     0x11F00, "GAMES TO WIN", ["Changes the number of", "games per set."], True),
+        ("rule_sets",      0x14320, "SETS TO WIN", ["Changes the number of", "sets per match."], True),
+        ("rule_cgauge",    0x16740, "C.GAUGE SPEED", ["Changes how fast the", "C-Gauge fills up."], True),
+        ("rule_cutin",     0x18B60, "S.SHOT CUT-IN", ["Toggles special shot", "cut-in graphics on", "or off."], True),
+        ("rule_surrender", 0x1AF80, "SURRENDER", ["Changes the R.K.O.", "match victory rule."], True),
+        ("rule_racket",    0x1D3A0, "RACKET COUNT", ["Racket limit per match.", "Losing all rackets", "results in a loss."], True),
+        ("rule_court",     0x1F7C0, "COURT TYPE", None, True),
+        ("rule_confirm",   0x21BE0, "CONFIRM", ["Confirm rule and court", "settings and continue", "to the next screen."], False),
+    ]
+    rule_cards = []
+    for name, off, hdr, lines, has_gfx in rule_teal_specs:
+        cim = _draw_teal_card(rule, off, off + 0x20, hdr, lines, has_gfx)
+        cim.save(os.path.join(opt_dir, f"{name}.png"))
+        rule_cards.append((name, cim))
+
+    assert len(rule) == len(rule_orig) == 180416, f"Rule2005MAP size changed: {len(rule)}"
+    rule_bytes = bytes(rule)
+    lz_rule = lz10_compress(rule_bytes)
+    assert lz10_decompress(lz_rule) == rule_bytes, "LzRule2005MAP round-trip mismatch!"
+    with open(os.path.join(packed_menu, "Rule2005MAP.bin"), "wb") as f:
+        f.write(rule_bytes)
+    with open(os.path.join(packed_menu, "LzRule2005MAP.bin"), "wb") as f:
+        f.write(lz_rule)
+    print(f"  Rule2005MAP.bin saved ({len(rule_bytes)}B) + LzRule2005MAP.bin ({len(lz_rule)}B)")
+
+    # Preview sheets for visual inspection
+    os_sheet = Image.new("RGBA", (264 * 3, 206 * 2 + 210 + 185), (20, 24, 34, 255))
+    dr_o = ImageDraw.Draw(os_sheet)
+    for i, (lbl, im, used, cap) in enumerate(panel_imgs):
+        x, y = (i % 3) * 264 + 4, (i // 3) * 206 + 14
+        dr_o.text((x, y - 12), f"{lbl} ({used}/{cap}t)", fill=(220, 220, 220))
+        os_sheet.alpha_composite(im, (x, y))
+    y_mid = 206 * 2 + 6
+    dr_o.text((4, y_mid), "CAUTION + DC Top Boxes + Choice Buttons", fill=(255, 220, 120))
+    os_sheet.alpha_composite(c_im, (4, y_mid + 16))
+    os_sheet.alpha_composite(aa, (92, y_mid + 16))
+    os_sheet.alpha_composite(bb, (236, y_mid + 16))
+    os_sheet.alpha_composite(dc0, (4, y_mid + 92))
+    os_sheet.alpha_composite(dc1, (4, y_mid + 170 - 6))
+    # Wait: put dc1 beside dc0 (x=268) and place buttons cleanly at x=536? 15 buttons in 2 cols need ~320px -> widen sheet or stack dc0/dc1 at left!
+    os_sheet = Image.new("RGBA", (860, 206 * 2 + 240 + 185), (20, 24, 34, 255))
+    dr_o = ImageDraw.Draw(os_sheet)
+    for i, (lbl, im, used, cap) in enumerate(panel_imgs):
+        x, y = (i % 3) * 264 + 4, (i // 3) * 206 + 14
+        dr_o.text((x, y - 12), f"{lbl} ({used}/{cap}t)", fill=(220, 220, 220))
+        os_sheet.alpha_composite(im, (x, y))
+    dr_o.text((4, y_mid), "CAUTION + DC Top Boxes + DC Screens", fill=(255, 220, 120))
+    os_sheet.alpha_composite(c_im, (4, y_mid + 16))
+    os_sheet.alpha_composite(aa, (92, y_mid + 16))
+    os_sheet.alpha_composite(bb, (236, y_mid + 16))
+    os_sheet.alpha_composite(dc0, (4, y_mid + 90))
+    os_sheet.alpha_composite(dc1, (268, y_mid + 90))
+    dr_o.text((536, y_mid), "15 Choice Buttons", fill=(200, 220, 255))
+    for i, (lbl, bim) in enumerate(btn_imgs):
+        bx = 536 + (i // 8) * 158
+        by = y_mid + 16 + (i % 8) * 20
+        dr_o.text((bx, by + 2), lbl, fill=(200, 220, 255))
+        os_sheet.alpha_composite(bim, (bx + 26, by))
+    y_cards = y_mid + 190
+    for i, (name, cim) in enumerate(opt_cards):
+        cx = (i % 3) * 264 + 4
+        cy = y_cards + (i // 3) * 88 + 12
+        dr_o.text((cx, cy - 11), name, fill=(180, 230, 210))
+        os_sheet.alpha_composite(cim, (cx, cy))
+    os_sheet.save(os.path.join(WORK, "gfx_en_option_preview.png"))
+
+    rs = Image.new("RGBA", (264 * 2, 92 * 4 + 8), (20, 24, 34, 255))
+    dr_r = ImageDraw.Draw(rs)
+    for i, (name, cim) in enumerate(rule_cards):
+        rx = (i % 2) * 264 + 4
+        ry = (i // 2) * 92 + 14
+        dr_r.text((rx, ry - 12), name, fill=(180, 230, 210))
+        rs.alpha_composite(cim, (rx, ry))
+    rs.save(os.path.join(WORK, "gfx_en_rule_preview.png"))
+    print("Saved gfx_en_option_preview.png and gfx_en_rule_preview.png!")
+
+
 if __name__ == "__main__":
     translate_shop_dialogs()
     translate_title_narc()
     translate_wlink_narc()
+    translate_option_and_rule_maps()
     make_preview_sheets()

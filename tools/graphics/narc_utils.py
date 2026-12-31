@@ -190,3 +190,112 @@ def decode_n2bg(data, is_8bpp=None):
         "map_off": map_off, "map_len": map_len,
         "is_8bpp": is_8bpp, "max_t": max_t,
     }
+
+
+def lz10_decompress(src):
+    """Decompress Nintendo DS Type-0x10 LZ77 (LZ10) data."""
+    if len(src) < 4:
+        raise ValueError(f"LZ10 stream too short: {len(src)} bytes")
+    if src[0] != 0x10:
+        raise ValueError(f"Invalid LZ10 signature: 0x{src[0]:02X} (expected 0x10)")
+    dlen = src[1] | (src[2] << 8) | (src[3] << 16)
+    out = bytearray()
+    pos = 4
+    while len(out) < dlen:
+        if pos >= len(src):
+            raise ValueError(f"Truncated LZ10 flag byte at offset 0x{pos:X} ({len(out)}/{dlen})")
+        flags = src[pos]
+        pos += 1
+        for bit in range(8):
+            if len(out) >= dlen:
+                break
+            if flags & (0x80 >> bit):
+                if pos + 2 > len(src):
+                    raise ValueError(f"Truncated LZ10 back-reference at offset 0x{pos:X}")
+                b1 = src[pos]
+                b2 = src[pos + 1]
+                pos += 2
+                disp = (((b1 & 0x0F) << 8) | b2) + 1
+                length = (b1 >> 4) + 3
+                if disp > len(out):
+                    raise ValueError(
+                        f"Invalid LZ10 displacement {disp} > output length {len(out)}"
+                    )
+                for _ in range(length):
+                    out.append(out[-disp])
+            else:
+                if pos >= len(src):
+                    raise ValueError(f"Truncated LZ10 literal at offset 0x{pos:X}")
+                out.append(src[pos])
+                pos += 1
+    if len(out) != dlen:
+        raise ValueError(f"LZ10 decompressed length mismatch: got {len(out)}, expected {dlen}")
+    return bytes(out)
+
+
+def lz10_compress(raw):
+    """VRAM-safe (disp >= 2) hash-chain NDS Type-0x10 LZ77 (LZ10) compressor."""
+    n = len(raw)
+    if n >= (1 << 24):
+        raise ValueError(f"Input too large for LZ10 24-bit header: {n} bytes")
+    out = bytearray(struct.pack("<I", 0x10 | (n << 8)))
+    if n == 0:
+        return bytes(out)
+
+    head = {}
+    prev = [-1] * n
+    pos = 0
+    max_chain = 64
+
+    def insert_pos(i):
+        if i + 3 <= n:
+            key = (raw[i] << 16) | (raw[i + 1] << 8) | raw[i + 2]
+            prev[i] = head.get(key, -1)
+            head[key] = i
+
+    while pos < n:
+        flag_idx = len(out)
+        out.append(0)
+        flags = 0
+        for bit in range(8):
+            if pos >= n:
+                break
+            best_len = 0
+            best_disp = 0
+            if pos + 3 <= n:
+                key = (raw[pos] << 16) | (raw[pos + 1] << 8) | raw[pos + 2]
+                cand = head.get(key, -1)
+                steps = 0
+                min_cand = max(0, pos - 4096)
+                limit = min(18, n - pos)
+                while cand >= min_cand and steps < max_chain:
+                    disp = pos - cand
+                    # VRAM-safe: NDS VRAM 16-bit write limitation requires disp >= 2
+                    if disp >= 2:
+                        ml = 0
+                        while ml < limit and raw[cand + ml] == raw[pos + ml]:
+                            ml += 1
+                        if ml > best_len:
+                            best_len = ml
+                            best_disp = disp
+                            if ml == limit:
+                                break
+                    cand = prev[cand]
+                    steps += 1
+
+            if best_len >= 3:
+                flags |= (0x80 >> bit)
+                enc_len = best_len - 3
+                enc_disp = best_disp - 1
+                out.append((enc_len << 4) | ((enc_disp >> 8) & 0x0F))
+                out.append(enc_disp & 0xFF)
+                for k in range(best_len):
+                    insert_pos(pos + k)
+                pos += best_len
+            else:
+                out.append(raw[pos])
+                insert_pos(pos)
+                pos += 1
+        out[flag_idx] = flags
+
+    return bytes(out)

@@ -27,6 +27,12 @@ EXPECTED_GFX_ARCHIVES = [
     ("data/shop/WC.narc", os.path.join(WORK, "gfx_en_packed", "shop", "WC.narc")),
     ("data/shop/YES.narc", os.path.join(WORK, "gfx_en_packed", "shop", "YES.narc")),
 ]
+EXPECTED_MENU_MAPS = [
+    ("data/menu/OPTION2005MAP.bin", os.path.join(WORK, "gfx_en_packed", "menu", "OPTION2005MAP.bin")),
+    ("data/menu/LzOPTION2005MAP.bin", os.path.join(WORK, "gfx_en_packed", "menu", "LzOPTION2005MAP.bin")),
+    ("data/menu/Rule2005MAP.bin", os.path.join(WORK, "gfx_en_packed", "menu", "Rule2005MAP.bin")),
+    ("data/menu/LzRule2005MAP.bin", os.path.join(WORK, "gfx_en_packed", "menu", "LzRule2005MAP.bin")),
+]
 EXPECTED_OVLS = (4, 5, 6)
 SAFE_OVERLAY_RAM_END = 0x02104000
 
@@ -52,7 +58,7 @@ def build_rom(src_rom_path=DEFAULT_ROM, out_rom_path=OUT_ROM):
         p = os.path.join(WORK, f"ovl_{oid:02d}_patched.bin")
         if not os.path.isfile(p):
             missing.append(p)
-    for _, local_path in EXPECTED_GFX_ARCHIVES:
+    for _, local_path in EXPECTED_GFX_ARCHIVES + EXPECTED_MENU_MAPS:
         if not os.path.isfile(local_path):
             missing.append(local_path)
     if missing:
@@ -131,9 +137,9 @@ def build_rom(src_rom_path=DEFAULT_ROM, out_rom_path=OUT_ROM):
         if end_ram > SAFE_OVERLAY_RAM_END:
             raise ValueError(f"OVL_{oid:02d} overflows safe RAM bound: 0x{end_ram:08X}")
 
-    # 3. Patched UI graphics NARCs (all mandatory)
+    # 3. Patched UI graphics NARCs & menu MAP binaries (all mandatory)
     file_to_fid = {entry["path"]: entry["fid"] for entry in meta["files"]}
-    for rom_path, local_path in EXPECTED_GFX_ARCHIVES:
+    for rom_path, local_path in EXPECTED_GFX_ARCHIVES + EXPECTED_MENU_MAPS:
         with open(local_path, "rb") as f:
             gdata = f.read()
         replace_fat_file(file_to_fid[rom_path], gdata, rom_path)

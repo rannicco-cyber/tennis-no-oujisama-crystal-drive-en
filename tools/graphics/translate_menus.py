@@ -531,13 +531,15 @@ def _translate_mode_map(packed_menu):
     # 3. 45 Mode & Tournament List Sprites (128x16 = 4 x 32x16, stride 0x400)
     list_pieces = [(0x000, 32, 16, 0, 0), (0x100, 32, 16, 32, 0), (0x200, 32, 16, 64, 0), (0x300, 32, 16, 96, 0)]
     list_groups = [
-        (0x18BC0, ["Official Match", "Practice Match", "Singles", "Doubles", "TR Singles", "SV Singles", "MIX Match", "Wireless VS"]),
+        (0x18BC0, ["Official", "Practice", "Singles", "Doubles", "TR Singles", "SV Singles", "Mix Match", "Wireless"]),
         (0x1AC00, ["Seigaku Ranking", "Tokyo Pref. Singles", "Kanto Singles", "Nationals Singles", "Jr. Select Tourney", "Top of Lefty", "Open Cup Singles", "Baku-Tei Fest: Solo"]),
         (0x1CC40, ["Ultimate Singles", "Iron Plate 1", "Maximum Overkill S", None, "Tokyo Pref. Doubles", "Kanto Doubles", "Nationals Doubles", "Open Cup Doubles"]),
         (0x1EC80, ["Baku-Tei Fest: Pair", "Ultimate Doubles", "Side by Side", "Iron Plate 2", "Maximum Overkill D", "T-1 Tournament", "R-1 Tournament", "U-1 Tournament", "I-1 Tournament", "M-1 Tournament", "King of Strokers"]),
         (0x218C0, ["Spirit of Hardcore", "Iron Plate 3", "Tokyo Pref. Team", "Kanto Team", "Nationals Team", "Open Cup Teams", "Baku-Tei Fest: Team", "Ultimate Teams"]),
         (0x23900, ["Iron Plate 4", "No Data"]),
     ]
+    # Left-slot mode labels in the FORMAT bar share a 41px slot before Sprite 2 begins
+    narrow_mode_offsets = {0x18C00, 0x19000, 0x1A800}
     list_imgs = []
     for po, labels in list_groups:
         for k, txt in enumerate(labels):
@@ -545,11 +547,21 @@ def _translate_mode_map(packed_menu):
             im, pal_rgb = _decode_oam_pieces(buf, po, bo, list_pieces, 128, 16)
             if txt is not None:
                 ImageDraw.Draw(im).rectangle([0, 0, 127, 15], fill=(0, 0, 0, 0))
-                _, x1, _ = _draw_outlined_fit(
-                    im, 2, 2, txt, (255, 255, 255, 255), (0, 0, 0, 255),
-                    max_x=127, font_sizes=(9, 8), bold=True,
-                )
-                assert x1 <= 128, f"Mode list sprite 0x{bo:05X} overflow: {txt!r} ends at {x1}"
+                if bo in narrow_mode_offsets:
+                    _, _, _ = _draw_outlined_fit(
+                        im, 1, 2, txt, (255, 255, 255, 255), (0, 0, 0, 255),
+                        max_x=40, font_sizes=(9, 8), bold=True,
+                    )
+                    bb = im.getbbox()
+                    assert bb is not None and bb[2] <= 41, (
+                        f"Narrow mode sprite 0x{bo:05X} overflow: {txt!r} bbox={bb} (> 41px)"
+                    )
+                else:
+                    _, x1, _ = _draw_outlined_fit(
+                        im, 2, 2, txt, (255, 255, 255, 255), (0, 0, 0, 255),
+                        max_x=127, font_sizes=(9, 8), bold=True,
+                    )
+                    assert x1 <= 128, f"Mode list sprite 0x{bo:05X} overflow: {txt!r} ends at {x1}"
                 _encode_oam_pieces(im, pal_rgb, bo, buf, list_pieces)
             list_imgs.append((f"0x{bo:05X}", im))
 
@@ -696,6 +708,59 @@ def _translate_mode_map(packed_menu):
     shc.save(os.path.join(WORK, "gfx_en_mode_cards_preview.png"))
 
 
+CHAR_NAME_GROUPS = [
+    (0x0000, ["R. Echizen", "K. Tezuka", "S. Inui", "K. Tachibana", "H. Mizuki", "T. Dan", "K. Atobe"]),
+    (0x0E20, ["K. Aoi", "G. Sanada", "A. Tachibana", "T. Sakaki", "N. Echizen", "Smith"]),
+    (0x1A40, ["Sumire R.", "Ojii", "M. Banda", "Y. Yamato", "S. Yukimura"]),
+    (0x2460, ["R. Echizen", "K. Kaido", "T. Momoshiro", "T. Kawamura", "E. Kikumaru", "S. Oishi", "S. Fuji", "K. Tezuka", "S. Inui"]),
+    (0x3680, ["A. Kamio", "S. Ibu", "T. Ishida", "M. Sakurai", "K. Tachibana"]),
+    (0x40A0, ["Y. Akazawa", "A. Kisarazu", "S. Yanagisawa", "Y. Fuji", "H. Mizuki", "I. Kaneda"]),
+    (0x4CC0, ["K. Sengoku", "J. Akutsu", "T. Dan", "K. Minami", "M. Higashikata", "T. Muromachi"]),
+    (0x58E0, ["K. Atobe", "M. Kabaji", "G. Mukahi", "Y. Oshitari", "R. Shishido", "C. Otori", "J. Akutagawa", "W. Hiyoshi", "H. Taki"]),
+    (0x6B00, ["H. Amane", "H. Kurobane", "K. Aoi", "K. Saeki", "M. Itsuki", "R. Kisarazu"]),
+    (0x7720, ["A. Kirihara", "G. Sanada", "R. Yanagi", "J. Kuwahara", "H. Yagyu", "B. Marui", "M. Nio"]),
+    (0x8540, ["A. Tachibana", "Sakuno R.", "R. Takeuchi", "N. Echizen", "T. Sakaki", "Smith", "M. Fukushi", "Y. Kiraku"]),
+]
+
+
+def _translate_74_char_names(buf, base_pal_off, capture=False):
+    pieces = [(0x000, 32, 16, 0, 0), (0x100, 32, 16, 32, 0)]
+    captured = []
+    for rel_po, names in CHAR_NAME_GROUPS:
+        po = base_pal_off + rel_po
+        pal_u16 = struct.unpack_from("<16H", buf, po)
+        assert pal_u16[0] == 0x76A0 and pal_u16[4] == 0x7FFF, (
+            f"Unexpected char-name palette @ 0x{po:05X}: {[hex(v) for v in pal_u16[:8]]}"
+        )
+        for k, txt in enumerate(names):
+            bo = po + 0x20 + k * 0x200
+            im, pal_rgb = _decode_oam_pieces(buf, po, bo, pieces, 64, 16)
+            dr = ImageDraw.Draw(im)
+            dr.rectangle([0, 0, 63, 15], fill=(0, 0, 0, 0))
+            tw8 = _measure_text(txt, 8, bold=True)
+            chosen_fs = 8 if (tw8 + 4 <= 64) else 7
+            font = _get_font(chosen_fs, bold=True)
+            dr.fontmode = "1"
+            bb = dr.textbbox((0, 0), txt, font=font)
+            tw = bb[2] - bb[0]
+            # Left-aligned matching original JP sprites; tighten to x=1 for tight widths
+            tx = (1 if (tw + 2 > 61) else 2) - bb[0]
+            ty = round(8.0 - (bb[1] + bb[3]) / 2.0)
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    if dx != 0 or dy != 0:
+                        dr.text((tx + dx, ty + dy), txt, font=font, fill=(0, 0, 0, 255))
+            dr.text((tx, ty), txt, font=font, fill=(255, 255, 255, 255))
+            im_bb = im.getbbox()
+            assert im_bb is not None and im_bb[0] >= 0 and im_bb[2] <= 64, (
+                f"Char sprite 0x{bo:05X} overflow: {txt!r} fs={chosen_fs} bbox={im_bb}"
+            )
+            _encode_oam_pieces(im, pal_rgb, bo, buf, pieces)
+            if capture:
+                captured.append((txt, im))
+    return captured
+
+
 def _translate_intrude_buttons(packed_menu):
     # 1. MenuINTO2005MAP.bin (4 x 64x64 tiled buttons at 0x00020..0x01820)
     with open(os.path.join(WORK, "fs", "data", "menu", "MenuINTO2005MAP.bin"), "rb") as f:
@@ -728,10 +793,34 @@ def _translate_intrude_buttons(packed_menu):
         dr.rectangle([42, 27, 52, 36], fill=bg)
         _encode_oam_pieces(im, pal_rgb, bo, all_b, [(0, 64, 64, 0, 0)])
         all_imgs.append((f"ALL{idx}", im))
+    # Also translate all 74 character/coach name sprites inside ALL2005MAP.bin (0x23140..0x2C6A0)
+    char_imgs = _translate_74_char_names(all_b, 0x23140, capture=True)
     assert len(all_b) == len(all_orig) == 314464
     with open(os.path.join(packed_menu, "ALL2005MAP.bin"), "wb") as f:
         f.write(all_b)
-    print(f"  ALL2005MAP.bin saved ({len(all_b)}B)")
+    print(f"  ALL2005MAP.bin saved ({len(all_b)}B, incl. 74 char names)")
+
+    # Save dedicated 2x-zoomed preview sheet for all 74 character/coach names
+    sh_ch = Image.new("RGBA", (184 * 4, 22 * 19 + 20), (20, 24, 34, 255))
+    dr_ch = ImageDraw.Draw(sh_ch)
+    dr_ch.text((4, 2), "74 Character & Coach Name Sprites (64x16, 1x left + 1px outline)", fill=(255, 220, 120))
+    for i, (txt, cim) in enumerate(char_imgs):
+        x, y = (i // 19) * 184 + 4, 18 + (i % 19) * 22
+        dr_ch.text((x, y + 3), f"{i:02d}", fill=(180, 200, 220))
+        dr_ch.rectangle([x + 19, y - 1, x + 84, y + 16], outline=(50, 60, 80))
+        sh_ch.alpha_composite(cim, (x + 20, y))
+        dr_ch.text((x + 88, y + 3), txt, fill=(210, 220, 235))
+    sh_ch.save(os.path.join(WORK, "gfx_en_char_names_preview.png"))
+
+    # GalleryTop2005MAP.bin shares the exact same 74 char-name block at 0x26840
+    with open(os.path.join(WORK, "fs", "data", "menu", "GalleryTop2005MAP.bin"), "rb") as f:
+        gal_orig = f.read()
+    gal_b = bytearray(gal_orig)
+    assert len(gal_b) == 268352
+    _translate_74_char_names(gal_b, 0x26840)
+    with open(os.path.join(packed_menu, "GalleryTop2005MAP.bin"), "wb") as f:
+        f.write(gal_b)
+    print(f"  GalleryTop2005MAP.bin saved ({len(gal_b)}B, 74 char names)")
     return into_imgs, all_imgs
 
 
@@ -852,17 +941,19 @@ def _translate_team_and_sibling_maps(packed_menu, into_imgs, all_imgs):
         f.write(ne_raw_buf)
     print(f"  NameEntry2005MAP.bin (388000B) + LzNameEntry2005MAP.bin ({len(lz_ne_out)}B)")
 
-    # Sibling MAP files containing the exact same 48 team-name sprite block
+    # Sibling MAP files containing the 48 team-name sprite block (plus 74 char names in Vs/LzVs)
     siblings = [
-        ("GroupSelect2005MAP.bin", "LzGroupSelect2005MAP.bin", 0x2C320, 230336),
-        ("Score2005MAP.bin",       "LzScore2005MAP.bin",       0x63500, 456096),
-        ("Vs2005MAP.bin",          None,                       0x783C0, 541792),
+        ("GroupSelect2005MAP.bin", "LzGroupSelect2005MAP.bin", 0x2C320, None,    230336),
+        ("Score2005MAP.bin",       "LzScore2005MAP.bin",       0x63500, None,    456096),
+        ("Vs2005MAP.bin",          "LzVs2005MAP.bin",          0x783C0, 0x6BF60, 541792),
     ]
-    for raw_fn, lz_fn, base_po, exp_sz in siblings:
+    for raw_fn, lz_fn, base_po, char_po, exp_sz in siblings:
         with open(os.path.join(WORK, "fs", "data", "menu", raw_fn), "rb") as f:
             raw_buf = bytearray(f.read())
         assert len(raw_buf) == exp_sz, f"{raw_fn} size mismatch: {len(raw_buf)}"
         _translate_48_team_names(raw_buf, base_po)
+        if char_po is not None:
+            _translate_74_char_names(raw_buf, char_po)
         with open(os.path.join(packed_menu, raw_fn), "wb") as f:
             f.write(raw_buf)
         if lz_fn is not None:
@@ -870,6 +961,8 @@ def _translate_team_and_sibling_maps(packed_menu, into_imgs, all_imgs):
                 lz_buf = bytearray(lz10_decompress(f.read()))
             assert len(lz_buf) == exp_sz, f"{lz_fn} decomp size mismatch: {len(lz_buf)}"
             _translate_48_team_names(lz_buf, base_po)
+            if char_po is not None:
+                _translate_74_char_names(lz_buf, char_po)
             lz_out = lz10_compress(bytes(lz_buf))
             assert lz10_decompress(lz_out) == bytes(lz_buf)
             with open(os.path.join(packed_menu, lz_fn), "wb") as f:

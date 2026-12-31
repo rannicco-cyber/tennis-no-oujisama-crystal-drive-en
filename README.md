@@ -1,31 +1,31 @@
-# The Prince of Tennis 2005: Crystal Drive (NDS) — English Translation (`v0.2.2`)
+# The Prince of Tennis 2005: Crystal Drive (NDS) — English Translation (`v0.3`)
 
 > **Important Disclaimers**
 > - **AI has been used** in the creation of this translation, reverse-engineering tooling, VWF/marquee patches, and graphics scripts.
-> - **Does not necessarily represent source completely.** This is an early (`v0.2.2`, Pass 1 + offline Pass 2 + code-review hardening + boot fix + Option/Rule + Team Edit/Tactics Edit/Solo Play graphics) translation and may contain phrasing nuances, formatting issues, or untranslated graphical elements that require in-game playtesting and further human review.
+> - **Does not necessarily represent source completely.** This is an early (`v0.3`, Pass 1 + offline Pass 2 + code-review hardening + boot fix + Option/Rule + Team Edit/Tactics Edit/Solo Play + 74 character/coach names) translation and may contain phrasing nuances, formatting issues, or untranslated graphical elements that require in-game playtesting and further human review.
 
 No machine translation services (e.g., Google Translate) were used. Translations were authored manually against a canonical *Prince of Tennis* glossary (`translations/glossary.json`) and checked against source context and control codes.
 
 ---
 
-## Download & Patching (`v0.2.2` xdelta3)
+## Download & Patching (`v0.3` xdelta3)
 
 Pre-built patch binaries are distributed via GitHub Releases (not committed into the source tree):
 
-- **Release:** [v0.2.2 on GitHub Releases](https://github.com/rannicco-cyber/tennis-no-oujisama-crystal-drive-en/releases/tag/v0.2.2)
+- **Release:** [v0.3 on GitHub Releases](https://github.com/rannicco-cyber/tennis-no-oujisama-crystal-drive-en/releases/tag/v0.3)
 
 You must supply your own clean dump of the Japanese ROM (`Tennis no Ouji-sama 2005 - Crystal Drive (Japan).nds`).
 
 | File | Size | SHA-256 |
 | --- | --- | --- |
 | Base JP ROM | 67,108,864 B | `296F6C58A8F9E03843DAF39A9520AA96B6C38C4CDBAE73473DFF312A1FB1837D` |
-| `Prince_of_Tennis_2005_Crystal_Drive_EN_v0.2.2.xdelta` | 284,361 B | `1B6E39EEB842198BDCD80468B046222B7C3F73B81F38D2AAB7F9D03FAE86C35E` |
-| Patched EN ROM | 67,108,864 B | `2CAB132227FAFFD650BD2E14DE1A7729214CEF5FF4E7A23DACA98E7F4EA95BD5` |
+| `Prince_of_Tennis_2005_Crystal_Drive_EN_v0.3.xdelta` | 385,512 B | `D9E195293C831E55CAEAD9AE72BF0B686CCD4DF56BD2F84FFC6C99FF07030F75` |
+| Patched EN ROM | 67,108,864 B | `6C34EBF89C572F05275F7A7A9EB88077F0727B2288509F1091ACEA388335DB7E` |
 
 Apply the patch using [xdelta3](https://github.com/jmacd/xdelta-gpl/releases) (or DeltaPatcher / xdelta UI):
 
 ```powershell
-xdelta3 -d -s "Tennis no Ouji-sama 2005 - Crystal Drive (Japan).nds" "Prince_of_Tennis_2005_Crystal_Drive_EN_v0.2.2.xdelta" "Prince of Tennis 2005 - Crystal Drive (EN).nds"
+xdelta3 -d -s "Tennis no Ouji-sama 2005 - Crystal Drive (Japan).nds" "Prince_of_Tennis_2005_Crystal_Drive_EN_v0.3.xdelta" "Prince of Tennis 2005 - Crystal Drive (EN).nds"
 ```
 
 ---
@@ -34,18 +34,23 @@ xdelta3 -d -s "Tennis no Ouji-sama 2005 - Crystal Drive (Japan).nds" "Prince_of_
 
 | Target | Status | Notes |
 | --- | --- | --- |
-| Automated ROM verification (`tools/build/verify_rom.py`) | **Pass (0 errors)** | Source SHA-256, header/banner CRCs, 757 FAT entries (0 overlaps), 11/11 overlay bounds, BSS zeroing, 8/8 hook targets, 7/7 packed graphics SHA-256 matches + `validate_narc()`, 16/16 menu maps (`OPTION2005MAP`, `Rule2005MAP`, `Edit2005MAP`, `Mode2005MAP`, `MenuINTO2005MAP`, `ALL2005MAP`, `NameEntry2005MAP`, `GroupSelect2005MAP`, `Score2005MAP`, `Vs2005MAP` + all `Lz*` variants) exact size + modified + LZ10 verified, declared used size (`0x260FC00`) and trailing `0xFF` padding, `OVL_04` (263 strings / 267 ptr refs), `OVL_05` (3,964 slots), `OVL_06` (150 strings). |
+| Automated ROM verification (`tools/build/verify_rom.py`) | **Pass (0 errors)** | Source SHA-256, header/banner CRCs, 757 FAT entries (0 overlaps), 11/11 overlay bounds, BSS zeroing, 8/8 hook targets, 7/7 packed graphics SHA-256 matches + `validate_narc()`, 18/18 menu maps (`OPTION2005MAP`, `Rule2005MAP`, `Edit2005MAP`, `Mode2005MAP`, `MenuINTO2005MAP`, `ALL2005MAP`, `NameEntry2005MAP`, `GroupSelect2005MAP`, `Score2005MAP`, `Vs2005MAP`, `GalleryTop2005MAP` + all `Lz*` variants including `LzVs2005MAP`) exact size + modified + LZ10 verified, declared used size (`0x260FC00`) and trailing `0xFF` padding, `OVL_04` (263 strings / 267 ptr refs), `OVL_05` (3,964 slots), `OVL_06` (150 strings). |
 | Unit tests (`tests/`) | **Pass (18/18)** | NARC round-trip/modified/malformed/boundary tests, VRAM-safe LZ10 round-trip & malformed stream tests, VWF table math, patcher invariants, translation bounds, and ROM validator guards. |
 | Offline VWF/marquee pixel simulator (`tools/analysis/graphics/verify_vwf_sim.py`) | **Pass** | Verified identical embedded VWF tables across `OVL_04`/`05`/`06`, glyph rendering, and marquee scroll frames (`t=0, 72, 96`). |
-| `xdelta3` round-trip patch test | **Pass** | Applying `v0.2.2.xdelta` to clean JP ROM reproduces exact SHA-256 `2CAB132227FAFFD650BD2E14DE1A7729214CEF5FF4E7A23DACA98E7F4EA95BD5`. |
-| DeSmuME 0.9.13 x64 SSE2 (visual boot) | **Pass (Title Screen)** | Re-verified on the `v0.2.2` 16-map build prior to the final 1px DS-icon/hex/bar graphic polish (boots cleanly to Title Screen at full speed). |
-| melonDS 1.1 (visual boot) | **Pass (Title Screen)** | Re-verified on the `v0.2.2` 16-map build prior to the final 1px DS-icon/hex/bar graphic polish (boots cleanly to Title Screen at 60/60 fps). |
+| `xdelta3` round-trip patch test | **Pass** | Applying `v0.3.xdelta` to clean JP ROM reproduces exact SHA-256 `6C34EBF89C572F05275F7A7A9EB88077F0727B2288509F1091ACEA388335DB7E`. |
+| DeSmuME 0.9.13 x64 SSE2 (visual boot) | **Pass (Title Screen)** | Verified in `v0.2.2` prior to `v0.3` character-sprite and `FORMAT` bar updates; not yet re-run on `v0.3`. |
+| melonDS 1.1 (visual boot) | **Pass (Title Screen)** | Verified in `v0.2.2` prior to `v0.3` character-sprite and `FORMAT` bar updates (user playtesting screenshots from `v0.2.2` also confirmed Character Select boots cleanly). |
 | Full gameplay playthrough (DeSmuME / melonDS) | Untested | Scheduled for Pass 3 QA (including in-game Option, Rule, Team Edit, Tactics Edit, and Solo Play checks). |
 | NO$GBA / real NDS hardware | Untested | Scheduled for Pass 3 QA. |
 
 ---
 
-## What Is Included in `v0.2.2`
+## What Is Included in `v0.3`
+
+- **`v0.3` Character/Coach Name Sprites & Solo Play `FORMAT` Bar Fix:**
+  - Translated all **74** character and bench coach name sprites (`64×16` OAM, 11 palette groups, matching `translations/glossary.json`) strictly in-place across Character Select & Team Edit (`data/menu/ALL2005MAP.bin` @ `0x23140..0x2C6A0`), Gallery (`data/menu/GalleryTop2005MAP.bin` @ `0x26840`), and VS / Matchup (`data/menu/Vs2005MAP.bin` + `data/menu/LzVs2005MAP.bin` @ `0x6BF60`, alongside the 48 team-name sprites).
+  - Fixed overlapping text in the Solo Play `FORMAT` bar (`Mode2005MAP.bin` `G0` sprites `0x18C00..0x1A800`): shortened left-slot labels to `"Official"`, `"Practice"`, and `"Wireless"` (strictly `<= 41px` matching the original Japanese slot width) and updated `"MIX Match"` to `"Mix Match"`.
+  - Expanded `build_rom.py` and `verify_rom.py` to enforce and LZ10-verify all **18/18** menu MAP binaries.
 
 - **`v0.2.2` Team Edit, Tactics Edit, Solo Play, Intrude & Shared Team-Name Graphics:**
   - Added `tools/graphics/translate_menus.py` (using bundled DejaVu Sans v2.37, strictly in-place with exact file sizes and byte offsets preserved) and expanded `EXPECTED_MENU_MAPS` in `build_rom.py` / `verify_rom.py` from 4 to **16** verified menu MAP binaries.

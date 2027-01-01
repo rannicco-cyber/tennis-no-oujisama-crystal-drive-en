@@ -1,31 +1,31 @@
-# The Prince of Tennis 2005: Crystal Drive (NDS) — English Translation (`v0.4`)
+# The Prince of Tennis 2005: Crystal Drive (NDS) — English Translation (`v0.5-rc1`)
 
 > **Important Disclaimers**
 > - **AI has been used** in the creation of this translation, reverse-engineering tooling, VWF/marquee patches, and graphics scripts.
-> - **Does not necessarily represent source completely.** This is an early (`v0.4`, Pass 1 + offline Pass 2 + code-review hardening + boot fix + Option/Rule + Team Edit/Tactics Edit/Solo Play + enlarged character/coach names + VS ticker + Score & Continue/Rule Preview) translation and may contain phrasing nuances, formatting issues, or untranslated graphical elements that require in-game playtesting and further human review.
+> - **Does not necessarily represent source completely.** This is a pre-release candidate (`v0.5-rc1`, Pass 1 + offline Pass 2 + code-review hardening + boot fix + Option/Rule + Team Edit/Tactics Edit/Solo Play + enlarged/centered character names + VS ticker + Score/Continue + full Shop & Underground Betting translation) and may contain phrasing nuances, formatting issues, or untranslated graphical elements that require in-game playtesting and further human review.
 
 No machine translation services (e.g., Google Translate) were used. Translations were authored manually against a canonical *Prince of Tennis* glossary (`translations/glossary.json`) and checked against source context and control codes.
 
 ---
 
-## Download & Patching (`v0.4` xdelta3)
+## Download & Patching (`v0.5-rc1` xdelta3)
 
 Pre-built patch binaries are distributed via GitHub Releases (not committed into the source tree):
 
-- **Release:** [v0.4 on GitHub Releases](https://github.com/rannicco-cyber/tennis-no-oujisama-crystal-drive-en/releases/tag/v0.4)
+- **Release:** [v0.5-rc1 on GitHub Releases](https://github.com/rannicco-cyber/tennis-no-oujisama-crystal-drive-en/releases/tag/v0.5-rc1)
 
 You must supply your own clean dump of the Japanese ROM (`Tennis no Ouji-sama 2005 - Crystal Drive (Japan).nds`).
 
 | File | Size | SHA-256 |
 | --- | --- | --- |
 | Base JP ROM | 67,108,864 B | `296F6C58A8F9E03843DAF39A9520AA96B6C38C4CDBAE73473DFF312A1FB1837D` |
-| `Prince_of_Tennis_2005_Crystal_Drive_EN_v0.4.xdelta` | 408,897 B | `25D55A83E5018E17F586456B8C15DC4789ADE80E3089280A54FC497AB34ED74D` |
-| Patched EN ROM | 67,108,864 B | `E20C02FB92737CC02F9468DB582410B902DEEBB32F5EA86EE4819359873E3AAE` |
+| `Prince_of_Tennis_2005_Crystal_Drive_EN_v0.5-rc1.xdelta` | 440,424 B | `E1C109292F07B45287EE78D856EDCC6BCB2836A7DAE5F5B72149F79E41A756E5` |
+| Patched EN ROM | 67,108,864 B | `3D21DA48FA8AE0285FDE8D06E84B52BCB61E599EA51B4CADA128CB493524DA25` |
 
 Apply the patch using [xdelta3](https://github.com/jmacd/xdelta-gpl/releases) (or DeltaPatcher / xdelta UI):
 
 ```powershell
-xdelta3 -d -s "Tennis no Ouji-sama 2005 - Crystal Drive (Japan).nds" "Prince_of_Tennis_2005_Crystal_Drive_EN_v0.4.xdelta" "Prince of Tennis 2005 - Crystal Drive (EN).nds"
+xdelta3 -d -s "Tennis no Ouji-sama 2005 - Crystal Drive (Japan).nds" "Prince_of_Tennis_2005_Crystal_Drive_EN_v0.5-rc1.xdelta" "Prince of Tennis 2005 - Crystal Drive (EN).nds"
 ```
 
 ---
@@ -34,18 +34,29 @@ xdelta3 -d -s "Tennis no Ouji-sama 2005 - Crystal Drive (Japan).nds" "Prince_of_
 
 | Target | Status | Notes |
 | --- | --- | --- |
-| Automated ROM verification (`tools/build/verify_rom.py`) | **Pass (0 errors)** | Source SHA-256, header/banner CRCs, 757 FAT entries (0 overlaps), 11/11 overlay bounds, BSS zeroing, 8/8 hook targets, 7/7 packed graphics SHA-256 matches + `validate_narc()`, 19/19 menu maps (`OPTION2005MAP`, `Rule2005MAP`, `Edit2005MAP`, `Mode2005MAP`, `MenuINTO2005MAP`, `ALL2005MAP`, `NameEntry2005MAP`, `GroupSelect2005MAP`, `Score2005MAP`, `Vs2005MAP`, `GalleryTop2005MAP` + all `Lz*` variants including `LzVs2005MAP` and `LzContinue2005MAP`) exact size + modified + LZ10 verified, declared used size (`0x260FC00`) and trailing `0xFF` padding, `OVL_04` (263 strings / 267 ptr refs), `OVL_05` (3,964 slots), `OVL_06` (150 strings). |
-| Unit tests (`tests/`) | **Pass (18/18)** | NARC round-trip/modified/malformed/boundary tests, VRAM-safe LZ10 round-trip & malformed stream tests, VWF table math, patcher invariants, translation bounds, and ROM validator guards. |
+| Automated ROM verification (`tools/build/verify_rom.py`) | **Pass (0 errors)** | Source SHA-256, header/banner CRCs, 757 FAT entries (0 overlaps), 11/11 overlay bounds, BSS zeroing, 8/8 hook targets, 13/13 packed graphics SHA-256 matches + `validate_narc()`, 19/19 menu maps (`OPTION2005MAP`, `Rule2005MAP`, `Edit2005MAP`, `Mode2005MAP`, `MenuINTO2005MAP`, `ALL2005MAP`, `NameEntry2005MAP`, `GroupSelect2005MAP`, `Score2005MAP`, `Vs2005MAP`, `GalleryTop2005MAP` + all `Lz*` variants including `LzVs2005MAP` and `LzContinue2005MAP`) exact size + modified + LZ10 verified, declared used size (`0x2611C00`) and trailing `0xFF` padding, `OVL_04` (391 strings / 395 ptr refs), `OVL_05` (3,964 slots), `OVL_06` (150 strings). |
+| Unit tests (`tests/`) | **Pass (18/18)** | NARC round-trip/modified/malformed/boundary tests, VRAM-safe LZ10 round-trip & malformed stream tests, VWF table math, `OVL_04` `0xFF 0x06` newline encoding & line-width guards, patcher invariants, translation bounds, and ROM validator guards. |
 | Offline VWF/marquee pixel simulator (`tools/analysis/graphics/verify_vwf_sim.py`) | **Pass** | Verified identical embedded VWF tables across `OVL_04`/`05`/`06`, glyph rendering, and marquee scroll frames (`t=0, 72, 96`). |
-| `xdelta3` round-trip patch test | **Pass** | Applying `v0.4.xdelta` to clean JP ROM reproduces exact SHA-256 `E20C02FB92737CC02F9468DB582410B902DEEBB32F5EA86EE4819359873E3AAE`. |
-| DeSmuME 0.9.13 x64 SSE2 (visual boot) | **Pass (Title Screen)** | Verified in `v0.2.2` prior to `v0.3`/`v0.4` menu & sprite updates; not yet re-run on `v0.4`. |
-| melonDS 1.1 (visual boot) | **Pass (Title Screen)** | Verified in `v0.2.2` prior to `v0.3`/`v0.4` menu & sprite updates (user playtesting screenshots on `v0.3` confirmed Character Select, VS Spin Toss, Score, and Continue/Rule Preview screens render and boot cleanly). |
-| Full gameplay playthrough (DeSmuME / melonDS) | Untested | Scheduled for Pass 3 QA (including in-game Option, Rule, Team Edit, Tactics Edit, and Solo Play checks). |
+| `xdelta3` round-trip patch test | **Pass** | Applying `v0.5-rc1.xdelta` to clean JP ROM reproduces exact SHA-256 `3D21DA48FA8AE0285FDE8D06E84B52BCB61E599EA51B4CADA128CB493524DA25`. |
+| DeSmuME 0.9.13 x64 SSE2 (visual boot) | **Pass (Title Screen)** | Verified in `v0.2.2` prior to `v0.3`–`v0.5-rc1` updates; not yet re-run on `v0.5-rc1`. |
+| melonDS 1.1 (visual boot & playtesting) | **Pass (`v0.4` playtested)** | User playtesting screenshots on `v0.4` confirmed Character Select, VS Spin Toss, Score, Continue/Rule Preview, and Mr. Smith's Shop boot and run cleanly; `v0.5-rc1` ready for in-game RC1 verification. |
+| Full gameplay playthrough (DeSmuME / melonDS) | Untested | Scheduled for Pass 3 QA (including in-game RC1 checks for Shop/Underground dialogues, `YES`/`NO` buttons, `TUTORIAL` screens, and centered names). |
 | NO$GBA / real NDS hardware | Untested | Scheduled for Pass 3 QA. |
 
 ---
 
-## What Is Included in `v0.4`
+## What Is Included in `v0.5-rc1`
+
+- **`v0.5-rc1` Character Name Centering & Baseline Fix + Full Shop & Underground Betting Translation:**
+  - **Character Name Pill Centering & Menu Baseline Consistency (`tools/graphics/translate_menus.py`):** Rebuilt `_translate_74_char_names()` with `DejaVuSans-Bold` `fs=11` AA using a fixed typographic band (no vertical `getbbox()` cropping), folding descenders to row `y=11` (capitals locked `y=3..10`), `180/115/65` thresholds, and half-up centering at `cx=28.0` for `ALL2005MAP`/`GalleryTop2005MAP` (`align="pill"`) and `align="left"` for `Vs2005MAP`/`LzVs2005MAP`. Aligned `_draw_outlined_fit()`, narrow `Continue` Row-1 mode strings, and single-line labels in `_draw_indexed_outlined_lines()` onto consistent baselines across all menu MAPs.
+  - **128 Missing Multi-Line `OVL_04` Shop & Underground Dialogues (`263 → 391`):** Added all 128 previously skipped `0xFF 0x06`-delimited dialogues in `translations/ovl04_shop.json` (`0x18594`–`0x1AD80`, keeping `0x16F3C` numeric charset untouched), covering Mr. Smith's and Rinko Takeuchi's greetings, trading card packs, tournament ticket descriptions, food/gift responses, coach/player offers, jukebox repairs, and Underground Court rules/payouts. Every line across all 391 entries fits within `≤ 216px` (`max=216px`). Added `encode_ovl04_string()` in `tools/patching/patch_vwf.py`, per-line width reporting in `tools/graphics/build_vwf_font.py`, `decode_ovl04_mixed()` in `tools/build/verify_rom.py`, and updated `tests/test_vwf_and_translations.py`.
+  - **6 Shop & Underground Graphics NARCs (`tools/graphics/translate_shop_gfx.py`, `7 → 13` verified archives):** Using strictly bundled DejaVu Sans v2.37, wired into `translate_graphics.py`, `build_rom.py`, and `verify_rom.py`:
+    - `data/shop/shop_common_obj.narc` (`grp 1` `e19`/`e20`): blue `はい` → `YES` and red `いいえ` → `NO` OAM buttons using exact palette indices (`11`/`6`/`5`) with corner bevels preserved for both idle and touch-highlight states.
+    - `data/shop/shop_under_common_obj.narc`: `grp 0` rule labels (`GAUGE SPEED`, `SURRENDER`, `RACKETS`), `grp 1` buttons (`YES`/`NO`/`YES`/`NO`), and `grp 2` match header (`NO.` / `MATCH`, baseline-matched to native digits).
+    - `data/shop/shop_name_obj.narc`: all 74 `64×16` character/coach names across 11 groups using the same fixed-band bold AA renderer as the menu maps.
+    - `data/shop/ut_bg02.narc`: Underground `TUTORIAL` top screen (steel plate background cleaned via vertical column interpolation; red `TUTORIAL` header & chain-link fence intact).
+    - `data/shop/ut_bg03.narc`: Underground `TUTORIAL` bottom screen (`TOP SCREEN` / `BOTTOM SCREEN` laid out strictly left of the `EXIT` button zone; diagram border intact).
+    - `data/shop/ut_bg04.narc`: `どちらに / 賭けますか` → `Who will you / bet on?`.
 
 - **`v0.4` Enlarged Character Names, VS Ticker, Score & Continue/Rule Preview:**
   - **Enlarged Character/Coach Name Sprites (`ALL2005MAP.bin`, `GalleryTop2005MAP.bin`, `Vs2005MAP.bin`, `LzVs2005MAP.bin`):** Upgraded all 74 `64×16` OAM character/coach names from tiny 1-bit `fs=8`/`7` text to **`fs=12` Bold** (Lanczos horizontally condensed to `<= 60px` where needed, vertically clamped `<= 14px`, centered in `64×16`, 1px black outline, quantized onto each sprite's native 4-level grayscale AA ramp).
@@ -77,7 +88,7 @@ xdelta3 -d -s "Tennis no Ouji-sama 2005 - Crystal Drive (Japan).nds" "Prince_of_
 
 - **Text Translations (`translations/`):**
   - `banner.json` — NDS ROM header/banner title across all 6 language slots (`The Prince of Tennis 2005 / CRYSTAL DRIVE / KONAMI`).
-  - `ovl04_shop.json` — All 263 pointer-referenced strings in `OVL_04` (Shop dialogue for Coach Smith & Rinko Takeuchi, entry forms, food/drinks, goods, voice cards, BGM titles, and scoutable character names).
+  - `ovl04_shop.json` — All 391 pointer-referenced strings in `OVL_04` (Shop dialogue for Coach Smith & Rinko Takeuchi including all 128 multi-line `0xFF 0x06` entries, Underground Betting rules/prompts, entry forms, food/drinks, goods, voice cards, BGM titles, and scoutable character names).
   - `ovl05_unique.json` / `ovl05_slots.json` — 548 unique strings covering all 3,964 `0x50`-byte slots in `OVL_05` (character profiles, schools/years, birthdays, blood types, heights, dominant hands, special moves, coach advice, coach abilities, and *Muga no Kyochi* entries), preserving all engine control codes (`①`–`⑱`, `Ⅰ`–`Ⅹ`).
   - `ovl06_courses.json` — 36 tournaments, 111 endroll staff/cast credit lines, and 3 clear-summary printf format strings (`%02d`, `%d`, `\n` preserved).
 - **Variable-Width Font (VWF) & Marquee (`tools/graphics/build_vwf_font.py`, `tools/patching/patch_vwf.py`):**
@@ -121,6 +132,7 @@ tools/
     build_vwf_font.py       # Read-only 12px 4bpp VWF generator from font_LZ.bin
     translate_graphics.py   # Reproducible UI graphics renderer (DejaVu Sans v2.37)
     translate_menus.py      # In-place Team Edit, Tactics Edit, Solo Play & shared team-name menus
+    translate_shop_gfx.py   # Shop OAM buttons/labels/names & Underground Betting BG graphics
   patching/
     extract_text.py         # Text extraction helper
     apply_translations.py   # Translation preparation step (updates translations/*.json)

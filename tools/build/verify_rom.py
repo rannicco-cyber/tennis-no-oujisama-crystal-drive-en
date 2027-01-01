@@ -97,6 +97,25 @@ def decode_mixed(raw):
     return "".join(out)
 
 
+def decode_ovl04_mixed(raw):
+    out = []
+    i = 0
+    while i < len(raw):
+        b = raw[i]
+        if b == 0:
+            break
+        if b == 0xFF and i + 1 < len(raw) and raw[i + 1] == 0x06:
+            out.append("\n")
+            i += 2
+        elif b < 0x80:
+            out.append(chr(b))
+            i += 1
+        else:
+            out.append(raw[i : i + 2].decode("cp932"))
+            i += 2
+    return "".join(out)
+
+
 def verify(src_rom_path=DEFAULT_ROM, out_rom_path=OUT_ROM):
     with open(src_rom_path, "rb") as f:
         src = f.read()
@@ -322,7 +341,7 @@ def verify(src_rom_path=DEFAULT_ROM, out_rom_path=OUT_ROM):
             if not (0 <= off < len(d4)):
                 errors.append(f"OVL_04 {e['id']} ref {ref_hex} -> out-of-bounds ptr 0x{ptr:08X}")
                 continue
-            got = decode_mixed(d4[off:].split(b"\x00", 1)[0])
+            got = decode_ovl04_mixed(d4[off:].split(b"\x00", 1)[0])
             if got != e["en"]:
                 errors.append(f"OVL_04 {e['id']} ref {ref_hex} mismatch: got={got!r} exp={e['en']!r}")
             else:

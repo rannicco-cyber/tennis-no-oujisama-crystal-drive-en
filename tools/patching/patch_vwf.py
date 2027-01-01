@@ -185,6 +185,22 @@ def encode_ascii_with_controls(s):
     return bytes(out)
 
 
+def encode_ovl04_string(s):
+    """Encode OVL_04 (Shop) text, mapping '\\n' to the native 0xFF 0x06 newline code."""
+    out = bytearray()
+    for ch in s:
+        o = ord(ch)
+        if ch == "\n":
+            out.extend(b"\xff\x06")
+        elif 0x20 <= o <= 0x7E or ch in ("\r", "\t"):
+            out.append(o)
+        elif o >= 0x80:
+            out.extend(ch.encode("cp932"))
+        else:
+            raise ValueError(f"Unsupported char {ch!r} in {s!r}")
+    return bytes(out)
+
+
 def patch_ovl04(orig_data):
     """Patch OVL_04 (Shop) with pixel-perfect VWF hooks in fn1 & fn2 + relocated string pool."""
     assert len(orig_data) == OVL_LAYOUT[4]["orig_len"]
@@ -277,14 +293,14 @@ def patch_ovl04(orig_data):
     struct.pack_into("<III", buf, 0x0814, mov_imm(0, 6), nop, nop)
     struct.pack_into("<III", buf, 0x0F9C, mov_imm(0, 6), nop, nop)
 
-    # Insert all 263 translated shop strings (in-place if fits, else relocated to string pool!)
+    # Insert all 391 translated shop strings (in-place if fits, else relocated to string pool!)
     with open(os.path.join(TRANS, "ovl04_shop.json"), "r", encoding="utf-8") as f:
         entries = json.load(f)
 
     relocated = 0
     in_place = 0
     for e in entries:
-        enc = encode_ascii_with_controls(e["en"]) + b"\x00"
+        enc = encode_ovl04_string(e["en"]) + b"\x00"
         tgt_off = int(e["offset"], 16)
         max_b = e["max_bytes"]
         if len(enc) - 1 <= max_b:

@@ -128,9 +128,9 @@ def _draw_outlined_fit(img, x, y, text, fill, outline, max_x, font_sizes=(9, 8, 
     for idx, fs in enumerate(font_sizes):
         tw = _measure_text(text, fs, bold=bold) + 2
         if tw <= w_lim or idx == len(font_sizes) - 1:
-            # Render onto copy only when retrying; here we know tw fits
+            # Half-up offset keeps fs=9/8/7 baselines locked on the same horizontal line
             x0, x1 = draw_outlined_text(
-                img, x, y + (font_sizes[0] - fs) // 2, text, fill, outline,
+                img, x, y + (font_sizes[0] - fs + 1) // 2, text, fill, outline,
                 center_x=center_x, font_size=fs, bold=bold,
             )
             return x0, x1, fs
@@ -723,9 +723,18 @@ CHAR_NAME_GROUPS = [
 ]
 
 
-def _translate_74_char_names(buf, base_pal_off, capture=False):
+def _translate_74_char_names(buf, base_pal_off, capture=False, align="pill"):
+    """Translate 74 64x16 OAM character/coach names in-place with fixed baseline.
+
+    align="pill": center inside the Character Select oval pill (OAM at (144,162),
+        pill interior NDS x=130..213 / y=163..174 -> sprite cx=28.0, capitals
+        locked to sprite y=3..10, ascenders y=2, descenders y=11, outline y=1..12).
+    align="left": left-align next to [P 1]/[C 2] on the VS nameplate with the
+        same fixed baseline.
+    """
     pieces = [(0x000, 32, 16, 0, 0), (0x100, 32, 16, 32, 0)]
-    font = _get_font(12, bold=True)
+    font = _get_font(11, bold=True)
+    max_w = 53 if align == "pill" else 60
     captured = []
     for rel_po, names in CHAR_NAME_GROUPS:
         po = base_pal_off + rel_po
@@ -736,19 +745,35 @@ def _translate_74_char_names(buf, base_pal_off, capture=False):
         for k, txt in enumerate(names):
             bo = po + 0x20 + k * 0x200
             _, pal_rgb = _decode_oam_pieces(buf, po, bo, pieces, 64, 16)
-            # Render large at fs=12 Bold with AA to match original ~11px JP height
+            # Render at fs=11 Bold AA on fixed y=4 origin; never vertically crop with getbbox()
             tmp = Image.new("L", (200, 24), 0)
             ImageDraw.Draw(tmp).text((8, 4), txt, font=font, fill=255)
-            crop = tmp.crop(tmp.getbbox())
+            tpx = tmp.load()
+            ink_xs = [x for x in range(200) if any(tpx[x, y] >= 65 for y in range(24))]
+            assert ink_xs, f"No visible ink pixels rendered for {txt!r}"
+            # Fixed typographic band for DejaVuSans-Bold fs=11 @ y=4:
+            # y=6 ascenders, y=7..14 capitals & baseline, y=15..16 descenders
+            crop = tmp.crop((ink_xs[0], 6, ink_xs[-1] + 1, 17))
             cw, ch = crop.size
-            if cw > 60:
-                crop = crop.resize((60, ch), Image.Resampling.LANCZOS)
-                cw = 60
-            if ch > 14:
-                crop = crop.resize((cw, 14), Image.Resampling.LANCZOS)
-                ch = 14
+            assert ch == 11
+            if cw > max_w:
+                crop = crop.resize((max_w, ch), Image.Resampling.LANCZOS)
+                cw = max_w
+            # Fold descender row 10 into row 9 so descenders stay at sprite y=11 (outline y=12)
+            # while capitals stay strictly locked to sprite y=3..10 across all 74 characters.
+            cpx = crop.load()
+            for x in range(cw):
+                if cpx[x, 10] > cpx[x, 9]:
+                    cpx[x, 9] = cpx[x, 10]
+                cpx[x, 10] = 0
+
             m = Image.new("L", (64, 16), 0)
-            m.paste(crop, ((64 - cw) // 2, (16 - ch) // 2))
+            if align == "pill":
+                px_x = max(1, min(64 - cw - 1, int(28.0 - cw / 2.0 + 0.5)))
+            else:
+                px_x = 1
+            px_y = 2
+            m.paste(crop, (px_x, px_y))
             mpx = m.load()
 
             im = Image.new("RGBA", (64, 16), (0, 0, 0, 0))
@@ -765,17 +790,35 @@ def _translate_74_char_names(buf, base_pal_off, capture=False):
             for y in range(16):
                 for x in range(64):
                     v = mpx[x, y]
-                    if v >= 200:
+                    if v >= 180:
                         px[x, y] = pal_rgb[4] + (255,)
-                    elif v >= 135:
+                    elif v >= 115:
                         px[x, y] = pal_rgb[3] + (255,)
-                    elif v >= 75:
+                    elif v >= 65:
                         px[x, y] = pal_rgb[2] + (255,)
 
             im_bb = im.getbbox()
-            assert im_bb is not None and im_bb[0] >= 0 and im_bb[1] >= 0 and im_bb[2] <= 64 and im_bb[3] <= 16, (
-                f"Char sprite 0x{bo:05X} overflow: {txt!r} bbox={im_bb}"
-            )
+            if align == "pill":
+                assert (
+                    im_bb is not None
+                    and im_bb[0] >= 0
+                    and im_bb[1] >= 1
+                    and im_bb[2] <= 57
+                    and im_bb[3] <= 13
+                ), f"Char sprite 0x{bo:05X} pill bounds overflow: {txt!r} bbox={im_bb}"
+                ixs = [x for y in range(16) for x in range(64) if mpx[x, y] >= 65]
+                ink_cx = (min(ixs) + max(ixs) + 1) / 2.0
+                assert 27.5 <= ink_cx <= 28.5, (
+                    f"Char sprite 0x{bo:05X} ink cx={ink_cx:.2f} outside [27.5, 28.5] for {txt!r}"
+                )
+            else:
+                assert (
+                    im_bb is not None
+                    and im_bb[0] >= 0
+                    and im_bb[1] >= 1
+                    and im_bb[2] <= 64
+                    and im_bb[3] <= 13
+                ), f"Char sprite 0x{bo:05X} overflow: {txt!r} bbox={im_bb}"
             _encode_oam_pieces(im, pal_rgb, bo, buf, pieces)
             if capture:
                 captured.append((txt, im))
@@ -821,12 +864,39 @@ def _translate_intrude_buttons(packed_menu):
         f.write(all_b)
     print(f"  ALL2005MAP.bin saved ({len(all_b)}B, incl. 74 char names)")
 
-    # Save dedicated 2x-zoomed preview sheet for all 74 character/coach names
-    sh_ch = Image.new("RGBA", (160 * 4 + 8, 38 * 19 + 24), (24, 26, 32, 255))
+    # Save dedicated 2x-zoomed preview sheet for all 74 character/coach names + pill centering simulation
+    pill_names = ["T. Momoshiro", "T. Kawamura", "R. Echizen", "K. Tezuka", "M. Higashikata", "S. Fuji", "Smith", "Ojii"]
+    by_name = {}
+    for txt, cim in char_imgs:
+        if txt not in by_name:
+            by_name[txt] = cim
+    pill_hdr_h = 132
+    sh_ch = Image.new("RGBA", (160 * 4 + 8, pill_hdr_h + 38 * 19 + 24), (24, 26, 32, 255))
     dr_ch = ImageDraw.Draw(sh_ch)
-    dr_ch.text((4, 4), "74 Character & Coach Name Sprites (64x16 @ 2x zoom, fs=12 Bold + native 4-gray AA)", fill=(255, 220, 120))
+    dr_ch.text(
+        (4, 4),
+        "Character Select Pill Centering Sim @ 2x (cx=28.0, fixed baseline y=10; red=center, green=baseline)",
+        fill=(255, 220, 120),
+    )
+    # Build exact 86x14 rounded pill (1px gray border at x=0/85, y=0/13; sprite at offset (15, 0))
+    for i, nm in enumerate(pill_names):
+        px0 = (i % 3) * 208 + 12
+        py0 = 24 + (i // 3) * 34
+        sim = Image.new("RGBA", (86, 14), (32, 32, 32, 255))
+        s_dr = ImageDraw.Draw(sim)
+        s_dr.rounded_rectangle([0, 0, 85, 13], radius=5, fill=(32, 32, 32, 255), outline=(120, 120, 120, 255))
+        sim.alpha_composite(by_name[nm].crop((0, 0, 64, 14)), (15, 0))
+        dr_ch.line([(px0 + 86, py0 - 2), (px0 + 86, py0 - 1)], fill=(255, 100, 100))
+        dr_ch.line([(px0 + 86, py0 + 28), (px0 + 86, py0 + 29)], fill=(255, 100, 100))
+        # Horizontal baseline guide (sprite y=10 -> 2x y=20..21) outside left/right pill edges
+        dr_ch.line([(px0 - 4, py0 + 21), (px0 - 1, py0 + 21)], fill=(90, 220, 120))
+        dr_ch.line([(px0 + 173, py0 + 21), (px0 + 176, py0 + 21)], fill=(90, 220, 120))
+        sh_ch.alpha_composite(sim.resize((172, 28), Image.Resampling.NEAREST), (px0, py0))
+
+    y_list = pill_hdr_h
+    dr_ch.text((4, y_list), "74 Character & Coach Name Sprites (64x16 @ 2x zoom, fixed baseline + cx=28.0)", fill=(255, 220, 120))
     for i, (txt, cim) in enumerate(char_imgs):
-        x, y = (i // 19) * 160 + 4, 20 + (i % 19) * 38
+        x, y = (i // 19) * 160 + 4, y_list + 16 + (i % 19) * 38
         dr_ch.text((x, y + 10), f"{i:02d}", fill=(180, 200, 220))
         dr_ch.rectangle([x + 19, y - 1, x + 148, y + 32], fill=(22, 24, 28, 255), outline=(65, 72, 86))
         sh_ch.alpha_composite(cim.resize((128, 32), Image.Resampling.NEAREST), (x + 20, y))
@@ -981,7 +1051,7 @@ def _translate_team_and_sibling_maps(packed_menu, into_imgs, all_imgs):
         assert len(raw_buf) == exp_sz, f"{raw_fn} size mismatch: {len(raw_buf)}"
         _translate_48_team_names(raw_buf, base_po)
         if char_po is not None:
-            _translate_74_char_names(raw_buf, char_po)
+            _translate_74_char_names(raw_buf, char_po, align="left")
         if raw_fn == "Score2005MAP.bin":
             score_preview_data = _translate_score_extras(raw_buf, mode_orig_45, mode_en_45, capture=True)
         elif raw_fn == "Vs2005MAP.bin":
@@ -994,7 +1064,7 @@ def _translate_team_and_sibling_maps(packed_menu, into_imgs, all_imgs):
             assert len(lz_buf) == exp_sz, f"{lz_fn} decomp size mismatch: {len(lz_buf)}"
             _translate_48_team_names(lz_buf, base_po)
             if char_po is not None:
-                _translate_74_char_names(lz_buf, char_po)
+                _translate_74_char_names(lz_buf, char_po, align="left")
             if raw_fn == "Score2005MAP.bin":
                 _translate_score_extras(lz_buf, mode_orig_45, mode_en_45, capture=False)
             elif raw_fn == "Vs2005MAP.bin":
@@ -1114,9 +1184,11 @@ def _draw_indexed_outlined_lines(grid, rect, fill_idx, text_idx, outline_idx, li
 
     chosen_fs = font_sizes[-1]
     line_masks = []
+    line_by0s = []
     for fs in font_sizes:
         font = _get_font(fs, bold=bold)
         masks = []
+        by0s = []
         ok = True
         for txt in lines:
             tmp = Image.new("L", (256, 32), 0)
@@ -1130,20 +1202,36 @@ def _draw_indexed_outlined_lines(grid, rect, fill_idx, text_idx, outline_idx, li
             if crop.width > max_w:
                 ok = False
             masks.append(crop)
+            by0s.append(bb[1])
         gap = 1
         total_h = sum(m.height for m in masks) + gap * (len(masks) - 1)
         if ok and total_h <= max_h:
             chosen_fs = fs
             line_masks = masks
+            line_by0s = by0s
             break
         if fs == font_sizes[-1]:
             chosen_fs = fs
             line_masks = masks
+            line_by0s = by0s
 
     gap = 1
     total_h = sum(m.height for m in line_masks) + gap * (len(line_masks) - 1)
     assert total_h <= max_h + 1, f"Indexed lines {lines!r} height {total_h} exceeds {max_h}"
-    y_cur = round(cy - total_h / 2.0)
+    if len(line_masks) == 1:
+        # Lock single-line vertical placement to font cap-height ('H') rather than word bbox
+        h_font = _get_font(chosen_fs, bold=bold)
+        h_tmp = Image.new("L", (64, 32), 0)
+        h_dr = ImageDraw.Draw(h_tmp)
+        if chosen_fs <= 11:
+            h_dr.fontmode = "1"
+        h_dr.text((4, 4), "H", font=h_font, fill=255)
+        h_bb = h_tmp.getbbox()
+        cap_mid_in_tmp = (h_bb[1] + h_bb[3] - 1) / 2.0
+        y_cur = int(cy - (cap_mid_in_tmp - line_by0s[0]) + 0.5)
+        y_cur = max(y0 + 1, min(y1 - line_masks[0].height, y_cur))
+    else:
+        y_cur = round(cy - total_h / 2.0)
 
     fg_pts = []
     for m in line_masks:
@@ -1441,8 +1529,9 @@ def _translate_continue_map(packed_menu):
     for bo, txt, is_narrow in mode_specs:
         im_m = Image.new("RGBA", (128, 16), (0, 0, 0, 0))
         if is_narrow:
+            # Match baseline of fs=9 sprites drawn at y=2 (2 + (9 - 8 + 1) // 2 = 3)
             _draw_outlined_fit(
-                im_m, 1, 2, txt, (255, 255, 255, 255), (32, 32, 32, 255),
+                im_m, 1, 3, txt, (255, 255, 255, 255), (32, 32, 32, 255),
                 max_x=42, font_sizes=(8, 7), bold=True,
             )
             bb = im_m.getbbox()

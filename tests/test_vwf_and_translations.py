@@ -135,6 +135,9 @@ class TestVwfTableConsistency(unittest.TestCase):
         self.assertIsInstance(encoded, bytes)
         with self.assertRaises(ValueError):
             patch_vwf.encode_ascii_with_controls("bad\x01ctrl")
+        self.assertEqual(patch_vwf.encode_ovl04_string("Line 1\nLine 2"), b"Line 1\xff\x06Line 2")
+        with self.assertRaises(ValueError):
+            patch_vwf.encode_ovl04_string("bad\x01ctrl")
 
         base = 0x020690C0
         asm = patch_vwf.AsmBuf(base)
@@ -171,20 +174,31 @@ class TestVwfTableConsistency(unittest.TestCase):
         with open(os.path.join(WORK, "vwf_font.bin"), "rb") as f:
             vwf_bin = f.read()
         self.assertEqual(len(vwf_bin), 7008)
-        self.assertTrue(all(2 <= w <= 10 for w in vwf_bin[:96]))
+        widths = vwf_bin[:96]
+        self.assertTrue(all(2 <= w <= 10 for w in widths))
         for oid in (4, 5, 6):
             off = patch_vwf.OVL_LAYOUT[oid]["free_off"]
             with open(os.path.join(WORK, f"ovl_{oid:02d}_patched.bin"), "rb") as f:
                 ovl = f.read()
             self.assertEqual(ovl[off : off + 7008], vwf_bin)
+        with open(os.path.join(TRANS, "ovl04_shop.json"), "r", encoding="utf-8") as f:
+            d4 = json.load(f)
+        for entry in d4:
+            for ln in entry["en"].split("\n"):
+                px = sum(widths[ord(c) - 0x20] if 0x20 <= ord(c) <= 0x7E else 12 for c in ln)
+                self.assertLessEqual(px, 224, f"{entry['id']} line too wide ({px}px): {ln!r}")
 
 
 class TestTranslationsAssetsAndRomGuard(unittest.TestCase):
     def test_translations_and_bounds(self):
         d4, d5, d6 = bvf.validate_translations()
-        self.assertEqual(len(d4), 263)
+        self.assertEqual(len(d4), 391)
         self.assertEqual(len(d5), 548)
         self.assertEqual(len(d6["tournaments"]) + len(d6["endroll"]) + len(d6["stats"]), 150)
+        for entry in d4:
+            self.assertNotIn("<FF:06>", entry["en"], entry["id"])
+            self.assertNotIn("<FF:06>", entry["jp"], entry["id"])
+            self.assertIsInstance(patch_vwf.encode_ovl04_string(entry["en"]), bytes)
 
         with open(os.path.join(TRANS, "banner.json"), "r", encoding="utf-8") as f:
             banner = json.load(f)

@@ -308,6 +308,28 @@
     "en": "Need anything else?"
   },
   {
+    "id": "ovl04_18594",
+    "offset": "0x18594",
+    "refs": [
+      "0x1B178"
+    ],
+    "orig_bytes": 20,
+    "max_bytes": 23,
+    "jp": "ね。\nこれにするの？",
+    "en": ", right?\nWould you like this one?"
+  },
+  {
+    "id": "ovl04_185AC",
+    "offset": "0x185AC",
+    "refs": [
+      "0x1B0E4"
+    ],
+    "orig_bytes": 20,
+    "max_bytes": 23,
+    "jp": "ね。\nこれにするの？",
+    "en": ", right?\nWould you like this one?"
+  },
+  {
     "id": "ovl04_185C4",
     "offset": "0x185C4",
     "refs": [
@@ -352,6 +374,17 @@
     "en": "Now settling your points"
   },
   {
+    "id": "ovl04_18628",
+    "offset": "0x18628",
+    "refs": [
+      "0x1AF68"
+    ],
+    "orig_bytes": 24,
+    "max_bytes": 27,
+    "jp": "だな。\nこれでいいのか？",
+    "en": ", huh?\nYou sure about this one?"
+  },
+  {
     "id": "ovl04_18644",
     "offset": "0x18644",
     "refs": [
@@ -394,6 +427,17 @@
     "max_bytes": 27,
     "jp": "残念、これ苦手なのよね。",
     "en": "Aw, I hate this stuff..."
+  },
+  {
+    "id": "ovl04_186B4",
+    "offset": "0x186B4",
+    "refs": [
+      "0x1AFFC"
+    ],
+    "orig_bytes": 24,
+    "max_bytes": 27,
+    "jp": "だな。\nこれでいいのか？",
+    "en": ", huh?\nYou sure about this one?"
   },
   {
     "id": "ovl04_186D0",
@@ -517,6 +561,17 @@
     "en": "It worked! They're thrilled."
   },
   {
+    "id": "ovl04_18818",
+    "offset": "0x18818",
+    "refs": [
+      "0x1B05C"
+    ],
+    "orig_bytes": 30,
+    "max_bytes": 31,
+    "jp": "ありがと、\nほかにも何かいる？",
+    "en": "Thanks!\nNeed anything else?"
+  },
+  {
     "id": "ovl04_18838",
     "offset": "0x18838",
     "refs": [
@@ -548,6 +603,17 @@
     "max_bytes": 35,
     "jp": "お店の品物はタッチして選んでね。",
     "en": "Touch an item to select it."
+  },
+  {
+    "id": "ovl04_188A4",
+    "offset": "0x188A4",
+    "refs": [
+      "0x1B018"
+    ],
+    "orig_bytes": 32,
+    "max_bytes": 35,
+    "jp": "だ。\nこれを誰に食わせるんだい？",
+    "en": ".\nWho are you feeding this to?"
   },
   {
     "id": "ovl04_188C8",
@@ -583,6 +649,17 @@
     "en": "Seems neither liked nor hated."
   },
   {
+    "id": "ovl04_18934",
+    "offset": "0x18934",
+    "refs": [
+      "0x1B194"
+    ],
+    "orig_bytes": 34,
+    "max_bytes": 35,
+    "jp": "よ。\nこれを誰にプレゼントするの？",
+    "en": "!\nWho are you giving this to?"
+  },
+  {
     "id": "ovl04_18958",
     "offset": "0x18958",
     "refs": [
@@ -594,6 +671,17 @@
     "en": "I don't love or hate this."
   },
   {
+    "id": "ovl04_1897C",
+    "offset": "0x1897C",
+    "refs": [
+      "0x1AF5C"
+    ],
+    "orig_bytes": 36,
+    "max_bytes": 39,
+    "jp": "ありがとよ。\n中のカードをみるかい？",
+    "en": "Thanks.\nWant to check the cards inside?"
+  },
+  {
     "id": "ovl04_189A4",
     "offset": "0x189A4",
     "refs": [
@@ -603,6 +691,28 @@
     "max_bytes": 39,
     "jp": "好きでも、嫌いでもなかったみたいね。",
     "en": "Seems they felt neutral about it."
+  },
+  {
+    "id": "ovl04_189CC",
+    "offset": "0x189CC",
+    "refs": [
+      "0x1AFF0"
+    ],
+    "orig_bytes": 36,
+    "max_bytes": 39,
+    "jp": "ありがとよ、\nまたいつでも来てくれ。",
+    "en": "Thanks, kid.\nCome back anytime."
+  },
+  {
+    "id": "ovl04_189F4",
+    "offset": "0x189F4",
+    "refs": [
+      "0x1AEE0"
+    ],
+    "orig_bytes": 36,
+    "max_bytes": 39,
+    "jp": "ありがとよ、\nほかにも何かいるかい？",
+    "en": "Thanks.\nNeed anything else?"
   },
   {
     "id": "ovl04_18A1C",
@@ -635,7 +745,1305 @@
     "orig_bytes": 38,
     "max_bytes": 39,
     "jp": "今までのポイントを清算して終了します。",
-    "en": "Cashing out your points. Game over."
+    "en": "Cashing out points. Game over."
+  },
+  {
+    "id": "ovl04_18A94",
+    "offset": "0x18A94",
+    "refs": [
+      "0x1B000"
+    ],
+    "orig_bytes": 38,
+    "max_bytes": 39,
+    "jp": "ありがとよ。\nで、誰に食わせるんだい？",
+    "en": "Thanks.\nSo, who are you feeding this to?"
+  },
+  {
+    "id": "ovl04_18ABC",
+    "offset": "0x18ABC",
+    "refs": [
+      "0x1B0D8"
+    ],
+    "orig_bytes": 40,
+    "max_bytes": 43,
+    "jp": "はい、ありがと。\n中のカードをみるわね。",
+    "en": "Sure, thanks!\nLet's see the cards inside."
+  },
+  {
+    "id": "ovl04_18AE8",
+    "offset": "0x18AE8",
+    "refs": [
+      "0x1B17C"
+    ],
+    "orig_bytes": 40,
+    "max_bytes": 43,
+    "jp": "ありがと。\nこれを誰にプレゼントするの？",
+    "en": "Thanks!\nWho are you giving this to?"
+  },
+  {
+    "id": "ovl04_18B14",
+    "offset": "0x18B14",
+    "refs": [
+      "0x1AF98"
+    ],
+    "orig_bytes": 42,
+    "max_bytes": 43,
+    "jp": "おう、待たせたな。\nおかげで修理できたぜ。",
+    "en": "Hey, sorry for the wait.\nGot it fixed thanks to you."
+  },
+  {
+    "id": "ovl04_18B40",
+    "offset": "0x18B40",
+    "refs": [
+      "0x1B030"
+    ],
+    "orig_bytes": 44,
+    "max_bytes": 47,
+    "jp": "好物なんだけど、\nもうこれ以上は食えないな。",
+    "en": "It's a favorite, all right,\nbut they can't eat any more."
+  },
+  {
+    "id": "ovl04_18B70",
+    "offset": "0x18B70",
+    "refs": [
+      "0x1B1B0"
+    ],
+    "orig_bytes": 44,
+    "max_bytes": 47,
+    "jp": "これは好きでも、嫌いでも\nどっちでもないの。",
+    "en": "They don't seem to love or\nhate this one either way."
+  },
+  {
+    "id": "ovl04_18BA0",
+    "offset": "0x18BA0",
+    "refs": [
+      "0x1B1AC"
+    ],
+    "orig_bytes": 46,
+    "max_bytes": 47,
+    "jp": "好きな物でも、\nもうこれ以上は食べられないわ。",
+    "en": "Even if it's their favorite,\nthey can't eat any more."
+  },
+  {
+    "id": "ovl04_18BD0",
+    "offset": "0x18BD0",
+    "refs": [
+      "0x1AF94"
+    ],
+    "orig_bytes": 46,
+    "max_bytes": 47,
+    "jp": "悪いな、まだ修理中だ。\nまた今度来てみてくれ。",
+    "en": "Sorry, still under repair.\nCheck back another time."
+  },
+  {
+    "id": "ovl04_18C00",
+    "offset": "0x18C00",
+    "refs": [
+      "0x1AFA4"
+    ],
+    "orig_bytes": 46,
+    "max_bytes": 47,
+    "jp": "ん？\nそこは今使用中だ。\n外でやって来てくれ。",
+    "en": "Hm?\nThat's in use right now.\nGo use one outside."
+  },
+  {
+    "id": "ovl04_18C30",
+    "offset": "0x18C30",
+    "refs": [
+      "0x1B060"
+    ],
+    "orig_bytes": 48,
+    "max_bytes": 51,
+    "jp": "ありがと、\nこれで品切れなの、また今度来てみて。",
+    "en": "Thanks! That's the last in stock.\nPlease check back another time."
+  },
+  {
+    "id": "ovl04_18C64",
+    "offset": "0x18C64",
+    "refs": [
+      "0x1B068"
+    ],
+    "orig_bytes": 48,
+    "max_bytes": 51,
+    "jp": "あれ？ポイントがたらないわ。\nほかのものにする？",
+    "en": "Huh? Not enough points.\nPick something else?"
+  },
+  {
+    "id": "ovl04_18C98",
+    "offset": "0x18C98",
+    "refs": [
+      "0x1B02C"
+    ],
+    "orig_bytes": 50,
+    "max_bytes": 51,
+    "jp": "嫌いな食べ物だけど、\nもうこれ以上は下がらないぞ。",
+    "en": "They hate this food, huh?\nWell, it can't drop any lower."
+  },
+  {
+    "id": "ovl04_18CCC",
+    "offset": "0x18CCC",
+    "refs": [
+      "0x1B1A8"
+    ],
+    "orig_bytes": 50,
+    "max_bytes": 51,
+    "jp": "苦手な食べ物だけど、\nもうこれ以上は下がらないわ。",
+    "en": "They really dislike this food,\nbut it can't drop any lower."
+  },
+  {
+    "id": "ovl04_18D00",
+    "offset": "0x18D00",
+    "refs": [
+      "0x1B0F8"
+    ],
+    "orig_bytes": 50,
+    "max_bytes": 51,
+    "jp": "えっ、あたしにテニスの試合に\n出てくれって言うの？",
+    "en": "Huh? You want me to play\nin a tennis match?"
+  },
+  {
+    "id": "ovl04_18D34",
+    "offset": "0x18D34",
+    "refs": [
+      "0x1AFA0"
+    ],
+    "orig_bytes": 50,
+    "max_bytes": 51,
+    "jp": "ありがとよ、\n修理にだしとくからまた来てみてくれ。",
+    "en": "Thanks.\nIt's out for repairs. Stop by later."
+  },
+  {
+    "id": "ovl04_18D68",
+    "offset": "0x18D68",
+    "refs": [
+      "0x1B064"
+    ],
+    "orig_bytes": 50,
+    "max_bytes": 51,
+    "jp": "ありがと、\n今のが最後のひとつ、これで売り切れよ。",
+    "en": "Thanks! That was the last one,\nso it's all sold out now."
+  },
+  {
+    "id": "ovl04_18D9C",
+    "offset": "0x18D9C",
+    "refs": [
+      "0x1AF6C"
+    ],
+    "orig_bytes": 52,
+    "max_bytes": 55,
+    "jp": "何？　このオレ様をコーチに\nやといたいって言うのか？",
+    "en": "What? You want to hire\nthe great me as your coach?"
+  },
+  {
+    "id": "ovl04_18DD4",
+    "offset": "0x18DD4",
+    "refs": [
+      "0x1AEE4"
+    ],
+    "orig_bytes": 52,
+    "max_bytes": 55,
+    "jp": "ありがとよ、\n今ので品切れだ、また後で来てみてくれ。",
+    "en": "Thanks. That's the last of 'em,\nso check back again later."
+  },
+  {
+    "id": "ovl04_18E0C",
+    "offset": "0x18E0C",
+    "refs": [
+      "0x1AEE8"
+    ],
+    "orig_bytes": 52,
+    "max_bytes": 55,
+    "jp": "ありがとよ、\n今のが最後のひとつ、これで売り切れだ。",
+    "en": "Thanks. That was the last one,\nso it's completely sold out."
+  },
+  {
+    "id": "ovl04_18E44",
+    "offset": "0x18E44",
+    "refs": [
+      "0x1B1A4"
+    ],
+    "orig_bytes": 54,
+    "max_bytes": 55,
+    "jp": "好きな食べ物だったけど、\nでも、もう効果はないみたい。",
+    "en": "It was their favorite food,\nbut it has no more effect now."
+  },
+  {
+    "id": "ovl04_18E7C",
+    "offset": "0x18E7C",
+    "refs": [
+      "0x1B098"
+    ],
+    "orig_bytes": 54,
+    "max_bytes": 55,
+    "jp": "今回開かれる中で最高難易度の団体戦ね。\nこれにするの？",
+    "en": "The toughest team event here.\nWould you like this one?"
+  },
+  {
+    "id": "ovl04_18EB4",
+    "offset": "0x18EB4",
+    "refs": [
+      "0x1AF78"
+    ],
+    "orig_bytes": 56,
+    "max_bytes": 59,
+    "jp": "なんだい、ひやかしなら声をかけるな！\nなんか買って行け！",
+    "en": "Hey, don't bug me if you're just\nbrowsing! Buy something!"
+  },
+  {
+    "id": "ovl04_18EF0",
+    "offset": "0x18EF0",
+    "refs": [
+      "0x1AF7C"
+    ],
+    "orig_bytes": 56,
+    "max_bytes": 59,
+    "jp": "何？　このオレ様にテニスの試合に\n出てくれって言うのか？",
+    "en": "What? You want the great me\nto step into a tennis match?"
+  },
+  {
+    "id": "ovl04_18F2C",
+    "offset": "0x18F2C",
+    "refs": [
+      "0x1AF88"
+    ],
+    "orig_bytes": 56,
+    "max_bytes": 59,
+    "jp": "なんだい、ひやかしなら声をかけるな！\nなんか買って行け！",
+    "en": "Hey, don't bug me if you're just\nbrowsing! Buy something!"
+  },
+  {
+    "id": "ovl04_18F68",
+    "offset": "0x18F68",
+    "refs": [
+      "0x1B054"
+    ],
+    "orig_bytes": 56,
+    "max_bytes": 59,
+    "jp": "それはもう売り切れよ。\nあなたが持って行ったので全部よ。",
+    "en": "That's all sold out now.\nYou bought every last one."
+  },
+  {
+    "id": "ovl04_18FA4",
+    "offset": "0x18FA4",
+    "refs": [
+      "0x1AEEC"
+    ],
+    "orig_bytes": 56,
+    "max_bytes": 59,
+    "jp": "なんだい、ポイントがたらないぜ。\nほかのものにするかい？",
+    "en": "Hey, you're short on points.\nWant something else?"
+  },
+  {
+    "id": "ovl04_18FE0",
+    "offset": "0x18FE0",
+    "refs": [
+      "0x1AF9C"
+    ],
+    "orig_bytes": 56,
+    "max_bytes": 59,
+    "jp": "あんたのおかげで直ったんだ、\nタダでどんどん聞いてくれ。",
+    "en": "It's working again thanks to you.\nListen all you want, on the house."
+  },
+  {
+    "id": "ovl04_1901C",
+    "offset": "0x1901C",
+    "refs": [
+      "0x1B100"
+    ],
+    "orig_bytes": 58,
+    "max_bytes": 59,
+    "jp": "ありがと、お礼にうんとがんばるわ。\nコートで声をかけてね。",
+    "en": "Thanks! I'll do my very best.\nJust call me on the court!"
+  },
+  {
+    "id": "ovl04_19058",
+    "offset": "0x19058",
+    "refs": [
+      "0x1AFB8"
+    ],
+    "orig_bytes": 58,
+    "max_bytes": 59,
+    "jp": "ここは地下庭球場だ。\n試合の前に、ルールの説明を聞くかい？",
+    "en": "This is the Underground Court.\nWant to hear the rules first?"
+  },
+  {
+    "id": "ovl04_19094",
+    "offset": "0x19094",
+    "refs": [
+      "0x1B028"
+    ],
+    "orig_bytes": 58,
+    "max_bytes": 59,
+    "jp": "好きな食べ物みたいだな。\nでも、もう効果はないみたいだぞ。",
+    "en": "Looks like their favorite food,\nbut it has no more effect now."
+  },
+  {
+    "id": "ovl04_190D0",
+    "offset": "0x190D0",
+    "refs": [
+      "0x1AF8C"
+    ],
+    "orig_bytes": 60,
+    "max_bytes": 63,
+    "jp": "なんだ、音楽を聞きたいのか？\n悪いな、それは今故障中なんだ。",
+    "en": "Oh, want to listen to some music?\nSorry, that thing's out of order."
+  },
+  {
+    "id": "ovl04_19110",
+    "offset": "0x19110",
+    "refs": [
+      "0x1AF74"
+    ],
+    "orig_bytes": 62,
+    "max_bytes": 63,
+    "jp": "よし、契約成立だ。コーチが必要な時は\nコートで声をかけてくれ。",
+    "en": "All right, deal's done.\nCall me on court if you need me."
+  },
+  {
+    "id": "ovl04_19150",
+    "offset": "0x19150",
+    "refs": [
+      "0x1AED8"
+    ],
+    "orig_bytes": 62,
+    "max_bytes": 63,
+    "jp": "そいつはみんな売り切れだ、\nあんたが持って行ったので全部だよ。",
+    "en": "That's completely sold out.\nYou bought all that I had."
+  },
+  {
+    "id": "ovl04_19190",
+    "offset": "0x19190",
+    "refs": [
+      "0x1AFC4"
+    ],
+    "orig_bytes": 62,
+    "max_bytes": 63,
+    "jp": "まずは第１試合。\n賭けポイントは１０００Ｐだ。\n挑戦するかい？",
+    "en": "First up, Match 1.\nThe bet is 1,000P.\nReady to take the challenge?"
+  },
+  {
+    "id": "ovl04_191D0",
+    "offset": "0x191D0",
+    "refs": [
+      "0x1AF84"
+    ],
+    "orig_bytes": 64,
+    "max_bytes": 67,
+    "jp": "よし、契約成立だ。オレの力が必要な時は\nいつでも声をかけてくれ。",
+    "en": "All right, deal's done. Whenever\nyou need my skills, just call me."
+  },
+  {
+    "id": "ovl04_19214",
+    "offset": "0x19214",
+    "refs": [
+      "0x1B108"
+    ],
+    "orig_bytes": 64,
+    "max_bytes": 67,
+    "jp": "ごめんね、それ壊れてるの。\n私にはわかんないからまた後で来てね。",
+    "en": "Sorry, that's broken right now.\nI can't fix it, so come back later."
+  },
+  {
+    "id": "ovl04_19258",
+    "offset": "0x19258",
+    "refs": [
+      "0x1B10C"
+    ],
+    "orig_bytes": 64,
+    "max_bytes": 67,
+    "jp": "ごめんね、それ壊れてるの。\n私にはわかんないからまた後で来てね。",
+    "en": "Sorry, that's broken right now.\nI can't fix it, so come back later."
+  },
+  {
+    "id": "ovl04_1929C",
+    "offset": "0x1929C",
+    "refs": [
+      "0x1B110"
+    ],
+    "orig_bytes": 64,
+    "max_bytes": 67,
+    "jp": "ごめんね、それ壊れてるの。\n私にはわかんないからまた後で来てね。",
+    "en": "Sorry, that's broken right now.\nI can't fix it, so come back later."
+  },
+  {
+    "id": "ovl04_192E0",
+    "offset": "0x192E0",
+    "refs": [
+      "0x1B114"
+    ],
+    "orig_bytes": 64,
+    "max_bytes": 67,
+    "jp": "ごめんね、それ壊れてるの。\n私にはわかんないからまた後で来てね。",
+    "en": "Sorry, that's broken right now.\nI can't fix it, so come back later."
+  },
+  {
+    "id": "ovl04_19324",
+    "offset": "0x19324",
+    "refs": [
+      "0x1B11C"
+    ],
+    "orig_bytes": 64,
+    "max_bytes": 67,
+    "jp": "ごめんね、それ壊れてるの。\n私にはわかんないからまた後で来てね。",
+    "en": "Sorry, that's broken right now.\nI can't fix it, so come back later."
+  },
+  {
+    "id": "ovl04_19368",
+    "offset": "0x19368",
+    "refs": [
+      "0x1B094"
+    ],
+    "orig_bytes": 64,
+    "max_bytes": 67,
+    "jp": "今回開かれる中で最高難易度の\nダブルスの大会ね。\nこれにするの？",
+    "en": "The toughest Doubles tournament\nbeing held here.\nWould you like this one?"
+  },
+  {
+    "id": "ovl04_193AC",
+    "offset": "0x193AC",
+    "refs": [
+      "0x1AF1C"
+    ],
+    "orig_bytes": 64,
+    "max_bytes": 67,
+    "jp": "今回開かれる中で最高難易度の大会、\n団体戦だ。\nこれにするのか？",
+    "en": "The toughest tournament here,\nTeam Match format.\nYou want this one?"
+  },
+  {
+    "id": "ovl04_193F0",
+    "offset": "0x193F0",
+    "refs": [
+      "0x1B090"
+    ],
+    "orig_bytes": 66,
+    "max_bytes": 67,
+    "jp": "今回開かれる中で最高難易度の\nシングルスの大会ね。\nこれにするの？",
+    "en": "The toughest Singles tournament\nbeing held here.\nWould you like this one?"
+  },
+  {
+    "id": "ovl04_19434",
+    "offset": "0x19434",
+    "refs": [
+      "0x1AF18"
+    ],
+    "orig_bytes": 66,
+    "max_bytes": 67,
+    "jp": "今回開かれる中で最高難易度の大会、\nダブルスだ。\nこれにするのか？",
+    "en": "The toughest tournament here,\nDoubles format.\nYou want this one?"
+  },
+  {
+    "id": "ovl04_19478",
+    "offset": "0x19478",
+    "refs": [
+      "0x1AF14"
+    ],
+    "orig_bytes": 68,
+    "max_bytes": 71,
+    "jp": "今回開かれる中で最高難易度の大会、\nシングルスだ。\nこれにするのか？",
+    "en": "The toughest tournament here,\nSingles format.\nYou want this one?"
+  },
+  {
+    "id": "ovl04_194C0",
+    "offset": "0x194C0",
+    "refs": [
+      "0x1AF34"
+    ],
+    "orig_bytes": 68,
+    "max_bytes": 71,
+    "jp": "必殺技が使いほうだい、ハードな大会、\nダブルスだ。\nこれにするのか？",
+    "en": "Unlimited specials, hardcore\nDoubles tournament.\nYou want this one?"
+  },
+  {
+    "id": "ovl04_19508",
+    "offset": "0x19508",
+    "refs": [
+      "0x1AF30"
+    ],
+    "orig_bytes": 70,
+    "max_bytes": 71,
+    "jp": "必殺技が使いほうだい、ハードな大会、\nシングルスだ。\nこれにするのか？",
+    "en": "Unlimited specials, hardcore\nSingles tournament.\nYou want this one?"
+  },
+  {
+    "id": "ovl04_19550",
+    "offset": "0x19550",
+    "refs": [
+      "0x1B0B0"
+    ],
+    "orig_bytes": 70,
+    "max_bytes": 71,
+    "jp": "必殺技が使いほうだいの、ハードな大会ね、\nダブルスよ。\nこれにするの？",
+    "en": "Unlimited specials in a hardcore\nDoubles tournament.\nWould you like this one?"
+  },
+  {
+    "id": "ovl04_19598",
+    "offset": "0x19598",
+    "refs": [
+      "0x1B0BC"
+    ],
+    "orig_bytes": 70,
+    "max_bytes": 71,
+    "jp": "３人でラケットが一本しか使えない\nトリオシングルスね。\nこれにするの？",
+    "en": "Trio Singles where 3 players\nshare just one racket.\nWould you like this one?"
+  },
+  {
+    "id": "ovl04_195E0",
+    "offset": "0x195E0",
+    "refs": [
+      "0x1AF58"
+    ],
+    "orig_bytes": 72,
+    "max_bytes": 75,
+    "jp": "トレーディングカードだ、\n１パック３００ポイントだが、\nこれにするかい？",
+    "en": "Trading Cards, huh?\n300 points per pack.\nWant to buy one?"
+  },
+  {
+    "id": "ovl04_1962C",
+    "offset": "0x1962C",
+    "refs": [
+      "0x1B050"
+    ],
+    "orig_bytes": 72,
+    "max_bytes": 75,
+    "jp": "ごめんね、それ今は品切れなの。\nまた入るかもしれないから、今度来てみて。",
+    "en": "Sorry, we're out of stock now.\nPlease check back again later."
+  },
+  {
+    "id": "ovl04_19678",
+    "offset": "0x19678",
+    "refs": [
+      "0x1B0A8"
+    ],
+    "orig_bytes": 72,
+    "max_bytes": 75,
+    "jp": "瞬時の判断力が試される、スピーディーな\n大会、団体戦ね。\nこれにするの？",
+    "en": "A fast-paced Team Match testing\nsplit-second judgment.\nWould you like this one?"
+  },
+  {
+    "id": "ovl04_196C4",
+    "offset": "0x196C4",
+    "refs": [
+      "0x1B0AC"
+    ],
+    "orig_bytes": 72,
+    "max_bytes": 75,
+    "jp": "必殺技が使いほうだいの、ハードな大会ね、\nシングルスよ。\nこれにするの？",
+    "en": "Unlimited specials in a hardcore\nSingles tournament.\nWould you like this one?"
+  },
+  {
+    "id": "ovl04_19710",
+    "offset": "0x19710",
+    "refs": [
+      "0x1AF40"
+    ],
+    "orig_bytes": 72,
+    "max_bytes": 75,
+    "jp": "３人でラケットが一本しか使えない\nトリオシングルスだ。\nこれにするのか？",
+    "en": "Trio Singles where 3 players\nshare just one racket.\nYou want this one?"
+  },
+  {
+    "id": "ovl04_1975C",
+    "offset": "0x1975C",
+    "refs": [
+      "0x1B0C0"
+    ],
+    "orig_bytes": 72,
+    "max_bytes": 75,
+    "jp": "今回開かれる中で最高難易度の大会、\nトリオシングルスね。\nこれにするの？",
+    "en": "The toughest tournament here,\nTrio Singles format.\nWould you like this one?"
+  },
+  {
+    "id": "ovl04_197A8",
+    "offset": "0x197A8",
+    "refs": [
+      "0x1B0C8"
+    ],
+    "orig_bytes": 74,
+    "max_bytes": 75,
+    "jp": "必殺技が使いほうだい、ハードな大会、\nトリオシングルスね。\nこれにするの？",
+    "en": "Unlimited specials, hardcore\nTrio Singles tournament.\nWould you like this one?"
+  },
+  {
+    "id": "ovl04_197F4",
+    "offset": "0x197F4",
+    "refs": [
+      "0x1B120"
+    ],
+    "orig_bytes": 74,
+    "max_bytes": 75,
+    "jp": "ごめんね、そこ使えないのよ。\nスミスコーチが絶対に他人を\n近づけるなって。",
+    "en": "Sorry, you can't use that.\nCoach Smith told me never to\nlet anyone near it."
+  },
+  {
+    "id": "ovl04_19840",
+    "offset": "0x19840",
+    "refs": [
+      "0x1B124"
+    ],
+    "orig_bytes": 74,
+    "max_bytes": 75,
+    "jp": "ごめんね、そこ使えないのよ。\nスミスコーチが絶対に他人を\n近づけるなって。",
+    "en": "Sorry, you can't use that.\nCoach Smith told me never to\nlet anyone near it."
+  },
+  {
+    "id": "ovl04_1988C",
+    "offset": "0x1988C",
+    "refs": [
+      "0x1B0A0"
+    ],
+    "orig_bytes": 74,
+    "max_bytes": 75,
+    "jp": "瞬時の判断力が試される、スピーディーな\n大会、ダブルスね。\nこれにするの？",
+    "en": "A fast-paced Doubles event\ntesting split-second judgment.\nWould you like this one?"
+  },
+  {
+    "id": "ovl04_198D8",
+    "offset": "0x198D8",
+    "refs": [
+      "0x1AF2C"
+    ],
+    "orig_bytes": 74,
+    "max_bytes": 75,
+    "jp": "瞬時の判断力が試される、スピーディーな\n大会、団体戦だ。\nこれにするのか？",
+    "en": "A fast-paced Team Match testing\nsplit-second judgment.\nYou want this one?"
+  },
+  {
+    "id": "ovl04_19924",
+    "offset": "0x19924",
+    "refs": [
+      "0x1AF44"
+    ],
+    "orig_bytes": 74,
+    "max_bytes": 75,
+    "jp": "今回開かれる中で最高難易度の大会、\nトリオシングルスだ。\nこれにするのか？",
+    "en": "The toughest tournament here,\nTrio Singles format.\nYou want this one?"
+  },
+  {
+    "id": "ovl04_19970",
+    "offset": "0x19970",
+    "refs": [
+      "0x1AF4C"
+    ],
+    "orig_bytes": 76,
+    "max_bytes": 79,
+    "jp": "必殺技が使いほうだい、ハードな大会、\nトリオシングルスだ。\nこれにするのか？",
+    "en": "Unlimited specials, hardcore\nTrio Singles tournament.\nYou want this one?"
+  },
+  {
+    "id": "ovl04_199C0",
+    "offset": "0x199C0",
+    "refs": [
+      "0x1B0D0"
+    ],
+    "orig_bytes": 76,
+    "max_bytes": 79,
+    "jp": "今回開かれる中で最高難易度の大会、\nサバイバルシングルスね。\nこれにするの？",
+    "en": "The toughest tournament here,\nSurvival Singles format.\nWould you like this one?"
+  },
+  {
+    "id": "ovl04_19A10",
+    "offset": "0x19A10",
+    "refs": [
+      "0x1B0D4"
+    ],
+    "orig_bytes": 76,
+    "max_bytes": 79,
+    "jp": "トレーディングカードのパックね。\n１パック３００ポイントよ、\nこれにするの？",
+    "en": "A Trading Card pack!\nIt's 300 points per pack.\nWould you like one?"
+  },
+  {
+    "id": "ovl04_19A60",
+    "offset": "0x19A60",
+    "refs": [
+      "0x1AED4"
+    ],
+    "orig_bytes": 76,
+    "max_bytes": 79,
+    "jp": "悪いな、そいつは今品切れ中なんだ、\nまた仕入れておくから、今度来てみてくれ。",
+    "en": "Sorry, I'm out of stock now.\nI'll restock, so stop by later."
+  },
+  {
+    "id": "ovl04_19AB0",
+    "offset": "0x19AB0",
+    "refs": [
+      "0x1B09C"
+    ],
+    "orig_bytes": 76,
+    "max_bytes": 79,
+    "jp": "瞬時の判断力が試される、スピーディーな\n大会、シングルスね。\nこれにするの？",
+    "en": "A fast-paced Singles tournament\ntesting split-second judgment.\nWould you like this one?"
+  },
+  {
+    "id": "ovl04_19B00",
+    "offset": "0x19B00",
+    "refs": [
+      "0x1AF24"
+    ],
+    "orig_bytes": 76,
+    "max_bytes": 79,
+    "jp": "瞬時の判断力が試される、スピーディーな\n大会、ダブルスだ。\nこれにするのか？",
+    "en": "A fast-paced Doubles event\ntesting split-second judgment.\nYou want this one?"
+  },
+  {
+    "id": "ovl04_19B50",
+    "offset": "0x19B50",
+    "refs": [
+      "0x1AF38"
+    ],
+    "orig_bytes": 76,
+    "max_bytes": 79,
+    "jp": "そ、それは…\n究極のサバイバルデスマッチ…\n本当にいいんだな？後悔しないな？",
+    "en": "Th-That's...\nThe Survival Deathmatch...\nYou sure? No regrets?"
+  },
+  {
+    "id": "ovl04_19BA0",
+    "offset": "0x19BA0",
+    "refs": [
+      "0x1AF54"
+    ],
+    "orig_bytes": 78,
+    "max_bytes": 79,
+    "jp": "今回開かれる中で最高難易度の大会、\nサバイバルシングルスだ。\nこれにするのか？",
+    "en": "The toughest tournament here,\nSurvival Singles format.\nYou want this one?"
+  },
+  {
+    "id": "ovl04_19BF0",
+    "offset": "0x19BF0",
+    "refs": [
+      "0x1AFD8"
+    ],
+    "orig_bytes": 78,
+    "max_bytes": 79,
+    "jp": "おめでとうございます！\n最終試合正解です！\n５２４２８８０００Ｐ\nになります。",
+    "en": "Congratulations!\nYou won the Final Match!\nYour payout is\n524,288,000P!"
+  },
+  {
+    "id": "ovl04_19C40",
+    "offset": "0x19C40",
+    "refs": [
+      "0x1AFF4"
+    ],
+    "orig_bytes": 78,
+    "max_bytes": 79,
+    "jp": "驚いたな、\nここまで来たのはあんたが始めてだよ。\nよかったらまた来てくれよな。",
+    "en": "Well, I'll be...\nYou're the first to make it this far.\nCome back anytime, kid."
+  },
+  {
+    "id": "ovl04_19C90",
+    "offset": "0x19C90",
+    "refs": [
+      "0x1B08C"
+    ],
+    "orig_bytes": 78,
+    "max_bytes": 79,
+    "jp": "ラケットを一本しか持って行けない、\n一発勝負の大会、団体戦ね。\nこれにするの？",
+    "en": "A one-shot Team Match with only\na single racket allowed.\nWould you like this one?"
+  },
+  {
+    "id": "ovl04_19CE0",
+    "offset": "0x19CE0",
+    "refs": [
+      "0x1AF20"
+    ],
+    "orig_bytes": 78,
+    "max_bytes": 79,
+    "jp": "瞬時の判断力が試される、スピーディーな\n大会、シングルスだ。\nこれにするのか？",
+    "en": "A fast-paced Singles tournament\ntesting split-second judgment.\nYou want this one?"
+  },
+  {
+    "id": "ovl04_19D30",
+    "offset": "0x19D30",
+    "refs": [
+      "0x1B0B4"
+    ],
+    "orig_bytes": 78,
+    "max_bytes": 79,
+    "jp": "えっ、そ、それは…\n究極のサバイバルデスマッチ…\nあぶないわよ？本当にいいの？",
+    "en": "Eek! Th-That's...\nThe Survival Deathmatch...\nIt's dangerous! Are you sure?"
+  },
+  {
+    "id": "ovl04_19D80",
+    "offset": "0x19D80",
+    "refs": [
+      "0x1B0CC"
+    ],
+    "orig_bytes": 80,
+    "max_bytes": 83,
+    "jp": "サバイバルシングルス、シングルス３試合\nで行われる勝ち抜き戦ね。\nこれにするの？",
+    "en": "Survival Singles: a 3-match\nelimination gauntlet.\nWould you like this one?"
+  },
+  {
+    "id": "ovl04_19DD4",
+    "offset": "0x19DD4",
+    "refs": [
+      "0x1B088"
+    ],
+    "orig_bytes": 80,
+    "max_bytes": 83,
+    "jp": "ラケットを一本しか持って行けない、\n一発勝負の大会、ダブルスね。\nこれにするの？",
+    "en": "A one-shot Doubles event with\nonly one racket allowed.\nWould you like this one?"
+  },
+  {
+    "id": "ovl04_19E28",
+    "offset": "0x19E28",
+    "refs": [
+      "0x1AF10"
+    ],
+    "orig_bytes": 80,
+    "max_bytes": 83,
+    "jp": "ラケットを一本しか持って行けない、\n一発勝負の大会、団体戦だ。\nこれにするのか？",
+    "en": "A one-shot Team Match with only\na single racket allowed.\nYou want this one?"
+  },
+  {
+    "id": "ovl04_19E7C",
+    "offset": "0x19E7C",
+    "refs": [
+      "0x1AFB0"
+    ],
+    "orig_bytes": 80,
+    "max_bytes": 83,
+    "jp": "おっと、そこへ行くのかい？\nまあ、みぐるみはがされないように\n気をつけるんだな。",
+    "en": "Oh, heading down there?\nJust try not to get cleaned out\nof everything you've got."
+  },
+  {
+    "id": "ovl04_19ED0",
+    "offset": "0x19ED0",
+    "refs": [
+      "0x1B0C4"
+    ],
+    "orig_bytes": 82,
+    "max_bytes": 83,
+    "jp": "瞬時の判断力が試される、スピーディーな\n大会、トリオシングルスね。\nこれにするの？",
+    "en": "A fast-paced Trio Singles event\ntesting split-second judgment.\nWould you like this one?"
+  },
+  {
+    "id": "ovl04_19F24",
+    "offset": "0x19F24",
+    "refs": [
+      "0x1AF50"
+    ],
+    "orig_bytes": 82,
+    "max_bytes": 83,
+    "jp": "サバイバルシングルス、シングルス３試合\nで行われる勝ち抜き戦だ。\nこれにするのか？",
+    "en": "Survival Singles: a 3-match\nelimination gauntlet.\nYou want this one?"
+  },
+  {
+    "id": "ovl04_19F78",
+    "offset": "0x19F78",
+    "refs": [
+      "0x1B048"
+    ],
+    "orig_bytes": 82,
+    "max_bytes": 83,
+    "jp": "あら、いらっしゃい。\nスミスコーチがいそがしい時にバイトに\n来てるの、よろしくね。",
+    "en": "Oh, welcome!\nI help out when Coach Smith\nis busy. Nice to meet you!"
+  },
+  {
+    "id": "ovl04_19FCC",
+    "offset": "0x19FCC",
+    "refs": [
+      "0x1AFA8"
+    ],
+    "orig_bytes": 82,
+    "max_bytes": 83,
+    "jp": "ほう、そこへ行きたいのか？\n会員証が１０００００ポイントだが、\nそれでもいいかい？",
+    "en": "Oh, so you want to go in?\nA card is 100,000 points.\nStill want in?"
+  },
+  {
+    "id": "ovl04_1A020",
+    "offset": "0x1A020",
+    "refs": [
+      "0x1B084"
+    ],
+    "orig_bytes": 82,
+    "max_bytes": 83,
+    "jp": "ラケットを一本しか持って行けない、\n一発勝負の大会、シングルスね。\nこれにするの？",
+    "en": "A one-shot Singles event with\nonly one racket allowed.\nWould you like this one?"
+  },
+  {
+    "id": "ovl04_1A074",
+    "offset": "0x1A074",
+    "refs": [
+      "0x1AF0C"
+    ],
+    "orig_bytes": 82,
+    "max_bytes": 83,
+    "jp": "ラケットを一本しか持って行けない、\n一発勝負の大会、ダブルスだ。\nこれにするのか？",
+    "en": "A one-shot Doubles event with\nonly one racket allowed.\nYou want this one?"
+  },
+  {
+    "id": "ovl04_1A0C8",
+    "offset": "0x1A0C8",
+    "refs": [
+      "0x1B104"
+    ],
+    "orig_bytes": 84,
+    "max_bytes": 87,
+    "jp": "え、なんだ、やめるの？\nまあ、それもいいわね。\nそれより、ほかにも何かほしい物ある？",
+    "en": "Oh, changed your mind?\nWell, that's fine too.\nWant anything else instead?"
+  },
+  {
+    "id": "ovl04_1A120",
+    "offset": "0x1A120",
+    "refs": [
+      "0x1B07C"
+    ],
+    "orig_bytes": 84,
+    "max_bytes": 87,
+    "jp": "オープンカップダブルス、年齢・性別を\n問わず誰でも参加できる大会ね。\nこれにするの？",
+    "en": "Open Cup Doubles: open to all,\nregardless of age or gender.\nWould you like this one?"
+  },
+  {
+    "id": "ovl04_1A178",
+    "offset": "0x1A178",
+    "refs": [
+      "0x1AF08"
+    ],
+    "orig_bytes": 84,
+    "max_bytes": 87,
+    "jp": "ラケットを一本しか持って行けない、\n一発勝負の大会、シングルスだ。\nこれにするのか？",
+    "en": "A one-shot Singles event with\nonly one racket allowed.\nYou want this one?"
+  },
+  {
+    "id": "ovl04_1A1D0",
+    "offset": "0x1A1D0",
+    "refs": [
+      "0x1B12C"
+    ],
+    "orig_bytes": 84,
+    "max_bytes": 87,
+    "jp": "ごめんね、そこ使えないのよ。\nえ、会員証？なにそれ。\nスミスコーチのいる時に来てね。",
+    "en": "Sorry, you can't use that.\nA member card? What's that?\nCome when Coach Smith is in."
+  },
+  {
+    "id": "ovl04_1A228",
+    "offset": "0x1A228",
+    "refs": [
+      "0x1B130"
+    ],
+    "orig_bytes": 84,
+    "max_bytes": 87,
+    "jp": "ごめんね、そこ使えないのよ。\nえ、会員証？なにそれ。\nスミスコーチのいる時に来てね。",
+    "en": "Sorry, you can't use that.\nA member card? What's that?\nCome when Coach Smith is in."
+  },
+  {
+    "id": "ovl04_1A280",
+    "offset": "0x1A280",
+    "refs": [
+      "0x1AF3C"
+    ],
+    "orig_bytes": 84,
+    "max_bytes": 87,
+    "jp": "トリオシングルス、３人で交代でひとつの\n試合を行う変則マッチだ。\nためしてみるかい？",
+    "en": "Trio Singles: a special match\nwhere 3 players tag in and out.\nWant to try it?"
+  },
+  {
+    "id": "ovl04_1A2D8",
+    "offset": "0x1A2D8",
+    "refs": [
+      "0x1B0B8"
+    ],
+    "orig_bytes": 84,
+    "max_bytes": 87,
+    "jp": "トリオシングルス、これは３人交代で\nひとつの試合を行う変則マッチね。\n出場してみる？",
+    "en": "Trio Singles: a special match\nwhere 3 players tag in and out.\nWant to enter?"
+  },
+  {
+    "id": "ovl04_1A330",
+    "offset": "0x1A330",
+    "refs": [
+      "0x1AF48"
+    ],
+    "orig_bytes": 84,
+    "max_bytes": 87,
+    "jp": "瞬時の判断力が試される、スピーディーな\n大会、トリオシングルスだ。\nこれにするのか？",
+    "en": "A fast-paced Trio Singles event\ntesting split-second judgment.\nYou want this one?"
+  },
+  {
+    "id": "ovl04_1A388",
+    "offset": "0x1A388",
+    "refs": [
+      "0x1AF64"
+    ],
+    "orig_bytes": 86,
+    "max_bytes": 87,
+    "jp": "いろんなアイテム類だ。何が起こるかは\n自分で色々ためしてみてくれ。\n商品を見てみるか？",
+    "en": "All kinds of items here. Try them\nout yourself to see what they do.\nWant to take a look?"
+  },
+  {
+    "id": "ovl04_1A3E0",
+    "offset": "0x1A3E0",
+    "refs": [
+      "0x1B074"
+    ],
+    "orig_bytes": 86,
+    "max_bytes": 87,
+    "jp": "トップオブレフティー、左利き選手だけが\n参加できるシングルスの大会ね。\nこれにするの？",
+    "en": "Top of Lefty: a Singles event\nfor left-handed players only.\nWould you like this one?"
+  },
+  {
+    "id": "ovl04_1A438",
+    "offset": "0x1A438",
+    "refs": [
+      "0x1B078"
+    ],
+    "orig_bytes": 86,
+    "max_bytes": 87,
+    "jp": "オープンカップシングルス、年齢・性別を\n問わず誰でも参加できる大会ね。\nこれにするの？",
+    "en": "Open Cup Singles: open to all,\nregardless of age or gender.\nWould you like this one?"
+  },
+  {
+    "id": "ovl04_1A490",
+    "offset": "0x1A490",
+    "refs": [
+      "0x1AF00"
+    ],
+    "orig_bytes": 86,
+    "max_bytes": 87,
+    "jp": "オープンカップダブルス、年齢・性別を\n問わず誰でも参加できる大会だ。\nこれにするのか？",
+    "en": "Open Cup Doubles: open to all,\nregardless of age or gender.\nYou want this one?"
+  },
+  {
+    "id": "ovl04_1A4E8",
+    "offset": "0x1A4E8",
+    "refs": [
+      "0x1B080"
+    ],
+    "orig_bytes": 86,
+    "max_bytes": 87,
+    "jp": "オープンカップチームス、年齢・性別を\n問わず誰でも参加できる団体戦ね。\nこれにするの？",
+    "en": "Open Cup Teams: a team event\nopen to any age or gender.\nWould you like this one?"
+  },
+  {
+    "id": "ovl04_1A540",
+    "offset": "0x1A540",
+    "refs": [
+      "0x1B0A4"
+    ],
+    "orig_bytes": 86,
+    "max_bytes": 87,
+    "jp": "瞬時の判断力が試される、スピーディーな\n大会、サバイバルシングルスね。\nこれにするの？",
+    "en": "A fast-paced Survival Singles\ntesting split-second judgment.\nWould you like this one?"
+  },
+  {
+    "id": "ovl04_1A598",
+    "offset": "0x1A598",
+    "refs": [
+      "0x1AEF8"
+    ],
+    "orig_bytes": 88,
+    "max_bytes": 91,
+    "jp": "トップオブレフティー、左利き選手のみが\n参加できるシングルスの大会だ。\nこれにするのか？",
+    "en": "Top of Lefty: a Singles event\nfor left-handed players only.\nYou want this one?"
+  },
+  {
+    "id": "ovl04_1A5F4",
+    "offset": "0x1A5F4",
+    "refs": [
+      "0x1AEFC"
+    ],
+    "orig_bytes": 88,
+    "max_bytes": 91,
+    "jp": "オープンカップシングルス、年齢・性別を\n問わず誰でも参加できる大会だ。\nこれにするのか？",
+    "en": "Open Cup Singles: open to all,\nregardless of age or gender.\nYou want this one?"
+  },
+  {
+    "id": "ovl04_1A650",
+    "offset": "0x1A650",
+    "refs": [
+      "0x1AF04"
+    ],
+    "orig_bytes": 88,
+    "max_bytes": 91,
+    "jp": "オープンカップチームス、年齢・性別を\n問わず誰でも参加できる団体戦だ。\nこれにするのか？",
+    "en": "Open Cup Teams: a team event\nopen to any age or gender.\nYou want this one?"
+  },
+  {
+    "id": "ovl04_1A6AC",
+    "offset": "0x1A6AC",
+    "refs": [
+      "0x1AF28"
+    ],
+    "orig_bytes": 88,
+    "max_bytes": 91,
+    "jp": "瞬時の判断力が試される、スピーディーな\n大会、サバイバルシングルスだ。\nこれにするのか？",
+    "en": "A fast-paced Survival Singles\ntesting split-second judgment.\nYou want this one?"
+  },
+  {
+    "id": "ovl04_1A708",
+    "offset": "0x1A708",
+    "refs": [
+      "0x1B0E0"
+    ],
+    "orig_bytes": 90,
+    "max_bytes": 91,
+    "jp": "ここにある物は、何に使うかよく分からない\nから自分で色々ためしてみてね。\n商品を見てみる？",
+    "en": "I'm not sure what all these do,\nso try them out yourself!\nWant to look at the goods?"
+  },
+  {
+    "id": "ovl04_1A764",
+    "offset": "0x1A764",
+    "refs": [
+      "0x1AEF4"
+    ],
+    "orig_bytes": 90,
+    "max_bytes": 91,
+    "jp": "いろんなテニス大会の出場チケットだ\nパスになっているから、何度でも使えるぜ。\n見てみるか？",
+    "en": "Entry tickets for tennis events.\nReusable passes. Take a look?"
+  },
+  {
+    "id": "ovl04_1A7C0",
+    "offset": "0x1A7C0",
+    "refs": [
+      "0x1AFB4"
+    ],
+    "orig_bytes": 90,
+    "max_bytes": 91,
+    "jp": "おっと、そこには賭けるポイントを持って\nいないと行けないんだ。\nどっかでかせいでから来な。",
+    "en": "Whoa there, you need points to\nbet if you want to go in there.\nGo earn some first."
+  },
+  {
+    "id": "ovl04_1A81C",
+    "offset": "0x1A81C",
+    "refs": [
+      "0x1AF70"
+    ],
+    "orig_bytes": 92,
+    "max_bytes": 95,
+    "jp": "オレは高いぜ。２００００００ポイントだ。\nそれでもよかったら、コーチしてやろう。\nどうする？",
+    "en": "I don't come cheap: 2,000,000\npoints. Pay up and I'll coach you.\nWhat do you say?"
+  },
+  {
+    "id": "ovl04_1A87C",
+    "offset": "0x1A87C",
+    "refs": [
+      "0x1AECC"
+    ],
+    "orig_bytes": 94,
+    "max_bytes": 95,
+    "jp": "ヘイ、ボーイ。こんなとこまでよく来たな\n何か欲しいものがあったら、ポイントと\n交換してやるぜ。",
+    "en": "Hey, kid. You came all this way.\nIf you see anything you want,\nI'll trade it for your points."
+  },
+  {
+    "id": "ovl04_1A8DC",
+    "offset": "0x1A8DC",
+    "refs": [
+      "0x1AF90"
+    ],
+    "orig_bytes": 94,
+    "max_bytes": 95,
+    "jp": "どうしても音楽を聞きたいって？\nそれなら、こいつの修理代を払ってくれよ\n３０００００ポイントだ",
+    "en": "You really want to hear music?\nThen cover the repair bill for me.\nIt'll cost 300,000 points."
+  },
+  {
+    "id": "ovl04_1A93C",
+    "offset": "0x1A93C",
+    "refs": [
+      "0x1AFAC"
+    ],
+    "orig_bytes": 98,
+    "max_bytes": 99,
+    "jp": "ありがとよ、会員証だ。\nこれがあれば、何度でも入れるぜ。\nとりあえず、今回はオレが案内してやろう。",
+    "en": "Thanks, here's your card.\nWith this, you can enter anytime.\nI'll show you in this once."
+  },
+  {
+    "id": "ovl04_1A9A0",
+    "offset": "0x1A9A0",
+    "refs": [
+      "0x1B174"
+    ],
+    "orig_bytes": 98,
+    "max_bytes": 99,
+    "jp": "ダブルスパートナーの好きな食物を\nプレゼントすればダブルススキルを\nアップできるの。ためしてみる？",
+    "en": "Gift your Doubles partner their\nfavorite food to boost your\nDoubles Skill. Want to try?"
+  },
+  {
+    "id": "ovl04_1AA04",
+    "offset": "0x1AA04",
+    "refs": [
+      "0x1AFF8"
+    ],
+    "orig_bytes": 100,
+    "max_bytes": 103,
+    "jp": "食べ物だ。ダブルスパートナーに好みの物を\nあげればダブルススキルをアップできるぞ。\nためしてみるか？",
+    "en": "Food! Give your Doubles partner\nwhat they like to raise your\nDoubles Skill. Want to try?"
+  },
+  {
+    "id": "ovl04_1AA6C",
+    "offset": "0x1AA6C",
+    "refs": [
+      "0x1AF80"
+    ],
+    "orig_bytes": 102,
+    "max_bytes": 103,
+    "jp": "こう見えても、もと世界ランキング\nプレイヤーだ、オレは高いぜ。\n５０００００００ポイントだ。どうする？",
+    "en": "I may not look it, but I was\nworld-ranked! 50,000,000 pts.\nWhat do you say?"
+  },
+  {
+    "id": "ovl04_1AAD4",
+    "offset": "0x1AAD4",
+    "refs": [
+      "0x1B0FC"
+    ],
+    "orig_bytes": 104,
+    "max_bytes": 107,
+    "jp": "バイトして学費をかせがなきゃいけないの、\nでも、９０００００００ポイント出して\nくれたら出てもいいわよ。",
+    "en": "I need tuition money, so...\nFor 90,000,000 points,\nI guess I could play."
+  },
+  {
+    "id": "ovl04_1AB40",
+    "offset": "0x1AB40",
+    "refs": [
+      "0x1B118"
+    ],
+    "orig_bytes": 110,
+    "max_bytes": 111,
+    "jp": "修理してくれた人が来たらタダで使わせて\nあげてくれって言われてたけど、\nあなたなの？　どうぞ、どんどん使って。",
+    "en": "I was told to let whoever fixed it\nuse it for free--was that you?\nGo right ahead and enjoy!"
+  },
+  {
+    "id": "ovl04_1ABB0",
+    "offset": "0x1ABB0",
+    "refs": [
+      "0x1B070"
+    ],
+    "orig_bytes": 110,
+    "max_bytes": 111,
+    "jp": "ここにあるのはテニス大会の出場チケットよ\nちょっと高いようだけど一度買えば\n何度でも使えるらしいわ。見てみる？",
+    "en": "Tournament entry tickets.\nPricey, but buy once and\nreuse them. Take a look?"
+  },
+  {
+    "id": "ovl04_1AC20",
+    "offset": "0x1AC20",
+    "refs": [
+      "0x1AFD4"
+    ],
+    "orig_bytes": 124,
+    "max_bytes": 127,
+    "jp": "おめでとう！ここでやめれば、\n２６２１４４０００Ｐ\n次は最終試合です、倍の\n５２４２８８０００Ｐ\nになります。挑戦しますか？",
+    "en": "Congrats! Cash out now for\n262,144,000P!\nNext is the Final Match for double:\n524,288,000P!\nTake the challenge?"
+  },
+  {
+    "id": "ovl04_1ACA0",
+    "offset": "0x1ACA0",
+    "refs": [
+      "0x1AFC0"
+    ],
+    "orig_bytes": 222,
+    "max_bytes": 223,
+    "jp": "上画面\n対戦の組み合わせが表示されます。\n下画面\nその試合のルールが表示されます。\nルールは試合ごとに変わります。\n現在の所持ポイントと賭けポイントが\n表示されます。\nタッチパネルで、どちらの選手に賭けるか\n選んでください",
+    "en": "Top Screen\nDisplays the match lineup.\nBottom Screen\nShows the rules for this match.\nRules change with every match.\nYour current points and the bet\namount are shown here.\nUse the Touch Screen to choose\nwhich player to bet on."
+  },
+  {
+    "id": "ovl04_1AD80",
+    "offset": "0x1AD80",
+    "refs": [
+      "0x1AFBC"
+    ],
+    "orig_bytes": 326,
+    "max_bytes": 327,
+    "jp": "ここでは、自分で試合を行うのではなく\n試合している２人の選手に自分のポイント\nを賭けて勝負を行います。自分が賭けた方の\n選手が勝てば、そのポイントがもらえます\n逆に負ければ、その分のポイントがマイナス\nになる単純なルールです。\n試合が進む毎にもらえるポイントは倍に\nなって行きますが、自分の所持金以上は\n賭ける事ができません。",
+    "en": "Instead of playing yourself,\nbet your points on which of\nthe two players will win.\nIf your pick wins,\nyou win those points.\nIf they lose, you lose them--\nit's a simple rule.\nThe payout doubles each match,\nbut you can't bet past your own."
   },
   {
     "id": "ovl04_1B1C0",

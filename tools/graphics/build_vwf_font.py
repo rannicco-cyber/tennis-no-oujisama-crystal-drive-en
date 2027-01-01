@@ -346,8 +346,14 @@ def report_pixel_widths(widths, d4, d5, d6):
     for w, eid, txt in e_ws[:10]:
         print(f"    {w:3d}px  {eid}: {txt}")
 
-    print("\n=== OVL_04 shop pixel widths (top 15) ===")
-    s_ws = sorted([(px_width(e["en"]), len(e["en"]), e["max_bytes"], e["id"], e["en"]) for e in d4], reverse=True)
+    print("\n=== OVL_04 shop pixel widths (max per line, top 15) ===")
+    s_ws = sorted(
+        [
+            (max((px_width(ln) for ln in e["en"].split("\n")), default=0), len(e["en"]), e["max_bytes"], e["id"], e["en"].replace("\n", "\\n"))
+            for e in d4
+        ],
+        reverse=True,
+    )
     for w, nb, mb, eid, txt in s_ws[:15]:
         print(f"    {w:3d}px ({nb:2d}/{mb:2d}B)  {eid}: {txt}")
 

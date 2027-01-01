@@ -26,6 +26,12 @@ EXPECTED_GFX_ARCHIVES = [
     ("data/shop/OK.narc", os.path.join(WORK, "gfx_en_packed", "shop", "OK.narc")),
     ("data/shop/WC.narc", os.path.join(WORK, "gfx_en_packed", "shop", "WC.narc")),
     ("data/shop/YES.narc", os.path.join(WORK, "gfx_en_packed", "shop", "YES.narc")),
+    ("data/shop/shop_common_obj.narc", os.path.join(WORK, "gfx_en_packed", "shop", "shop_common_obj.narc")),
+    ("data/shop/shop_under_common_obj.narc", os.path.join(WORK, "gfx_en_packed", "shop", "shop_under_common_obj.narc")),
+    ("data/shop/shop_name_obj.narc", os.path.join(WORK, "gfx_en_packed", "shop", "shop_name_obj.narc")),
+    ("data/shop/ut_bg02.narc", os.path.join(WORK, "gfx_en_packed", "shop", "ut_bg02.narc")),
+    ("data/shop/ut_bg03.narc", os.path.join(WORK, "gfx_en_packed", "shop", "ut_bg03.narc")),
+    ("data/shop/ut_bg04.narc", os.path.join(WORK, "gfx_en_packed", "shop", "ut_bg04.narc")),
 ]
 EXPECTED_MENU_MAPS = [
     ("data/menu/OPTION2005MAP.bin", os.path.join(WORK, "gfx_en_packed", "menu", "OPTION2005MAP.bin")),

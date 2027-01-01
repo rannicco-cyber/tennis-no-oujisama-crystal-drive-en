@@ -797,4 +797,6 @@ if __name__ == "__main__":
     translate_option_and_rule_maps()
     from translate_menus import translate_team_tactics_solo_maps
     translate_team_tactics_solo_maps()
+    from translate_shop_gfx import translate_all_shop_extra_gfx
+    translate_all_shop_extra_gfx()
     make_preview_sheets()

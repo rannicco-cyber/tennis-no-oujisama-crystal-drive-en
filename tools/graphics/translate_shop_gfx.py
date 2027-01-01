@@ -11,6 +11,7 @@ Handles:
 import os
 import struct
 import sys
+from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "tools", "pydeps"))
@@ -293,8 +294,9 @@ def _render_char_name_left(txt, max_w=60):
     return grid
 
 
-def translate_shop_common_obj():
-    p = os.path.join(SHOP_FS, "shop_common_obj.narc")
+def translate_shop_common_obj(shop_fs=SHOP_FS, shop_out=SHOP_OUT):
+    os.makedirs(shop_out, exist_ok=True)
+    p = os.path.join(shop_fs, "shop_common_obj.narc")
     orig = open(p, "rb").read()
     subs = parse_narc(orig)
     hdr = subs[5][:24]
@@ -307,7 +309,7 @@ def translate_shop_common_obj():
     assert len(subs[5]) == len(parse_narc(orig)[5])
 
     packed = pack_narc(subs, orig_narc=orig)
-    with open(os.path.join(SHOP_OUT, "shop_common_obj.narc"), "wb") as f:
+    with open(os.path.join(shop_out, "shop_common_obj.narc"), "wb") as f:
         f.write(packed)
     print(f"  shop_common_obj.narc translated: grp1 YES/NO ({len(packed)}B)")
     return [
@@ -316,8 +318,9 @@ def translate_shop_common_obj():
     ]
 
 
-def translate_shop_under_common_obj():
-    p = os.path.join(SHOP_FS, "shop_under_common_obj.narc")
+def translate_shop_under_common_obj(shop_fs=SHOP_FS, shop_out=SHOP_OUT):
+    os.makedirs(shop_out, exist_ok=True)
+    p = os.path.join(shop_fs, "shop_under_common_obj.narc")
     orig = open(p, "rb").read()
     subs = parse_narc(orig)
     orig_subs = list(subs)
@@ -363,7 +366,7 @@ def translate_shop_under_common_obj():
         assert len(subs[idx]) == len(orig_subs[idx])
 
     packed = pack_narc(subs, orig_narc=orig)
-    with open(os.path.join(SHOP_OUT, "shop_under_common_obj.narc"), "wb") as f:
+    with open(os.path.join(shop_out, "shop_under_common_obj.narc"), "wb") as f:
         f.write(packed)
     print(f"  shop_under_common_obj.narc translated: grp0/1/2 ({len(packed)}B)")
 
@@ -387,8 +390,9 @@ def translate_shop_under_common_obj():
     }
 
 
-def translate_shop_name_obj():
-    p = os.path.join(SHOP_FS, "shop_name_obj.narc")
+def translate_shop_name_obj(shop_fs=SHOP_FS, shop_out=SHOP_OUT):
+    os.makedirs(shop_out, exist_ok=True)
+    p = os.path.join(shop_fs, "shop_name_obj.narc")
     orig = open(p, "rb").read()
     subs = parse_narc(orig)
     assert len(subs) == len(CHAR_NAME_GROUPS) * 4
@@ -412,7 +416,7 @@ def translate_shop_name_obj():
         subs[g * 4 + 1] = hdr + bytes(tiles)
 
     packed = pack_narc(subs, orig_narc=orig)
-    with open(os.path.join(SHOP_OUT, "shop_name_obj.narc"), "wb") as f:
+    with open(os.path.join(shop_out, "shop_name_obj.narc"), "wb") as f:
         f.write(packed)
     print(f"  shop_name_obj.narc translated: {total} names across 11 groups ({len(packed)}B)")
     return samples
@@ -475,8 +479,71 @@ def _draw_shadow_text(draw, x, y, text, font, fill=(242, 242, 242, 255), shadow=
     draw.text((tx, y), text, font=font, fill=fill)
 
 
-def translate_ut_bg02():
-    p = os.path.join(SHOP_FS, "ut_bg02.narc")
+def _update_8bpp_bg_tiles_cow(img, orig_img, orig_tiles, orig_scr, pal_rgb, wt=32, ht=24):
+    """Update modified 8bpp background tiles with copy-on-write cloning for shared tiles.
+
+    Unique tiles (ref_count == 1) are updated in-place to preserve exact layouts such as
+    ut_bg02.narc's 768-tile 1:1 map. Any modified cell referencing a shared tile
+    (ref_count > 1) is cloned to a fresh unflipped tile slot and its screen-map entry
+    is updated so untouched cells referencing the original tile are never altered.
+    """
+    entries = [struct.unpack_from("<H", orig_scr, i * 2)[0] for i in range(wt * ht)]
+    ref_counts = Counter(e & 0x3FF for e in entries)
+    new_tiles = bytearray(orig_tiles)
+    new_scr = bytearray(orig_scr)
+    px = img.load()
+    opx = orig_img.load()
+
+    for i, e in enumerate(entries):
+        tx, ty = (i % wt) * 8, (i // wt) * 8
+        changed = False
+        for r in range(8):
+            for c in range(8):
+                if px[tx + c, ty + r] != opx[tx + c, ty + r]:
+                    changed = True
+                    break
+            if changed:
+                break
+        if not changed:
+            continue
+
+        ti = e & 0x3FF
+        hf, vf = bool(e & 0x400), bool(e & 0x800)
+        if ref_counts[ti] == 1:
+            for r in range(8):
+                sr = 7 - r if vf else r
+                for c in range(8):
+                    sc = 7 - c if hf else c
+                    gx, gy = tx + c, ty + r
+                    if px[gx, gy] != opx[gx, gy]:
+                        ci = nearest_pal_index(px[gx, gy], pal_rgb, allow_zero=False)
+                        new_tiles[ti * 64 + sr * 8 + sc] = ci
+        else:
+            new_ti = len(new_tiles) // 64
+            assert new_ti < 1024, f"8bpp tilemap overflow cloning tile {ti}: {new_ti}"
+            cloned = bytearray(64)
+            for r in range(8):
+                sr = 7 - r if vf else r
+                for c in range(8):
+                    sc = 7 - c if hf else c
+                    gx, gy = tx + c, ty + r
+                    if px[gx, gy] != opx[gx, gy]:
+                        ci = nearest_pal_index(px[gx, gy], pal_rgb, allow_zero=False)
+                    else:
+                        ci = orig_tiles[ti * 64 + sr * 8 + sc]
+                    cloned[r * 8 + c] = ci
+            new_tiles.extend(cloned)
+            # Clear flip bits (0x0C00) and replace tile index (0x03FF)
+            new_entry = (e & ~0x0FFF) | new_ti
+            struct.pack_into("<H", new_scr, i * 2, new_entry)
+            ref_counts[ti] -= 1
+
+    return bytes(new_tiles), bytes(new_scr)
+
+
+def translate_ut_bg02(shop_fs=SHOP_FS, shop_out=SHOP_OUT):
+    os.makedirs(shop_out, exist_ok=True)
+    p = os.path.join(shop_fs, "ut_bg02.narc")
     orig, im, tiles, scr, pal_raw, pal = _decode_8bpp_bg(p)
     px = im.load()
 
@@ -527,10 +594,6 @@ def translate_ut_bg02():
                 elif by <= 178:
                     px[x, y] = opx[x, by]
 
-    # Track cleaned region so untouched border/fence/TUTORIAL header stays byte-identical!
-    cleaned = im.copy()
-    cpx = cleaned.load()
-
     dr = ImageDraw.Draw(im)
     font = _font(10, bold=False)
     lines = [
@@ -545,32 +608,19 @@ def translate_ut_bg02():
     for ly, text in lines:
         _draw_shadow_text(dr, 28, ly, text, font, fill=(246, 246, 246, 255), shadow=(32, 32, 32, 255))
 
-    # Re-encode ONLY modified pixels inside original 768-tile 1:1 layout (exact tile count & scr preserved)
-    new_tiles = bytearray(tiles)
-    wt = 32
-    for i in range(32 * 24):
-        e = struct.unpack_from("<H", scr, i * 2)[0]
-        ti = e & 0x3FF
-        hf, vf = bool(e & 0x400), bool(e & 0x800)
-        tx, ty = (i % wt) * 8, (i // wt) * 8
-        for r in range(8):
-            sr = 7 - r if vf else r
-            for c in range(8):
-                sc = 7 - c if hf else c
-                gx, gy = tx + c, ty + r
-                if px[gx, gy] != opx[gx, gy]:
-                    ci = nearest_pal_index(px[gx, gy], pal, allow_zero=False)
-                    new_tiles[ti * 64 + sr * 8 + sc] = ci
+    # Update unique tiles in-place and clone any shared tile before modifying it
+    new_tiles, new_scr = _update_8bpp_bg_tiles_cow(im, orig_copy, tiles, scr, pal)
 
-    packed = pack_narc([bytes(new_tiles), scr, pal_raw], orig_narc=orig)
-    with open(os.path.join(SHOP_OUT, "ut_bg02.narc"), "wb") as f:
+    packed = pack_narc([new_tiles, new_scr, pal_raw], orig_narc=orig)
+    with open(os.path.join(shop_out, "ut_bg02.narc"), "wb") as f:
         f.write(packed)
-    print(f"  ut_bg02.narc translated ({len(packed)}B)")
+    print(f"  ut_bg02.narc translated ({len(new_tiles)//64} tiles, {len(packed)}B)")
     return im
 
 
-def translate_ut_bg03():
-    p = os.path.join(SHOP_FS, "ut_bg03.narc")
+def translate_ut_bg03(shop_fs=SHOP_FS, shop_out=SHOP_OUT):
+    os.makedirs(shop_out, exist_ok=True)
+    p = os.path.join(shop_fs, "ut_bg03.narc")
     orig, im, _, _, pal_raw, pal = _decode_8bpp_bg(p)
     px = im.load()
 
@@ -600,14 +650,15 @@ def translate_ut_bg03():
 
     new_tiles, new_scr, pal_raw = _encode_8bpp_bg_dedup(im, pal_raw, pal, allow_zero=True)
     packed = pack_narc([new_tiles, new_scr, pal_raw], orig_narc=orig)
-    with open(os.path.join(SHOP_OUT, "ut_bg03.narc"), "wb") as f:
+    with open(os.path.join(shop_out, "ut_bg03.narc"), "wb") as f:
         f.write(packed)
     print(f"  ut_bg03.narc translated ({len(new_tiles)//64} unique tiles, {len(packed)}B)")
     return im
 
 
-def translate_ut_bg04():
-    p = os.path.join(SHOP_FS, "ut_bg04.narc")
+def translate_ut_bg04(shop_fs=SHOP_FS, shop_out=SHOP_OUT):
+    os.makedirs(shop_out, exist_ok=True)
+    p = os.path.join(shop_fs, "ut_bg04.narc")
     orig, im, _, _, pal_raw, pal = _decode_8bpp_bg(p)
     px = im.load()
 
@@ -623,20 +674,21 @@ def translate_ut_bg04():
 
     new_tiles, new_scr, pal_raw = _encode_8bpp_bg_dedup(im, pal_raw, pal, allow_zero=True)
     packed = pack_narc([new_tiles, new_scr, pal_raw], orig_narc=orig)
-    with open(os.path.join(SHOP_OUT, "ut_bg04.narc"), "wb") as f:
+    with open(os.path.join(shop_out, "ut_bg04.narc"), "wb") as f:
         f.write(packed)
     print(f"  ut_bg04.narc translated ({len(new_tiles)//64} unique tiles, {len(packed)}B)")
     return im
 
 
-def translate_all_shop_extra_gfx():
-    os.makedirs(SHOP_OUT, exist_ok=True)
-    sc_imgs = translate_shop_common_obj()
-    su_info = translate_shop_under_common_obj()
-    name_samples = translate_shop_name_obj()
-    im_bg02 = translate_ut_bg02()
-    im_bg03 = translate_ut_bg03()
-    im_bg04 = translate_ut_bg04()
+def translate_all_shop_extra_gfx(shop_fs=SHOP_FS, shop_out=SHOP_OUT, work_dir=WORK):
+    os.makedirs(shop_out, exist_ok=True)
+    os.makedirs(work_dir, exist_ok=True)
+    sc_imgs = translate_shop_common_obj(shop_fs=shop_fs, shop_out=shop_out)
+    su_info = translate_shop_under_common_obj(shop_fs=shop_fs, shop_out=shop_out)
+    name_samples = translate_shop_name_obj(shop_fs=shop_fs, shop_out=shop_out)
+    im_bg02 = translate_ut_bg02(shop_fs=shop_fs, shop_out=shop_out)
+    im_bg03 = translate_ut_bg03(shop_fs=shop_fs, shop_out=shop_out)
+    im_bg04 = translate_ut_bg04(shop_fs=shop_fs, shop_out=shop_out)
 
     # Preview 1: 2x zoom of all edited OAM sprites
     sh = Image.new("RGBA", (620, 440), (26, 30, 42, 255))
@@ -660,7 +712,7 @@ def translate_all_shop_extra_gfx():
         y = 286 + (i // 3) * 48
         dr.text((x, y), lbl, fill=(190, 220, 255))
         sh.alpha_composite(im.resize((128, 32), Image.NEAREST), (x, y + 14))
-    sh.save(os.path.join(WORK, "gfx_en_shop_oam_preview.png"))
+    sh.save(os.path.join(work_dir, "gfx_en_shop_oam_preview.png"))
 
     # Preview 2: ut_bg02, ut_bg03 (with red EXIT overlay outline), ut_bg04
     ut = Image.new("RGBA", (800, 224), (20, 24, 34, 255))
@@ -673,7 +725,7 @@ def translate_all_shop_extra_gfx():
     ut.alpha_composite(bg03_mark, (272, 20))
     dru.text((536, 4), "ut_bg04.narc (Bet prompt)", fill=(255, 230, 120))
     ut.alpha_composite(im_bg04, (536, 20))
-    ut.save(os.path.join(WORK, "gfx_en_shop_ut_preview.png"))
+    ut.save(os.path.join(work_dir, "gfx_en_shop_ut_preview.png"))
     print("Saved gfx_en_shop_oam_preview.png and gfx_en_shop_ut_preview.png!")
 
 
